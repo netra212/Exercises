@@ -1,0 +1,14 @@
+[package]
+name = "W2_D8_04_where_clause"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }
+
+[dependencies]

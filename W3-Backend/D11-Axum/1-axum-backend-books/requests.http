@@ -1,0 +1,34 @@
+### Get all books (working reference)
+GET http://localhost:8000/books
+
+###
+
+### TODO 1: Get book by ID
+GET http://localhost:8000/books/1
+
+###
+
+### TODO 2: Create a new book
+POST http://localhost:8000/books
+Content-Type: application/json
+
+{
+    "title": "1984",
+    "author": "George Orwell",
+    "year": 1949
+}
+
+###
+
+### Update book (working reference)
+PATCH http://localhost:8000/books/1
+Content-Type: application/json
+
+{
+    "title": "1984 - Updated Edition"
+}
+
+###
+
+### TODO 3: Delete a book
+DELETE http://localhost:8000/books/1

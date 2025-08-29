@@ -1,0 +1,51 @@
+
+################################################
+#####        1️⃣ Sign up and login          #####
+################################################
+
+
+### Sign up (POST)
+POST http://127.0.0.1:8000/signup
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+
+
+### Login (POST)
+# @name login
+POST http://127.0.0.1:8000/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+
+
+### Logout (POST)
+POST http://127.0.0.1:8000/logout
+Cookie: {{login.response.headers.set-cookie}}
+
+
+
+
+
+################################################
+#####        2️⃣ Protected endpoints 🔒      #####
+################################################
+
+
+### Get todos (GET)
+GET http://127.0.0.1:8000/todos
+Cookie: {{login.response.headers.set-cookie}}
+
+
+### Get books (GET)
+GET http://127.0.0.1:8000/books
+Cookie: {{login.response.headers.set-cookie}}
+

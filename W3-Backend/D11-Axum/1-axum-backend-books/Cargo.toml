@@ -1,0 +1,17 @@
+[package]
+name = "W3_D11_01_axum_backend_books"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util", "timeout"] }
+tower-http = { version = "0.6", features = ["add-extension", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["serde", "v4"] }

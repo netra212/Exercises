@@ -1,0 +1,16 @@
+[package]
+name = "W0_D1_04_Cargo_crates"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+# TODO. Add some crates here.
+# Explain:
+# - Add a crate to the dependencies section.
+# - crates.io
+# - doc.rs 
+# - Cargo.lock
+# - target directory
+# - std, Standard Library

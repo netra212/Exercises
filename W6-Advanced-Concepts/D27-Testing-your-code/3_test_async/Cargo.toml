@@ -1,0 +1,15 @@
+[package]
+name = "W6_D27_03_test_async"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }

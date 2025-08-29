@@ -1,0 +1,15 @@
+[package]
+name = "W6_D30_08_retry_connection"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+rand = "0.8"
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }

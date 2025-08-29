@@ -1,0 +1,11 @@
+[package]
+name = "W1_D3_Optional_02_restaurant_analogy"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+
+[features]
+solution = []

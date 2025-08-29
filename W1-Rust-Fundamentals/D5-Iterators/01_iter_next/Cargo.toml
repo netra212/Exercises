@@ -1,0 +1,17 @@
+[package]
+name = "W1_D5_01_iter_next"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }
+
+[dependencies]
+
+[dev-dependencies]
+regex = "1.10"

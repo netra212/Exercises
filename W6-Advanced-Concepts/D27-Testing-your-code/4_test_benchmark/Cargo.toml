@@ -1,0 +1,21 @@
+[package]
+name = "W6_D27_04_test_benchmark"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+
+[dev-dependencies]
+criterion = "0.5"
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }
+
+[[bench]]
+name = "my_benchmark"
+harness = false
