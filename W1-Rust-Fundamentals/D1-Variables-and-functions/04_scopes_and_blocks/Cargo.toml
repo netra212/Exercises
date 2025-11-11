@@ -2,9 +2,6 @@
 name = "W1_D1_04_scopes_and_blocks"
 version = "0.1.0"
 edition = "2024"
-
-[workspace]  # ✅ This tells Cargo not to look for a parent workspace
-
 [features]
 solution = []
 

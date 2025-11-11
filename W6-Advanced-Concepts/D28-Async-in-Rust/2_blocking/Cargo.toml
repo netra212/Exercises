@@ -2,9 +2,6 @@
 name = "W6_D28_02_blocking"
 version = "0.1.0"
 edition = "2024"
-
-[workspace]  # ✅ This tells Cargo not to look for a parent workspace
-
 [dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
 

@@ -2,9 +2,6 @@
 name = "W1_D2_Optional_01_paper_scissors_rock"
 version = "0.1.0"
 edition = "2024"
-
-[workspace]  # ✅ This tells Cargo not to look for a parent workspace
-
 [dependencies]
 rand = "0.8"
 

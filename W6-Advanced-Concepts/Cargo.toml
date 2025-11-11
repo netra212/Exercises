@@ -1,0 +1,43 @@
+[workspace]
+resolver = "2"
+
+members = [
+    # D26 - Error Handling
+    "D26-Error-handling/1_error_struct",
+    "D26-Error-handling/2_anyhow_crate",
+    "D26-Error-handling/3_thiserror_crate",
+    "D26-Error-handling/4_return_early",
+    "D26-Error-handling/5_chaining",
+
+    # D27 - Testing Your Code
+    "D27-Testing-your-code/1_test_simple",
+    "D27-Testing-your-code/2_test_should_panic",
+    "D27-Testing-your-code/3_test_async",
+    "D27-Testing-your-code/4_test_benchmark",
+    "D27-Testing-your-code/5_doctest",
+
+    # D28 - Async in Rust
+    "D28-Async-in-Rust/1_future_basics",
+    "D28-Async-in-Rust/2_blocking",
+    "D28-Async-in-Rust/3_cancellation",
+    "D28-Async-in-Rust/4_poll_mechanism",
+    "D28-Async-in-Rust/5_waker",
+
+    # D29 - Multi-threading
+    "D29-Multi-threading/1_rc_balloon",
+    "D29-Multi-threading/2_rc_balloon_struct",
+    "D29-Multi-threading/3_threads_basics",
+    "D29-Multi-threading/4_threads_chefs",
+    "D29-Multi-threading/5_mutex_basics",
+    "D29-Multi-threading/6_mutex_arc",
+    "D29-Multi-threading/7_mutex_arc_struct",
+
+    # D30 - Macros Are Everywhere
+    "D30-Macros-are-everywhere/1_macro_hello",
+    "D30-Macros-are-everywhere/2_my_vec",
+    "D30-Macros-are-everywhere/3_my_hashmap",
+    "D30-Macros-are-everywhere/4_struct_builder",
+    "D30-Macros-are-everywhere/5_route_handler",
+    "D30-Macros-are-everywhere/6_query_builder",
+    "D30-Macros-are-everywhere/8_retry_connection",
+]

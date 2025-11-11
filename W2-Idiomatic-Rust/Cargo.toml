@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+
+members = [
+    # D6 - Structs and Enums
+    "D6-Structs-and-Enums/01_struct_basics",
+    "D6-Structs-and-Enums/02_struct_default_pattern",
+    "D6-Structs-and-Enums/03_struct_new_basics",
+    "D6-Structs-and-Enums/04_enum_basics",
+    "D6-Structs-and-Enums/05_enum_inside_struct",
+    "D6-Structs-and-Enums/Optional_01_tuple_vs_struct",
+    "D6-Structs-and-Enums/Optional_02_enum_associated_functions",
+
+    # D7 - Option and Result
+    "D7-Option-and-Result/01_option_unwrap_expect",
+    "D7-Option-and-Result/02_option_get_method_array",
+    "D7-Option-and-Result/03_option_your_own_enum",
+    "D7-Option-and-Result/04_result_enum",
+    "D7-Option-and-Result/05_result_question_mark",
+    "D7-Option-and-Result/Optional_01_option_enum_snacks",
+    "D7-Option-and-Result/Optional_02_result_find_index",
+
+    # D8 - Traits and Implementations
+    "D8-Traits-and-implementations/01_default_trait",
+    "D8-Traits-and-implementations/02_trait_impl",
+    "D8-Traits-and-implementations/03_bound_trait",
+    "D8-Traits-and-implementations/04_where_clause",
+    "D8-Traits-and-implementations/Optional_01_tweet_summarize",
+    "D8-Traits-and-implementations/Optional_02_guitar_band",
+    "D8-Traits-and-implementations/Optional_03_trait_person_animal_where",
+    "D8-Traits-and-implementations/Optional_04_late_excuse_traits_comparison_std",
+    "D8-Traits-and-implementations/Optional_05_bank_account_display_trait",
+
+    # D9 - Closures
+    "D9-Closures/01_closure_basics",
+    "D9-Closures/02_closure_fn",
+    "D9-Closures/03_closure_fn_mut",
+    "D9-Closures/04_closure_fn_once",
+
+    # D10 - Lifetimes
+    "D10-Lifetimes/01_lifetime_for_variables",
+    "D10-Lifetimes/02_dangllng_references",
+    "D10-Lifetimes/03_generic_lifetimes_'a_fn",
+    "D10-Lifetimes/Optional_01_static_lifetime",
+]

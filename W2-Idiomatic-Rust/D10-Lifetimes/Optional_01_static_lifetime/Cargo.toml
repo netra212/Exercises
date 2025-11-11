@@ -2,9 +2,6 @@
 name = "W2_D10_Optional_static_lifetime_and_mut_unsafe"
 version = "0.1.0"
 edition = "2024"
-
-[workspace]  # ✅ This tells Cargo not to look for a parent workspace
-
 [features]
 solution = []
 

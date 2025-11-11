@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+
+members = [
+    # D1 - Variables and Functions
+    "D1-Variables-and-functions/01_print_variables",
+    "D1-Variables-and-functions/02_variable_shadowing",
+    "D1-Variables-and-functions/03_mut_variables",
+    "D1-Variables-and-functions/04_scopes_and_blocks",
+    "D1-Variables-and-functions/05_functions_in_rust",
+    "D1-Variables-and-functions/06_arrays",
+    "D1-Variables-and-functions/07_tuples",
+
+    # D2 - Control Flow
+    "D2-Control-Flow/01_loop_simple",
+    "D2-Control-Flow/02_while_simple",
+    "D2-Control-Flow/03_for_simple",
+    "D2-Control-Flow/04_match_statement",
+    "D2-Control-Flow/05_logical_operators",
+    "D2-Control-Flow/Optional_01_paper_scissors_rock",
+    "D2-Control-Flow/Optional_02_choose_destination",
+
+    # D3 - Ownership, Stack & Heap
+    "D3-Ownership-Stack-Heap/01_ownership_basics",
+    "D3-Ownership-Stack-Heap/02_String_and_str_slice",
+    "D3-Ownership-Stack-Heap/03_clone_and_copy",
+    "D3-Ownership-Stack-Heap/04_ownership_the_hobbit",
+    "D3-Ownership-Stack-Heap/05_mut_immut_borrows",
+    "D3-Ownership-Stack-Heap/Optional_01_restaurant_analogy",
+
+    # D4 - Vectors & Hashmaps
+    "D4-Vectors-Hashmaps/01_vector_intro",
+    "D4-Vectors-Hashmaps/02_vector_access_elements",
+    "D4-Vectors-Hashmaps/03_vector_mutations",
+    "D4-Vectors-Hashmaps/04_hashmaps_basics",
+    "D4-Vectors-Hashmaps/05_hashmaps_access_elements",
+    "D4-Vectors-Hashmaps/06_hashsets",
+    "D4-Vectors-Hashmaps/Optional_01_vector_capacity",
+
+    # D5 - Iterators
+    "D5-Iterators/01_iter_next",
+    "D5-Iterators/02_iter_chain",
+    "D5-Iterators/03_iter_map",
+    "D5-Iterators/04_iter_fold",
+    "D5-Iterators/05_iter_zip",
+]

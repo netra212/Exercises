@@ -1,8 +1,5 @@
 [package]
-name = "D26-Error-handling"
+name = "W6_D26_05_chaining"
 version = "0.1.0"
 edition = "2021"
-
-[workspace]
-
 [dependencies]

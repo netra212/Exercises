@@ -1,9 +1,6 @@
 [package]
-name = "thiserror_example"
+name = "W6_D26_03_thiserror_crate"
 version = "0.1.0"
 edition = "2021"
-
-[workspace]
-
 [dependencies]
 thiserror = "2"

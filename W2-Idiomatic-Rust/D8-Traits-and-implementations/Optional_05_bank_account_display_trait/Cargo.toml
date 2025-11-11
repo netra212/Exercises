@@ -2,9 +2,6 @@
 name = "W2_D8_Optional_05_bank_account_display_trait"
 version = "0.1.0"
 edition = "2024"
-
-[workspace]  # ✅ This tells Cargo not to look for a parent workspace
-
 [dependencies]
 
 [features]
