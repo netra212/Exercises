@@ -36,6 +36,7 @@ members = [
     "D4-Vectors-Hashmaps/05_hashmaps_access_elements",
     "D4-Vectors-Hashmaps/06_hashsets",
     "D4-Vectors-Hashmaps/Optional_01_vector_capacity",
+    "D4-Vectors-Hashmaps/Optional_02_library_management",
 
     # D5 - Iterators
     "D5-Iterators/01_iter_next",
