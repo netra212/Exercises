@@ -7,7 +7,7 @@ fn main() {
     // Research: How to create a mutable String in Rust
     let mut cart = String::from("CART_PLACEHOLDER");
 
-    // ✅ Multiple immutable borrows - checking cart contents
+    // Multiple immutable borrows are allowed
     // TODO: Replace "PLACEHOLDER_STRING" with &cart to create an immutable reference
     // Research: Immutable borrowing with & operator in Rust
     let customer1 = "PLACEHOLDER_STRING";
@@ -15,11 +15,7 @@ fn main() {
     println!("Customer 1 viewing: {}", customer1);
     println!("Customer 2 viewing: {}", customer2);
 
-    // ❌ Mixing mutable and immutable (uncomment to see the error)
-    // let cashier = &mut cart;
-    // println!("This won't compile: {}", cashier);
-
-    // ✅ Fix: limit immutable borrow scope
+    // Limiting immutable borrow scope
     {
         // TODO: Replace "PLACEHOLDER_STRING" with &cart
         // Research: How scopes affect borrow lifetime in Rust
@@ -27,12 +23,12 @@ fn main() {
         println!("Price checker reading: {}", price_checker);
     } // price_checker ends here
 
-    // TODO: Replace temp_cart assignment with &mut cart to create a mutable reference
+    // TODO: Create a mutable reference to the cart
     // Research: Mutable borrowing with &mut operator in Rust
-    let mut temp_cart = String::from("temporary");
-    let cashier = &mut temp_cart;
-    // TODO: Replace ITEM_PLACEHOLDER with ", Banana"
+    let mut dummy = String::from("temporary");
+    let cashier = &mut dummy;
+    // TODO: Add ", Banana" to the cart
     // Research: String modification methods in Rust
-    cashier.push_str("ITEM_PLACEHOLDER");
+
     println!("Cashier updated cart: {}", cashier);
 }

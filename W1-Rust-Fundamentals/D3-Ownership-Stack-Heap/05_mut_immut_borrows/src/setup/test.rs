@@ -35,14 +35,14 @@ fn test_cashier_uses_mutable_cart_reference() {
     let source_code = get_source_code();
     let has_correct_cashier = source_code.contains("let cashier = &mut cart;");
     let no_temp_cart = !source_code.contains("temp_cart");
-    assert!(has_correct_cashier && no_temp_cart, "Should have 'let cashier = &mut cart;' and remove temp_cart - replace the temp_cart assignment with &mut cart!");
+    assert!(has_correct_cashier && no_temp_cart, "Should have 'let cashier = &mut cart;' - create a mutable reference to cart instead of dummy!");
 }
 
 #[test]
 fn test_push_str_uses_banana() {
     let source_code = get_source_code();
     let has_correct_item = source_code.contains("cashier.push_str(\", Banana\");");
-    assert!(has_correct_item, "Should have 'cashier.push_str(\", Banana\");' - replace ITEM_PLACEHOLDER with ', Banana'!");
+    assert!(has_correct_item, "Should have 'cashier.push_str(\", Banana\");' - add this line to modify the cart!");
 }
 
 fn get_source_code() -> &'static str {
