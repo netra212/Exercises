@@ -1,0 +1,13 @@
+[package]
+name = "W1_D5_Optional_01_sales_analysis"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+once_cell = "1.18"
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }

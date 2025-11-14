@@ -15,6 +15,10 @@ name = "W2_D10_03_generic_lifetimes_a_fn"
 version = "0.1.0"
 
 [[package]]
+name = "W2_D10_Optional_02_shopping_cart"
+version = "0.1.0"
+
+[[package]]
 name = "W2_D10_Optional_static_lifetime_and_mut_unsafe"
 version = "0.1.0"
 
@@ -39,8 +43,11 @@ name = "W2_D6_10_enum_inside_struct"
 version = "0.1.0"
 
 [[package]]
-name = "W2_D6_Optional_enum_associated_functions"
+name = "W2_D6_Optional_02_task_manager"
 version = "0.1.0"
+dependencies = [
+ "once_cell",
+]
 
 [[package]]
 name = "W2_D6_Optional_tuple_vs_struct"
@@ -67,11 +74,11 @@ name = "W2_D7_10_result_question_mark"
 version = "0.1.0"
 
 [[package]]
-name = "W2_D7_Optional_option_enum_snacks"
+name = "W2_D7_Optional_02_user_database"
 version = "0.1.0"
 
 [[package]]
-name = "W2_D7_Optional_result_find_index"
+name = "W2_D7_Optional_option_enum_snacks"
 version = "0.1.0"
 
 [[package]]
@@ -125,3 +132,13 @@ version = "0.1.0"
 [[package]]
 name = "W2_D9_04_closure_fn_once"
 version = "0.1.0"
+
+[[package]]
+name = "W2_D9_Optional_01_validation_framework"
+version = "0.1.0"
+
+[[package]]
+name = "once_cell"
+version = "1.21.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "42f5e15c9953c5e4ccceeb2e7382a716482c34515315f7b03532b8b4e8393d2d"

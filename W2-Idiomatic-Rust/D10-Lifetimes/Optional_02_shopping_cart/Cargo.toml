@@ -1,0 +1,12 @@
+[package]
+name = "W2_D10_Optional_02_shopping_cart"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }
+
+[dependencies]

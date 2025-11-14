@@ -44,4 +44,5 @@ members = [
     "D5-Iterators/03_iter_map",
     "D5-Iterators/04_iter_fold",
     "D5-Iterators/05_iter_zip",
+    "D5-Iterators/Optional_01_sales_analysis",
 ]
