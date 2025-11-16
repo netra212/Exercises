@@ -1,23 +1,28 @@
 use thiserror::Error;
 
+// Using thiserror for clean, declarative error messages
+// Benefits:
+// ✅ Automatic Display implementation via #[error(...)]
+// ✅ Automatic Error trait implementation
+// ✅ Supports error variants with data
 #[derive(Error, Debug)]
-enum FileError {
-    #[error("File '{0}' not found")]
-    NotFound(String),
-    #[error("File '{0}' is too large: {1} bytes")]
-    TooLarge(String, u64),
+enum ProductError {
+    #[error("Product '{0}' is out of stock")]
+    OutOfStock(String),
+    #[error("Product '{0}' is too expensive: ${1:.2}")]
+    TooExpensive(String, f64),
 }
 
-fn check_file(filename: &str, size: u64) -> Result<String, FileError> {
-    if filename.is_empty() {
-        return Err(FileError::NotFound(filename.to_string()));
+fn validate_product(name: &str, price: f64) -> Result<String, ProductError> {
+    if name.is_empty() {
+        return Err(ProductError::OutOfStock(name.to_string()));
     }
 
-    if size > 1000 {
-        return Err(FileError::TooLarge(filename.to_string(), size));
+    if price > 5000.0 {
+        return Err(ProductError::TooExpensive(name.to_string(), price));
     }
 
-    Ok(format!("File {} is valid", filename))
+    Ok(format!("Product '{}' is available at ${:.2}", name, price))
 }
 
 /* ========================================================== */
@@ -25,12 +30,20 @@ fn check_file(filename: &str, size: u64) -> Result<String, FileError> {
 /* ========================================================== */
 
 fn main() {
-    let result1 = check_file("", 500);
-    println!("{}", result1.unwrap_err());
+    println!("=== Product Validation ===\n");
 
-    let result2 = check_file("large.txt", 5000);
-    println!("{}", result2.unwrap_err());
+    match validate_product("", 100.0) {
+        Ok(msg) => println!("✓ {}", msg),
+        Err(err) => println!("✗ {}", err),
+    }
 
-    let result3 = check_file("small.txt", 100);
-    println!("{}", result3.unwrap());
+    match validate_product("Luxury Watch", 8999.99) {
+        Ok(msg) => println!("✓ {}", msg),
+        Err(err) => println!("✗ {}", err),
+    }
+
+    match validate_product("Laptop", 1499.99) {
+        Ok(msg) => println!("✓ {}", msg),
+        Err(err) => println!("✗ {}", err),
+    }
 }

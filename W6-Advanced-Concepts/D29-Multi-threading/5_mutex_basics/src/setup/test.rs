@@ -7,9 +7,9 @@ fn test_mutex_new_usage() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
         use std::sync::Mutex;
-        let toy_box = Mutex::new("Teddy Bear");
-        let guard = toy_box.lock().unwrap();
-        assert_eq!(*guard, "Teddy Bear", "Mutex should contain initial value");
+        let printer = Mutex::new("Settings: Color");
+        let guard = printer.lock().unwrap();
+        assert_eq!(*guard, "Settings: Color", "Mutex should contain initial value");
     }
 }
 
@@ -22,28 +22,28 @@ fn test_lock_unwrap_usage() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
         use std::sync::Mutex;
-        let toy_box = Mutex::new("Teddy Bear");
-        let guard = toy_box.lock().unwrap();
-        assert_eq!(*guard, "Teddy Bear");
+        let printer = Mutex::new("Settings: Color");
+        let guard = printer.lock().unwrap();
+        assert_eq!(*guard, "Settings: Color");
     }
 }
 
 #[test]
 fn test_mutex_modification() {
     let source_code = get_source_code();
-    let has_deref_assign = source_code.contains("*my_turn =");
+    let has_deref_assign = source_code.contains("*config =");
     assert!(has_deref_assign, "Should use dereferencing (*) to modify the mutex value");
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
         use std::sync::Mutex;
-        let toy_box = Mutex::new("Teddy Bear");
+        let printer = Mutex::new("Settings: Color");
         {
-            let mut guard = toy_box.lock().unwrap();
-            *guard = "Happy Teddy Bear";
+            let mut guard = printer.lock().unwrap();
+            *guard = "Settings: Black & White";
         }
-        let guard = toy_box.lock().unwrap();
-        assert_eq!(*guard, "Happy Teddy Bear", "Mutex value should be modified");
+        let guard = printer.lock().unwrap();
+        assert_eq!(*guard, "Settings: Black & White", "Mutex value should be modified");
     }
 }
 
@@ -56,18 +56,18 @@ fn test_multiple_lock_scopes() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
         use std::sync::Mutex;
-        let toy_box = Mutex::new("Teddy Bear");
+        let printer = Mutex::new("Settings: Color");
 
         // First scope - modify
         {
-            let mut guard = toy_box.lock().unwrap();
-            *guard = "Happy Teddy Bear";
+            let mut guard = printer.lock().unwrap();
+            *guard = "Settings: Black & White";
         } // Guard dropped, mutex unlocked
 
         // Second scope - read modified value
         {
-            let guard = toy_box.lock().unwrap();
-            assert_eq!(*guard, "Happy Teddy Bear", "Second scope should see the modified value");
+            let guard = printer.lock().unwrap();
+            assert_eq!(*guard, "Settings: Black & White", "Second scope should see the modified value");
         }
     }
 }

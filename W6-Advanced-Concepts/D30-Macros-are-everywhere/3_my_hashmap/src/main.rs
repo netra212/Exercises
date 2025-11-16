@@ -3,7 +3,7 @@ mod setup;
 
 use std::collections::HashMap;
 
-macro_rules! hashmap {
+macro_rules! env_vars {
     // TODO: Define the macro pattern to accept key-value pairs with => separators
     // Research: How to use $() for macro patterns and * for repetition
     // Hint: The pattern should look like: $($key:expr => $value:expr),*
@@ -22,10 +22,10 @@ macro_rules! hashmap {
 /* ========================================================== */
 
 fn main() {
-    let scores: HashMap<&str, i32> = hashmap! {
-        "Alice" => 100,
-        "Bob" => 85,
-        "Carol" => 92
+    let env: HashMap<&str, &str> = env_vars! {
+        "DEBUG" => "true",
+        "PORT" => "8080",
+        "HOST" => "localhost"
     };
-    println!("{:?}", scores);
+    println!("{:?}", env);
 }

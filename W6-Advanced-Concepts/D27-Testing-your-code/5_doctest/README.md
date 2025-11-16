@@ -11,13 +11,13 @@ Learn how to write documentation tests (doctests) in Rust. Documentation tests a
 
 Complete the TODOs in `src/lib.rs` to add documentation tests:
 
-1. `add` function: Add two doctest examples in the doc comment
-   - Test adding positive numbers (e.g., 2 + 3 = 5)
-   - Test adding zeros (e.g., 0 + 0 = 0)
+1. `format_price` function: Add two doctest examples in the doc comment
+   - Test formatting a price (e.g., 49.99 → "$49.99")
+   - Test formatting a round number (e.g., 1000.0 → "$1000.00")
 
-2. `divide` function: Add two doctest examples in the doc comment
-   - Test successful division (e.g., 10 / 2 = Ok(5))
-   - Test division by zero returns error (e.g., 10 / 0 is Err)
+2. `calculate_total` function: Add two doctest examples in the doc comment
+   - Test successful calculation (e.g., $49.99 × 3 = Ok(149.97))
+   - Test quantity zero returns error (e.g., $49.99 × 0 is Err)
 
 ### Run the Program
 

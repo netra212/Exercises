@@ -11,8 +11,8 @@ Learn how to use the `anyhow` crate to simplify error handling in Rust. Understa
 
 Complete the TODOs in `src/main.rs` to implement error handling with anyhow:
 
-1. `parse_age_with` function: Use `.context()` to add error context when parsing the string to i32
-2. `parse_age_with` validation: Use `anyhow::bail!()` to return an error if age is out of range (0-150)
+1. `parse_price_with` function: Use `.context()` to add error context when parsing the string to f64
+2. `parse_price_with` validation: Use `anyhow::bail!()` to return an error if price is out of range ($0-$10,000)
 
 ### Run the Program
 

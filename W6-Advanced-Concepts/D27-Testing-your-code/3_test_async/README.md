@@ -11,16 +11,16 @@ Learn how to write tests for asynchronous functions in Rust using the `#[tokio::
 
 Complete the TODOs in `src/main.rs` to implement an async function with proper error handling:
 
-1. Implement the `fetch_data` async function signature with proper parameters and return type
-2. Add validation to return `Err("Invalid ID")` when `id == 0`
-3. Add validation to return `Err("Not found")` when `id == 999`
-4. Return a successful result with a formatted string for valid IDs
+1. Implement the `check_inventory` async function signature with proper parameters and return type
+2. Add validation to return `Err("Invalid product ID")` when `product_id == 0`
+3. Add validation to return `Err("Product not found")` when `product_id == 999`
+4. Return a successful result with inventory status for valid product IDs
 
 The function should:
 - Be declared as `async fn`
-- Take a `u32` parameter called `id`
+- Take a `u32` parameter called `product_id`
 - Return `Result<String, String>`
-- Handle three cases: invalid ID (0), not found (999), and success (all other IDs)
+- Handle three cases: invalid product ID (0), product not found (999), and success (all other product IDs)
 
 ### Run the Program
 

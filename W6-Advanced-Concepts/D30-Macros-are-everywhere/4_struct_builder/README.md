@@ -1,18 +1,18 @@
 +++
-title = "struct builder"
-description = "Exercise for creating a macro that builds structs with dynamic fields"
+title = "server config"
+description = "Exercise for creating a macro that builds server configuration structs"
 +++
 
 ## Background & Objectives
 
-Learn how to create a powerful declarative macro that dynamically generates struct definitions. This exercise demonstrates how macros can be used to build custom data structures based on the input provided at compile time, showcasing the power of Rust's macro system for code generation.
+Learn how to create a powerful declarative macro that dynamically generates struct definitions for server configuration. This exercise demonstrates how macros can be used to build custom data structures based on the input provided at compile time, showcasing the power of Rust's macro system for code generation.
 
 ## Specs
 
-Complete the TODOs in `src/main.rs` to implement the `config!` macro:
+Complete the TODOs in `src/main.rs` to implement the `server_config!` macro:
 
 1. Define the struct body: Use macro repetition to create struct fields from the key-value pairs
-2. Initialize struct fields: Use macro repetition to populate the struct with the provided values
+2. Initialize struct fields: Use macro repetition to populate the struct with the provided server configuration values
 
 ### Run the Program
 

@@ -1,18 +1,18 @@
 +++
-title = "query builder"
-description = "Exercise for building a SQL query builder using macro_rules!"
+title = "access log query"
+description = "Exercise for building an access log query macro using macro_rules!"
 +++
 
 ## Background & Objectives
 
-Learn how to create flexible, type-safe SQL query builders using Rust's declarative macros (`macro_rules!`). Understand how macros can match multiple patterns to provide different functionality based on the input syntax.
+Learn how to create flexible query builders for access logs using Rust's declarative macros (`macro_rules!`). Understand how macros can match multiple patterns to provide different functionality based on the input syntax.
 
 ## Specs
 
-Complete the TODOs in `src/main.rs` to implement a query builder macro:
+Complete the TODOs in `src/main.rs` to implement an access log query macro:
 
-1. Basic SELECT macro: Implement the simple `select!` pattern that takes only a table name
-2. WHERE clause pattern: Implement the `select!` pattern with a WHERE clause using pattern matching
+1. Basic query macro: Implement the simple `access_log!` pattern that takes only a table name
+2. WHERE clause pattern: Implement the `access_log!` pattern with a WHERE clause using pattern matching
 
 ### Run the Program
 

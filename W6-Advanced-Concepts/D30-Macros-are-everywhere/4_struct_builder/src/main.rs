@@ -1,14 +1,14 @@
 #[cfg(test)]
 mod setup;
 
-macro_rules! config {
+macro_rules! server_config {
     ($($key:ident : $value:expr),*) => {{
         #[derive(Debug)]
-        struct Config {
+        struct ServerConfig {
             // TODO: Use macro repetition to define struct fields
             // Research: How to use $($key: String,)* to create fields dynamically
         }
-        Config {
+        ServerConfig {
             // TODO: Use macro repetition to initialize struct fields
             // Research: How to use $($key: $value.to_string(),)* to set field values
         }
@@ -20,12 +20,12 @@ macro_rules! config {
 /* ========================================================== */
 
 fn main() {
-    let app_config = config! {
-        host: "localhost",
-        port: "8080",
-        database: "myapp_db"
+    let server = server_config! {
+        hostname: "api.example.com",
+        port: "443",
+        protocol: "https"
     };
 
-    println!("{:?}", app_config);
-    // Config { host: "localhost", port: "8080", database: "myapp_db" }
+    println!("{:?}", server);
+    // ServerConfig { hostname: "api.example.com", port: "443", protocol: "https" }
 }

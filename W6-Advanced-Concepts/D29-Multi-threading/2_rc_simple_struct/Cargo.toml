@@ -1,0 +1,11 @@
+[package]
+name = "W6_D29_02_rc_document_struct"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }

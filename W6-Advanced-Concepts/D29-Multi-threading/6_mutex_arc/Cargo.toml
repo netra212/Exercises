@@ -1,5 +1,5 @@
 [package]
-name = "W6_D29_06_mutex_arc"
+name = "W6_D29_06_mutex_arc_printer"
 version = "0.1.0"
 edition = "2024"
 [dependencies]

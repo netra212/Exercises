@@ -8,34 +8,34 @@ use std::sync::Mutex;
 /* ========================================================== */
 
 fn main() {
-    println!("🧸 Kids Sharing a Toy Box!\n");
+    println!("🖨️  Network Printer - Shared Settings!\n");
 
-    // TODO: Create a Mutex wrapping the string "Teddy Bear"
+    // TODO: Create a Mutex wrapping the string "Settings: Color"
     // Research: How to create a Mutex<T> with an initial value
-    let toy_box = todo!();
+    let printer = todo!();
 
-    // Child 1 wants to play
+    // Print Job 1
     {
         // TODO: Lock the mutex to get mutable access to the value
         // Research: How to use .lock().unwrap() to acquire a MutexGuard
-        let mut my_turn = todo!();
-        println!("👧 Child 1: Yay! I got the {}!", my_turn);
+        let mut config = todo!();
+        println!("📄 Job 1: Current printer {}!", config);
         // TODO: Modify the value by dereferencing the MutexGuard with *
         // Research: How to dereference and assign a new value
-        todo!(); // Assign "Happy Teddy Bear"
-        println!("👧 Child 1: I made it a {}!", my_turn);
-    } // my_turn ends here - toy goes back in box!
+        todo!(); // Assign "Settings: Black & White"
+        println!("📄 Job 1: Changed to {}!", config);
+    } // config ends here - lock released!
 
-    println!("📦 Toy is back in the box!\n");
+    println!("🔓 Printer settings unlocked!\n");
 
-    // Child 2's turn
+    // Print Job 2
     {
         // TODO: Lock the mutex again to read the modified value
         // Research: The MutexGuard automatically unlocks when it goes out of scope
-        let my_turn = todo!();
-        println!("👦 Child 2: Look! The teddy is {}!", my_turn);
-    } // Toy goes back again
+        let config = todo!();
+        println!("📄 Job 2: Found printer {}!", config);
+    } // Lock released again
 
-    println!("📦 Toy is back in the box again!");
-    println!("\n✅ Everyone took turns nicely!");
+    println!("🔓 Printer settings unlocked again!");
+    println!("\n✅ All print jobs used the printer safely!");
 }

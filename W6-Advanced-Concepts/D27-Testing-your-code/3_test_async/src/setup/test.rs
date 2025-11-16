@@ -1,43 +1,43 @@
 #[tokio::test]
-async fn test_fetch_success() {
+async fn test_check_inventory_success() {
     let source_code = get_source_code();
-    let has_fetch_data = source_code.contains("async fn fetch_data");
-    assert!(has_fetch_data, "fetch_data async function should be implemented");
+    let has_check_inventory = source_code.contains("async fn check_inventory");
+    assert!(has_check_inventory, "check_inventory async function should be implemented");
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::fetch_data;
-        let result = fetch_data(1).await;
-        assert_eq!(result, Ok("Data for ID 1".to_string()));
+        use crate::setup::solution::check_inventory;
+        let result = check_inventory(1).await;
+        assert_eq!(result, Ok("Product 1 in stock: 50 units".to_string()));
     }
 }
 
 #[tokio::test]
-async fn test_fetch_invalid_id() {
+async fn test_check_inventory_invalid_id() {
     let source_code = get_source_code();
-    let has_id_zero_check = source_code.contains("id == 0") || source_code.contains("if id == 0");
-    assert!(has_id_zero_check, "Should check for id == 0 and return an error");
+    let has_product_id_zero_check = source_code.contains("product_id == 0") || source_code.contains("if product_id == 0");
+    assert!(has_product_id_zero_check, "Should check for product_id == 0 and return an error");
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::fetch_data;
-        let result = fetch_data(0).await;
-        assert!(result.is_err(), "Should return error for invalid ID (0)");
-        assert_eq!(result, Err("Invalid ID".to_string()));
+        use crate::setup::solution::check_inventory;
+        let result = check_inventory(0).await;
+        assert!(result.is_err(), "Should return error for invalid product ID (0)");
+        assert_eq!(result, Err("Invalid product ID".to_string()));
     }
 }
 
 #[tokio::test]
-async fn test_fetch_not_found() {
+async fn test_check_inventory_not_found() {
     let source_code = get_source_code();
-    let has_not_found_check = source_code.contains("id == 999") || source_code.contains("if id == 999");
-    assert!(has_not_found_check, "Should check for id == 999 and return a not found error");
+    let has_not_found_check = source_code.contains("product_id == 999") || source_code.contains("if product_id == 999");
+    assert!(has_not_found_check, "Should check for product_id == 999 and return a not found error");
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::fetch_data;
-        let result = fetch_data(999).await;
-        assert_eq!(result, Err("Not found".to_string()));
+        use crate::setup::solution::check_inventory;
+        let result = check_inventory(999).await;
+        assert_eq!(result, Err("Product not found".to_string()));
     }
 }
 

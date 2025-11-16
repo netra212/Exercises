@@ -1,5 +1,5 @@
 [package]
-name = "W6_D29_07_mutex_arc_struct"
+name = "W6_D29_07_mutex_arc_audit_log"
 version = "0.1.0"
 edition = "2024"
 [dependencies]

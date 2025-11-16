@@ -1,5 +1,5 @@
 [package]
-name = "W6_D30_02_my_vec"
+name = "W6_D30_02_config_list"
 version = "0.1.0"
 edition = "2024"
 [dependencies]

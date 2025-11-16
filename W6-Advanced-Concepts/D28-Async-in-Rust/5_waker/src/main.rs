@@ -33,7 +33,7 @@ impl Future for CountFuture {
             // Research: cx.waker().wake_by_ref()
             Poll::Pending
         } else {
-            Poll::Ready(String::new())
+            Poll::Ready("Done!".to_string())
         }
     }
 }

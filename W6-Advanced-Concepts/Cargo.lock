@@ -90,11 +90,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "W6_D29_01_rc_balloon"
+name = "W6_D29_01_rc_document"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D29_02_rc_balloon_struct"
+name = "W6_D29_02_rc_document_struct"
 version = "0.1.0"
 
 [[package]]
@@ -102,43 +102,43 @@ name = "W6_D29_03_threads_basics"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D29_04_threads_chefs"
+name = "W6_D29_04_threads_film"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D29_05_mutex_basics"
+name = "W6_D29_05_mutex_printer"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D29_06_mutex_arc"
+name = "W6_D29_06_mutex_arc_printer"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D29_07_mutex_arc_struct"
+name = "W6_D29_07_mutex_arc_audit_log"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_01_macro_hello"
+name = "W6_D30_01_macro_alert"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_02_my_vec"
+name = "W6_D30_02_config_list"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_03_my_hashmap"
+name = "W6_D30_03_env_vars"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_04_struct_builder"
+name = "W6_D30_04_server_config"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_05_route_handler"
+name = "W6_D30_05_metric_route"
 version = "0.1.0"
 
 [[package]]
-name = "W6_D30_06_query_builder"
+name = "W6_D30_06_access_log"
 version = "0.1.0"
 
 [[package]]

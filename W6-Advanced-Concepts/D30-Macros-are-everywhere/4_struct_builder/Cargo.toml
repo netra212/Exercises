@@ -1,5 +1,5 @@
 [package]
-name = "W6_D30_04_struct_builder"
+name = "W6_D30_04_server_config"
 version = "0.1.0"
 edition = "2024"
 [dependencies]

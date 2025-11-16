@@ -11,8 +11,8 @@ fn test_arc_mutex_wrapper() {
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::increment_counter;
-        let result = increment_counter();
+        use crate::setup::solution::count_print_jobs;
+        let result = count_print_jobs();
         assert_eq!(result, 10, "Counter should be incremented to 10 by all threads");
     }
 }
@@ -31,8 +31,8 @@ fn test_arc_clone_usage() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
         // The solution compiles and runs, which proves Arc::clone works correctly
-        use crate::setup::solution::increment_counter;
-        let result = increment_counter();
+        use crate::setup::solution::count_print_jobs;
+        let result = count_print_jobs();
         assert!(result > 0, "Threads should successfully increment the counter");
     }
 }
@@ -50,8 +50,8 @@ fn test_mutex_lock_usage() {
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::increment_counter;
-        let result = increment_counter();
+        use crate::setup::solution::count_print_jobs;
+        let result = count_print_jobs();
         assert_eq!(result, 10, "Mutex should prevent race conditions");
     }
 }
@@ -63,7 +63,7 @@ fn test_dereference_modification() {
     // Check for dereference operator to modify locked data
     let has_deref_modification = source_code.contains("*") &&
                                   (source_code.contains("*num") ||
-                                   source_code.contains("*my_turn") ||
+                                   source_code.contains("*config") ||
                                    source_code.contains("*counter"));
     assert!(
         has_deref_modification,
@@ -72,8 +72,8 @@ fn test_dereference_modification() {
 
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::increment_counter;
-        let result = increment_counter();
+        use crate::setup::solution::count_print_jobs;
+        let result = count_print_jobs();
         assert_eq!(result, 10, "Should successfully modify shared data");
     }
 }

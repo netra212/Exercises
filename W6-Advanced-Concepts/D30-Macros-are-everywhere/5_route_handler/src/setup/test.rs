@@ -2,7 +2,7 @@
 fn test_get_route_implementation() {
     let source_code = get_source_code();
     let has_get_pattern = source_code.contains("(GET $path:expr => $handler:expr)");
-    assert!(has_get_pattern, "route! macro should have a GET pattern matching arm");
+    assert!(has_get_pattern, "metric_route! macro should have a GET pattern matching arm");
 
     let has_get_println = source_code.contains(r#"println!("Registering GET {} -> handler", $path);"#);
     assert!(has_get_println, "GET arm should print registration message with path");
@@ -19,7 +19,7 @@ fn test_get_route_implementation() {
 fn test_post_route_implementation() {
     let source_code = get_source_code();
     let has_post_pattern = source_code.contains("(POST $path:expr => $handler:expr)");
-    assert!(has_post_pattern, "route! macro should have a POST pattern matching arm");
+    assert!(has_post_pattern, "metric_route! macro should have a POST pattern matching arm");
 
     let has_post_println = source_code.contains(r#"println!("Registering POST {} -> handler", $path);"#);
     assert!(has_post_println, "POST arm should print registration message with path");

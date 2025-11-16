@@ -1,17 +1,30 @@
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use W6_D27_04_test_benchmark::{vec_without_capacity, vec_with_capacity};
+use W6_D27_04_test_benchmark::{filter_customers_push, filter_customers_with_capacity, Customer};
 
-fn benchmark_without_capacity(c: &mut Criterion) {
-    c.bench_function("vec_without_capacity 1000", |b| {
-        b.iter(|| vec_without_capacity(black_box(1000)))
+fn create_test_customers(n: usize) -> Vec<Customer> {
+    (0..n)
+        .map(|i| Customer {
+            id: i as u32,
+            name: format!("Customer {}", i),
+            // Every 3rd customer is premium (total_spent > 1000)
+            total_spent: if i % 3 == 0 { 1500.0 } else { 500.0 },
+        })
+        .collect()
+}
+
+fn benchmark_filter_push(c: &mut Criterion) {
+    let customers = create_test_customers(1000);
+    c.bench_function("filter_customers_push 1000", |b| {
+        b.iter(|| filter_customers_push(black_box(&customers)))
     });
 }
 
-fn benchmark_with_capacity(c: &mut Criterion) {
-    c.bench_function("vec_with_capacity 1000", |b| {
-        b.iter(|| vec_with_capacity(black_box(1000)))
+fn benchmark_filter_with_capacity(c: &mut Criterion) {
+    let customers = create_test_customers(1000);
+    c.bench_function("filter_customers_with_capacity 1000", |b| {
+        b.iter(|| filter_customers_with_capacity(black_box(&customers)))
     });
 }
 
-criterion_group!(benches, benchmark_without_capacity, benchmark_with_capacity);
+criterion_group!(benches, benchmark_filter_push, benchmark_filter_with_capacity);
 criterion_main!(benches);

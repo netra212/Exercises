@@ -9,13 +9,13 @@ use std::time::{Duration, Instant};
 /* ========================================================== */
 
 fn main() {
-    println!("📊 Single Thread - MUST wait for each task\n");
+    println!("📦 Sequential - One worker doing all tasks\n");
 
     let start = Instant::now();
 
-    download_file(); // Takes 5 seconds - WAITING...
-    process_data(); // Takes 3 seconds - WAITING...
-    save_to_disk(); // Takes 2 seconds - WAITING...
+    package_item(); // Takes 5 seconds - WAITING...
+    print_label(); // Takes 3 seconds - WAITING...
+    update_inventory(); // Takes 2 seconds - WAITING...
 
     let elapsed = start.elapsed();
     println!("\n⏱️  Total time: {:.1} seconds", elapsed.as_secs_f64());
@@ -32,22 +32,22 @@ fn main() {
 /*                     ✨ FUNCTIONS ✨                        */
 /* ========================================================== */
 
-fn download_file() {
-    println!("📥 Downloading file... (5 seconds)");
+fn package_item() {
+    println!("📦 Packaging item... (5 seconds)");
     thread::sleep(Duration::from_secs(5));
-    println!("✅ Download complete!");
+    println!("✅ Packaging complete!");
 }
 
-fn process_data() {
-    println!("⚙️  Processing data... (3 seconds)");
+fn print_label() {
+    println!("🏷️  Printing shipping label... (3 seconds)");
     thread::sleep(Duration::from_secs(3));
-    println!("✅ Processing complete!");
+    println!("✅ Label printed!");
 }
 
-fn save_to_disk() {
-    println!("💾 Saving to disk... (2 seconds)");
+fn update_inventory() {
+    println!("📊 Updating inventory system... (2 seconds)");
     thread::sleep(Duration::from_secs(2));
-    println!("✅ Save complete!");
+    println!("✅ Inventory updated!");
 }
 
 /* ========================================================== */
@@ -55,7 +55,7 @@ fn save_to_disk() {
 /* ========================================================== */
 
 fn multi_thread_example() {
-    println!("🚀 Multi-Thread - All at same time!\n");
+    println!("🚀 Parallel - Warehouse team working together!\n");
 
     let start = Instant::now();
 
@@ -74,5 +74,5 @@ fn multi_thread_example() {
     let elapsed = start.elapsed();
     println!("\n⏱️  Total time: {:.1} seconds", elapsed.as_secs_f64());
     println!("(Only 5 seconds - the longest task!)\n");
-    println!("🎉 2x faster with threads!");
+    println!("🎉 2x faster with warehouse team!");
 }

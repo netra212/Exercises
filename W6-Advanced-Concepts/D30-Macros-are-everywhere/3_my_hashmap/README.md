@@ -1,17 +1,17 @@
 +++
-title = "my_hashmap"
-description = "Exercise for creating a custom hashmap! macro"
+title = "env vars"
+description = "Exercise for creating a custom environment variables macro"
 +++
 
 ## Background & Objectives
 
-Learn how to create a declarative macro that simplifies HashMap creation with a more readable syntax. Understand macro patterns, repetition, and how to generate code that expands into standard Rust constructs.
+Learn how to create a declarative macro that simplifies HashMap creation with a more readable syntax for environment variables. Understand macro patterns, repetition, and how to generate code that expands into standard Rust constructs.
 
 ## Specs
 
-Complete the TODOs in `src/main.rs` to implement a custom `hashmap!` macro:
+Complete the TODOs in `src/main.rs` to implement a custom `env_vars!` macro:
 
-1. Define the macro pattern: Create a pattern that accepts key-value pairs with `=>` separators
+1. Define the macro pattern: Create a pattern that accepts key-value pairs with `=>` separators for environment variable names and values
 2. Implement the macro body: Use repetition to insert all key-value pairs into a HashMap
 
 ### Run the Program

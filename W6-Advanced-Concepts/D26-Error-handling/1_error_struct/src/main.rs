@@ -8,56 +8,56 @@ use std::fmt;
 /* ========================================================== */
 
 #[derive(Debug)]
-enum NetworkError {
-    // TODO: Define three variants: Timeout, ConnectionRefused, InvalidUrl
+enum OrderError {
+    // TODO: Define three variants: OutOfStock, InvalidQuantity, PaymentFailed
     // Research: Enum variant syntax in Rust
-    Timeout,
-    ConnectionRefused,
-    InvalidUrl,
+    OutOfStock,
+    InvalidQuantity,
+    PaymentFailed,
 }
 
-impl fmt::Display for NetworkError {
+impl fmt::Display for OrderError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         // TODO: Implement Display trait to return user-friendly error messages
         // Research: Pattern matching in Display implementations
         match self {
-            NetworkError::Timeout => write!(f, "Error"),
-            NetworkError::ConnectionRefused => write!(f, "Error"),
-            NetworkError::InvalidUrl => write!(f, "Error"),
+            OrderError::OutOfStock => write!(f, "Error"),
+            OrderError::InvalidQuantity => write!(f, "Error"),
+            OrderError::PaymentFailed => write!(f, "Error"),
         }
     }
 }
 
-fn connect(_url: &str) -> Result<String, NetworkError> {
-    // TODO: Implement connect function that returns Result<String, NetworkError>
-    // - Return Err(NetworkError::InvalidUrl) if URL doesn't start with "http"
-    // - Return Err(NetworkError::Timeout) if URL contains "slow"
-    // - Return Err(NetworkError::ConnectionRefused) if URL contains "blocked"
-    // - Return Ok("Connected!".to_string()) for valid URLs
-    // Research: String methods (starts_with, contains), Result type
+fn place_order(_item: &str) -> Result<String, OrderError> {
+    // TODO: Implement place_order function that returns Result<String, OrderError>
+    // - Return Err(OrderError::OutOfStock) if item contains "soldout"
+    // - Return Err(OrderError::InvalidQuantity) if item contains "qty0"
+    // - Return Err(OrderError::PaymentFailed) if item contains "nopay"
+    // - Return Ok("Order placed!".to_string()) for valid orders
+    // Research: String methods (contains), Result type
     Ok(String::new())
 }
 
 fn main() {
-    println!("=== Network Error Handling ===");
+    println!("=== Order Processing ===");
 
     // Test your implementations
-    match connect("www.example.com") {
+    match place_order("laptop") {
         Ok(msg) => println!("✓ {}", msg),
         Err(err) => println!("✗ {}", err),
     }
 
-    match connect("https://slow-server.com") {
+    match place_order("phone-soldout") {
         Ok(msg) => println!("✓ {}", msg),
         Err(err) => println!("✗ {}", err),
     }
 
-    match connect("https://blocked-site.com") {
+    match place_order("tablet-qty0") {
         Ok(msg) => println!("✓ {}", msg),
         Err(err) => println!("✗ {}", err),
     }
 
-    match connect("https://example.com") {
+    match place_order("monitor-nopay") {
         Ok(msg) => println!("✓ {}", msg),
         Err(err) => println!("✗ {}", err),
     }

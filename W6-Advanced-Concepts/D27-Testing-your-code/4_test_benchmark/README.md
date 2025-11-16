@@ -9,19 +9,20 @@ Learn how to write benchmarks in Rust using the Criterion library to measure and
 
 ## Specs
 
-Complete the TODOs in `src/lib.rs` to implement two vector creation functions:
+Complete the TODOs in `src/lib.rs` to implement two customer filtering functions:
 
-1. `vec_without_capacity`: Create a vector without pre-allocation
-   - Use `Vec::new()` to create an empty vector
-   - Push numbers from 0 to n-1 into the vector using a loop
-   - Return the vector containing all elements
+1. `filter_customers_push`: Filter customers without pre-allocation
+   - Use `Vec::new()` to create an empty result vector
+   - Loop through customers and push premium customers (total_spent > 1000.0) into the result
+   - Return the vector containing filtered customers
 
-2. `vec_with_capacity`: Create a vector with pre-allocation
-   - Use `Vec::with_capacity(n)` to pre-allocate space for n elements
-   - Push numbers from 0 to n-1 into the vector using a loop
-   - Return the vector containing all elements
+2. `filter_customers_with_capacity`: Filter customers with pre-allocation
+   - Estimate capacity: assume ~30% of customers are premium (customers.len() / 3)
+   - Use `Vec::with_capacity()` to pre-allocate estimated space
+   - Loop through customers and push premium customers (total_spent > 1000.0) into the result
+   - Return the vector containing filtered customers
 
-Both functions should produce identical results, but `vec_with_capacity` should be significantly faster due to avoiding multiple memory reallocations.
+Both functions should produce identical results, but `filter_customers_with_capacity` should be faster due to avoiding multiple memory reallocations during the filtering process.
 
 ### Run the Program
 
@@ -41,7 +42,7 @@ cargo test
 cargo bench
 ```
 
-The benchmark results will show the performance difference between the two implementations. You should see that `vec_with_capacity` is faster because it avoids multiple memory reallocations.
+The benchmark results will show the performance difference between the two implementations. You should see that `filter_customers_with_capacity` is faster because it avoids multiple memory reallocations during the filtering process.
 
 ## Key Concepts
 

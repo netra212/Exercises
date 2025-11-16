@@ -1,48 +1,72 @@
 #[test]
-fn test_vec_without_capacity() {
+fn test_filter_customers_push() {
+    use crate::Customer;
+
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::vec_without_capacity;
-        let vec = vec_without_capacity(5);
-        assert_eq!(vec, vec![0, 1, 2, 3, 4]);
-        assert_eq!(vec.len(), 5);
+        use crate::setup::solution::filter_customers_push;
 
-        let vec_large = vec_without_capacity(100);
-        assert_eq!(vec_large.len(), 100);
-        assert_eq!(vec_large[0], 0);
-        assert_eq!(vec_large[99], 99);
+        let customers = vec![
+            Customer { id: 1, name: "Alice".to_string(), total_spent: 500.0 },
+            Customer { id: 2, name: "Bob".to_string(), total_spent: 1500.0 },
+            Customer { id: 3, name: "Charlie".to_string(), total_spent: 2000.0 },
+            Customer { id: 4, name: "Diana".to_string(), total_spent: 800.0 },
+        ];
+
+        let premium = filter_customers_push(&customers);
+        assert_eq!(premium.len(), 2, "Should filter 2 premium customers");
+        assert_eq!(premium[0].name, "Bob");
+        assert_eq!(premium[1].name, "Charlie");
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
     {
-        use crate::vec_without_capacity;
-        let vec = vec_without_capacity(5);
-        assert_eq!(vec.len(), 5);
+        use crate::filter_customers_push;
+
+        let customers = vec![
+            Customer { id: 1, name: "Alice".to_string(), total_spent: 500.0 },
+            Customer { id: 2, name: "Bob".to_string(), total_spent: 1500.0 },
+        ];
+
+        let premium = filter_customers_push(&customers);
+        // Just check it compiles and returns something
+        let _ = premium.len();
     }
 }
 
 #[test]
-fn test_vec_with_capacity() {
+fn test_filter_customers_with_capacity() {
+    use crate::Customer;
+
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::vec_with_capacity;
-        let vec = vec_with_capacity(5);
-        assert_eq!(vec, vec![0, 1, 2, 3, 4]);
-        assert_eq!(vec.len(), 5);
-        assert_eq!(vec.capacity(), 5, "Vector should have exact capacity of 5");
+        use crate::setup::solution::filter_customers_with_capacity;
 
-        let vec_large = vec_with_capacity(100);
-        assert_eq!(vec_large.len(), 100);
-        assert_eq!(vec_large.capacity(), 100, "Vector should have exact capacity of 100");
-        assert_eq!(vec_large[0], 0);
-        assert_eq!(vec_large[99], 99);
+        let customers = vec![
+            Customer { id: 1, name: "Alice".to_string(), total_spent: 500.0 },
+            Customer { id: 2, name: "Bob".to_string(), total_spent: 1500.0 },
+            Customer { id: 3, name: "Charlie".to_string(), total_spent: 2000.0 },
+            Customer { id: 4, name: "Diana".to_string(), total_spent: 800.0 },
+        ];
+
+        let premium = filter_customers_with_capacity(&customers);
+        assert_eq!(premium.len(), 2, "Should filter 2 premium customers");
+        assert_eq!(premium[0].name, "Bob");
+        assert_eq!(premium[1].name, "Charlie");
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
     {
-        use crate::vec_with_capacity;
-        let vec = vec_with_capacity(5);
-        assert_eq!(vec.len(), 5);
+        use crate::filter_customers_with_capacity;
+
+        let customers = vec![
+            Customer { id: 1, name: "Alice".to_string(), total_spent: 500.0 },
+            Customer { id: 2, name: "Bob".to_string(), total_spent: 1500.0 },
+        ];
+
+        let premium = filter_customers_with_capacity(&customers);
+        // Just check it compiles and returns something
+        let _ = premium.len();
     }
 }
 

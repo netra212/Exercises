@@ -3,7 +3,7 @@ fn test_arc_mutex_wrapper() {
     let source_code = get_source_code();
     let has_arc = source_code.contains("Arc::new(");
     let has_mutex = source_code.contains("Mutex::new(");
-    assert!(has_arc && has_mutex, "ToyBox should be wrapped in Arc::new(Mutex::new(...))");
+    assert!(has_arc && has_mutex, "AuditLog should be wrapped in Arc::new(Mutex::new(...))");
 }
 
 #[test]

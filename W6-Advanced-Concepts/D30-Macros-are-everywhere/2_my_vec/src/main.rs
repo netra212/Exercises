@@ -5,20 +5,20 @@ mod setup;
 /*                         🦀 MAIN 🦀                         */
 /* ========================================================== */
 
-macro_rules! my_vec {
-    // TODO: Implement the my_vec! macro that creates a Vec from a comma-separated list
-    // - Use the pattern $($element:expr),* to match any number of expressions
+macro_rules! config_list {
+    // TODO: Implement the config_list! macro that creates a Vec from a comma-separated list
+    // - Use the pattern $($setting:expr),* to match any number of expressions
     // - Create a new Vec using Vec::new()
-    // - Use $(...)* to repeat the push operation for each element
+    // - Use $(...)* to repeat the push operation for each setting
     // Research: macro_rules!, repetition patterns, expression fragments
-    ($($element:expr),*) => {{
+    ($($setting:expr),*) => {{
         let mut v = Vec::new();
-        // TODO: Use $(...)* pattern to push each element
+        // TODO: Use $(...)* pattern to push each setting
         v
     }};
 }
 
 fn main() {
-    let numbers: Vec<i32> = my_vec![1, 2, 3, 4, 5];
-    println!("{:?}", numbers); // [1, 2, 3, 4, 5]
+    let settings: Vec<&str> = config_list!["debug_mode", "max_retries", "timeout", "cache_enabled", "compression"];
+    println!("{:?}", settings); // ["debug_mode", "max_retries", "timeout", "cache_enabled", "compression"]
 }

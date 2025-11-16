@@ -1,57 +1,57 @@
 #[test]
-fn test_network_error_enum_variants() {
+fn test_order_error_enum_variants() {
     let source_code = get_source_code();
-    let has_timeout = source_code.contains("Timeout");
-    let has_connection_refused = source_code.contains("ConnectionRefused");
-    let has_invalid_url = source_code.contains("InvalidUrl");
-    assert!(has_timeout && has_connection_refused && has_invalid_url,
-            "NetworkError should have Timeout, ConnectionRefused, and InvalidUrl variants");
+    let has_out_of_stock = source_code.contains("OutOfStock");
+    let has_invalid_quantity = source_code.contains("InvalidQuantity");
+    let has_payment_failed = source_code.contains("PaymentFailed");
+    assert!(has_out_of_stock && has_invalid_quantity && has_payment_failed,
+            "OrderError should have OutOfStock, InvalidQuantity, and PaymentFailed variants");
 }
 
 #[test]
 fn test_display_implementation() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::NetworkError;
-        let timeout = NetworkError::Timeout;
-        let msg = format!("{}", timeout);
-        assert!(msg.contains("timed out") || msg.contains("Timeout"),
-                "Display should provide meaningful error message for Timeout");
+        use crate::setup::solution::OrderError;
+        let out_of_stock = OrderError::OutOfStock;
+        let msg = format!("{}", out_of_stock);
+        assert!(msg.contains("out of stock") || msg.contains("OutOfStock"),
+                "Display should provide meaningful error message for OutOfStock");
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
     {
         let source_code = get_source_code();
         let has_display_impl = source_code.contains("impl") && source_code.contains("Display");
-        assert!(has_display_impl, "NetworkError should implement the Display trait");
+        assert!(has_display_impl, "OrderError should implement the Display trait");
     }
 }
 
 #[test]
-fn test_connect_function() {
+fn test_place_order_function() {
     #[cfg(all(feature = "solution", solution_exists))]
     {
-        use crate::setup::solution::connect;
+        use crate::setup::solution::place_order;
 
-        let invalid = connect("www.example.com");
-        assert!(invalid.is_err(), "Should return InvalidUrl error for URL without http");
+        let out_of_stock = place_order("phone-soldout");
+        assert!(out_of_stock.is_err(), "Should return OutOfStock error for soldout items");
 
-        let timeout = connect("https://slow-server.com");
-        assert!(timeout.is_err(), "Should return Timeout error for slow URL");
+        let invalid_qty = place_order("tablet-qty0");
+        assert!(invalid_qty.is_err(), "Should return InvalidQuantity error for qty0");
 
-        let refused = connect("https://blocked-site.com");
-        assert!(refused.is_err(), "Should return ConnectionRefused error for blocked URL");
+        let payment_failed = place_order("monitor-nopay");
+        assert!(payment_failed.is_err(), "Should return PaymentFailed error for nopay");
 
-        let success = connect("https://example.com");
-        assert!(success.is_ok(), "Should succeed for valid URL");
+        let success = place_order("laptop");
+        assert!(success.is_ok(), "Should succeed for valid order");
         let msg = success.unwrap();
-        assert!(msg.contains("Connected"), "Success message should contain 'Connected'");
+        assert!(msg.contains("Order placed"), "Success message should contain 'Order placed'");
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
     {
-        use crate::connect;
-        let result = connect("www.example.com");
+        use crate::place_order;
+        let result = place_order("phone-soldout");
         let _ = result.is_err();
     }
 }

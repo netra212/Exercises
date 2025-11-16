@@ -1,21 +1,21 @@
 +++
-title = "my vec"
-description = "Exercise for creating a custom vec! macro"
+title = "config list"
+description = "Exercise for creating a custom config collection macro"
 +++
 
 ## Background & Objectives
 
-Learn how to create declarative macros in Rust using `macro_rules!`. Understand how macros work at compile time to generate repetitive code patterns. This exercise demonstrates how to implement a simplified version of Rust's `vec!` macro.
+Learn how to create declarative macros in Rust using `macro_rules!`. Understand how macros work at compile time to generate repetitive code patterns. This exercise demonstrates how to implement a macro for collecting configuration settings into a Vec.
 
 ## Specs
 
-Complete the TODOs in `src/main.rs` to implement a custom `my_vec!` macro:
+Complete the TODOs in `src/main.rs` to implement a custom `config_list!` macro:
 
-1. `my_vec!` macro: Create a declarative macro that accepts a comma-separated list of elements and creates a `Vec` containing those elements
-   - The macro should handle any number of elements (including zero)
+1. `config_list!` macro: Create a declarative macro that accepts a comma-separated list of configuration settings and creates a `Vec` containing those settings
+   - The macro should handle any number of settings (including zero)
    - It should work with any type that can be pushed into a `Vec`
-   - Use the `$($element:expr),*` pattern to capture variable numbers of arguments
-   - Generate code that creates a new `Vec` and pushes each element
+   - Use the `$($setting:expr),*` pattern to capture variable numbers of arguments
+   - Generate code that creates a new `Vec` and pushes each setting
 
 ### Run the Program
 
@@ -33,6 +33,6 @@ cargo test
 
 - Declarative macros with `macro_rules!`
 - Repetition patterns in macros (`$(...),*`)
-- Expression fragments (`$element:expr`)
+- Expression fragments (`$setting:expr`)
 - Compile-time code generation
-- Understanding how Rust's built-in `vec!` macro works
+- Building collection macros for configuration management

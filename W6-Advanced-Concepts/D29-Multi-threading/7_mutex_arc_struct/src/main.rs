@@ -5,9 +5,9 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 
 #[derive(Debug)]
-struct ToyBox {
-    toy_name: String,
-    times_played: i32,
+struct AuditLog {
+    latest_entry: String,
+    entries_logged: i32,
 }
 
 /* ========================================================== */
@@ -15,48 +15,48 @@ struct ToyBox {
 /* ========================================================== */
 
 fn main() {
-    println!("🧸 Kids Playing with a Fancy Toy Box!\n");
+    println!("📝 Multiple Services Writing to Shared Audit Log!\n");
 
-    // TODO: Wrap ToyBox in Arc<Mutex<>> to share it safely across threads
+    // TODO: Wrap AuditLog in Arc<Mutex<>> to share it safely across threads
     // Research: Why do we need both Arc and Mutex for shared mutable state?
-    let toy_box = Arc::new(Mutex::new(ToyBox {
-        toy_name: "New Teddy".to_string(),
-        times_played: 0,
+    let audit_log = Arc::new(Mutex::new(AuditLog {
+        latest_entry: "System initialized".to_string(),
+        entries_logged: 0,
     }));
 
-    let mut kids = vec![];
+    let mut services = vec![];
 
-    // Let 5 kids play
-    for kid_id in 1..=5 {
-        // TODO: Clone the Arc to give each thread a reference to the ToyBox
+    // Let 5 services write to the log
+    for service_id in 1..=5 {
+        // TODO: Clone the Arc to give each thread a reference to the AuditLog
         // Research: What is the difference between Arc::clone() and .clone()?
-        let my_toy_box = Arc::clone(&toy_box);
+        let my_audit_log = Arc::clone(&audit_log);
 
-        let kid = thread::spawn(move || {
-            // TODO: Lock the Mutex to access the ToyBox data
+        let service = thread::spawn(move || {
+            // TODO: Lock the Mutex to access the AuditLog data
             // Research: What happens if you try to access the data without locking?
-            let mut my_turn = my_toy_box.lock().unwrap();
+            let mut entry = my_audit_log.lock().unwrap();
 
-            println!("👧 Kid {}: It's my turn to play!", kid_id);
+            println!("🔧 Service {}: Writing to audit log!", service_id);
 
-            // Play with toy
-            my_turn.times_played += 1;
-            my_turn.toy_name = format!("Happy Teddy (played {} times)", my_turn.times_played);
+            // Write audit entry
+            entry.entries_logged += 1;
+            entry.latest_entry = format!("Service {} action logged (entry #{})", service_id, entry.entries_logged);
 
-            println!("👧 Kid {}: Now the toy is: {:?}", kid_id, my_turn);
+            println!("🔧 Service {}: Log updated: {:?}", service_id, entry);
 
-            // my_turn is dropped here - toy goes back in box!
+            // entry is dropped here - audit log lock is released!
         });
 
-        kids.push(kid);
+        services.push(service);
     }
 
-    // Wait for all kids to finish
-    for kid in kids {
-        kid.join().unwrap();
+    // Wait for all services to finish
+    for service in services {
+        service.join().unwrap();
     }
 
-    // Let's see how many times the toy was played with
-    let final_toy = toy_box.lock().unwrap();
-    println!("\n📊 End of day toy status: {:?}", *final_toy);
+    // Let's see the final audit log state
+    let final_log = audit_log.lock().unwrap();
+    println!("\n📊 Final audit log state: {:?}", *final_log);
 }
