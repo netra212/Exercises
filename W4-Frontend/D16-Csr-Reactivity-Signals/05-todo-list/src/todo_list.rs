@@ -3,20 +3,24 @@ use web_sys::{KeyboardEvent, MouseEvent};
 
 #[component]
 pub fn TodoList() -> impl IntoView {
+    // TODO: Create a signal to store the list of todos
+    // Hint: Use RwSignal with a Vec<String>, initialize with "Learn Leptos"
     let todos = RwSignal::new(vec!["Learn Leptos".to_string()]);
+
+    // TODO: Create a signal to store the new todo input text
+    // Hint: Use RwSignal with String::new()
     let new_todo = RwSignal::new(String::new());
 
+    // TODO: Implement add_todo function
+    // Hint: Check if new_todo is not empty after trimming, then push to todos and clear new_todo
     let add_todo = move |_: MouseEvent| {
-        if !new_todo.get().trim().is_empty() {
-            todos.update(|todos| todos.push(new_todo.get()));
-            new_todo.set(String::new());
-        }
+        // TODO: Implement add logic
     };
 
-    let remove_todo = move |index: usize| {
-        todos.update(|todos| {
-            todos.remove(index);
-        });
+    // TODO: Implement remove_todo function
+    // Hint: Update todos by removing the item at the given index
+    let remove_todo = move |_index: usize| {
+        // TODO: Implement remove logic
     };
 
     view! {
@@ -33,10 +37,7 @@ pub fn TodoList() -> impl IntoView {
                     }
                     on:keypress=move |ev: KeyboardEvent| {
                         if ev.key() == "Enter" {
-                            if !new_todo.get().trim().is_empty() {
-                                todos.update(|todos| todos.push(new_todo.get()));
-                                new_todo.set(String::new());
-                            }
+                            // TODO: Add todo on Enter key press
                         }
                     }
                 />
