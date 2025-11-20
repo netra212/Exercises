@@ -9,19 +9,19 @@ pub struct AuthFormDto {
     pub password: String,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 pub struct AuthData {
     pub is_authenticated: bool,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 pub struct AuthResponse {
     pub is_authenticated: bool,
     pub success: bool,
     pub errors: Option<AuthFieldErrors>,
 }
 
-#[derive(Serialize)]
+#[derive(Serialize, Deserialize)]
 pub struct AuthFieldErrors {
     pub email: Option<String>,
     pub password: Option<String>,

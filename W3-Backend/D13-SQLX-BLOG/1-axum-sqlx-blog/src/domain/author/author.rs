@@ -1,7 +1,7 @@
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use time::OffsetDateTime;
 
@@ -9,7 +9,7 @@ use crate::app_state::AppState;
 use crate::domain::author::dto::{CreateAuthorDto, DeleteAuthorResult, UpdateAuthorDto};
 use crate::domain::author::error::AuthorError;
 
-#[derive(Debug, Serialize, FromRow)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Author {
     pub id: i32,
     pub name: String,

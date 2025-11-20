@@ -8,7 +8,9 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "dotenvy",
+ "http-body-util",
  "serde",
+ "serde_json",
  "sqlx",
  "thiserror 1.0.69",
  "time",

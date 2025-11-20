@@ -3,7 +3,7 @@ use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Redirect};
 use nanoid::nanoid;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use time::OffsetDateTime;
 
@@ -11,7 +11,7 @@ use crate::app_state::AppState;
 use crate::domain::url::dtos::{CreateUrl, CreateUrlRecord, CreateUrlResponse, UrlStats};
 use crate::domain::url::error::AppError;
 
-#[derive(Debug, Serialize, FromRow)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Url {
     pub id: i32,
     pub original_url: String,

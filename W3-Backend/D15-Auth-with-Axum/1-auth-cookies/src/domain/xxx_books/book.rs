@@ -2,7 +2,7 @@ use axum::extract::State;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::{Extension, Json};
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use time::OffsetDateTime;
 
@@ -12,7 +12,7 @@ use crate::domain::error::app_error::AppError;
 use crate::domain::user::current_user::CurrentUser;
 use crate::domain::xxx_books::data::BooksData;
 
-#[derive(Debug, Serialize, FromRow)]
+#[derive(Debug, Serialize, Deserialize, FromRow)]
 pub struct Book {
     pub id: i32,
     pub title: String,

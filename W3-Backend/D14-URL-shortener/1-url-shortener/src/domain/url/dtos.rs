@@ -6,7 +6,7 @@ pub struct CreateUrl {
     pub original_url: String,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct CreateUrlResponse {
     pub short_code: String,
     pub short_url: String,
@@ -29,10 +29,11 @@ impl From<CreateUrlRecord> for CreateUrlResponse {
     }
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct UrlStats {
     pub short_code: String,
     pub original_url: String,
     pub click_count: i32,
+    #[serde(with = "time::serde::iso8601")]
     pub created_at: OffsetDateTime,
 }

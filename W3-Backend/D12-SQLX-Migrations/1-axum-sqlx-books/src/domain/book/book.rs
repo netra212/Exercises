@@ -1,14 +1,14 @@
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 
 use crate::app_state::AppState;
 use crate::domain::book::dto::{CreateBookDto, DeleteBookResult, UpdateBookDto};
 use crate::domain::book::error::BookError;
 
-#[derive(Debug, Serialize, Clone, FromRow)]
+#[derive(Debug, Serialize, Deserialize, Clone, FromRow)]
 pub struct Book {
     pub id: i32,
     pub title: String,
