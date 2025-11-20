@@ -2,13 +2,13 @@ use axum::Json;
 use axum::extract::{Path, Query, State};
 use axum::http::StatusCode;
 use axum::response::IntoResponse;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::domain::book::dto::{CreateBookDto, Pagination, UpdateBookDto};
 use crate::domain::book::error::BookApiError;
 use crate::utils::db::DbArcRwLock;
 
-#[derive(Debug, Serialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct Book {
     pub id: i32,
     pub title: String,

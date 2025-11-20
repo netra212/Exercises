@@ -3,14 +3,11 @@ use std::time::Duration;
 use tokio::net::TcpListener;
 use tower::ServiceBuilder;
 use tower_http::trace::TraceLayer;
+use W3_D11_01_axum_backend_books::{constants, domain, utils};
 
-mod constants;
-mod domain;
-mod utils;
-
-use crate::constants::others::PORT_8000;
-use crate::domain::book::routes::books_routes;
-use crate::utils::{
+use constants::others::PORT_8000;
+use domain::book::routes::books_routes;
+use utils::{
     db::DbArcRwLock, handle_timeout_error::handle_timeout_error, setup_tracing::setup_tracing,
 };
 
