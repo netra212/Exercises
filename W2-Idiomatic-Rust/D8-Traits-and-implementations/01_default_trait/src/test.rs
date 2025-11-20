@@ -1,39 +1,56 @@
-use super::Person;
+use super::{
+    create_custom_player_config, create_default_game_config, create_hard_mode_config,
+    reset_config_to_defaults, GameConfig,
+};
 
 #[test]
-fn test_person_default() {
-    let person = Person::default();
+fn test_create_default_game_config() {
+    let config = create_default_game_config();
 
-    assert_eq!(person.first_name, "John");
-    assert_eq!(person.last_name, "Doe");
-    assert_eq!(person.age, 25);
-    assert_eq!(person.location, "New York");
+    assert_eq!(config.player_name, "Player1");
+    assert_eq!(config.difficulty, "Normal");
+    assert_eq!(config.sound_enabled, true);
+    assert_eq!(config.auto_save, true);
+    assert_eq!(config.graphics_quality, "Medium");
 }
 
 #[test]
-fn test_person_partial_override() {
-    let person = Person {
-        first_name: "Samantha".into(),
-        ..Person::default()
-    };
+fn test_create_custom_player_config() {
+    let config = create_custom_player_config("Alice".to_string());
 
-    assert_eq!(person.first_name, "Samantha");
-    assert_eq!(person.last_name, "Doe");
-    assert_eq!(person.age, 25);
-    assert_eq!(person.location, "New York");
+    assert_eq!(config.player_name, "Alice");
+    assert_eq!(config.difficulty, "Normal");
+    assert_eq!(config.sound_enabled, true);
+    assert_eq!(config.auto_save, true);
+    assert_eq!(config.graphics_quality, "Medium");
 }
 
 #[test]
-fn test_person_full_override() {
-    let person = Person {
-        first_name: "Alice".into(),
-        last_name: "Smith".into(),
-        age: 30,
-        location: "London".into(),
+fn test_create_hard_mode_config() {
+    let config = create_hard_mode_config();
+
+    assert_eq!(config.player_name, "Player1");
+    assert_eq!(config.difficulty, "Hard");
+    assert_eq!(config.sound_enabled, true);
+    assert_eq!(config.auto_save, true);
+    assert_eq!(config.graphics_quality, "High");
+}
+
+#[test]
+fn test_reset_config_to_defaults() {
+    let mut config = GameConfig {
+        player_name: "Bob".to_string(),
+        difficulty: "Easy".to_string(),
+        sound_enabled: false,
+        auto_save: false,
+        graphics_quality: "Low".to_string(),
     };
 
-    assert_eq!(person.first_name, "Alice");
-    assert_eq!(person.last_name, "Smith");
-    assert_eq!(person.age, 30);
-    assert_eq!(person.location, "London");
+    reset_config_to_defaults(&mut config);
+
+    assert_eq!(config.player_name, "Player1");
+    assert_eq!(config.difficulty, "Normal");
+    assert_eq!(config.sound_enabled, true);
+    assert_eq!(config.auto_save, true);
+    assert_eq!(config.graphics_quality, "Medium");
 }

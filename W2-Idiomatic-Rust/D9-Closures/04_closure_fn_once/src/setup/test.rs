@@ -175,15 +175,15 @@ fn test_execute_once_functionality() {
         let result = execute_once(|| 42);
         assert_eq!(result, 42);
 
-        let result2 = execute_once(|| "hello".to_string());
-        assert_eq!(result2, "hello");
+        let result2 = execute_once(|| 100);
+        assert_eq!(result2, 100);
 
-        let result3 = execute_once(|| vec![1, 2, 3]);
-        assert_eq!(result3, vec![1, 2, 3]);
+        let result3 = execute_once(|| 5 + 10);
+        assert_eq!(result3, 15);
 
-        let captured_value = String::from("captured");
-        let result4 = execute_once(move || captured_value.len());
-        assert_eq!(result4, 8);
+        let captured_value = 20;
+        let result4 = execute_once(move || captured_value * 2);
+        assert_eq!(result4, 40);
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
