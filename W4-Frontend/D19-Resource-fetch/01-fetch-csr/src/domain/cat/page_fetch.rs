@@ -15,7 +15,7 @@ pub fn PageFetch() -> impl IntoView {
         <div>
             <label>"How many cats would you like?"</label>
             <Input
-                r#type="number"
+                attr:r#type="number"
                 prop:value=move || cat_count.get().to_string()
                 on:input=move |ev| {
                     let input_element = event_target::<web_sys::HtmlInputElement>(&ev);

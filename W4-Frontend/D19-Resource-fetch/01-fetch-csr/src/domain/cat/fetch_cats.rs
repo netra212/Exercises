@@ -23,10 +23,11 @@ pub async fn fetch_cats(count: CatCount) -> Result<Vec<String>, Error> {
         // convert it to JSON
         .json::<Vec<MyCat>>()
         .await?
-        // extract the URL field for each cat
+        // TODO: Extract the URL field for each cat and return Vec<String>
+        // Hint: Use into_iter(), take(count), map to extract cat.url, and collect()
         .into_iter()
         .take(count)
-        .map(|cat| cat.url)
+        .map(|_cat| String::new())
         .collect::<Vec<_>>();
         Ok(res)
     } else {

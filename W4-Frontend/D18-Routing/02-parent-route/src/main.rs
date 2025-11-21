@@ -1,6 +1,6 @@
 use leptos::prelude::*;
 
-use rustify__W4_install_tailwind::app::App;
+use w4_d18_routing_parent_route::app::App;
 
 // 💁 Run `trunk serve --open` to launch the app 🚀
 

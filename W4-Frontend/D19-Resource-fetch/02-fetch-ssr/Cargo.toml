@@ -40,7 +40,7 @@ opt-level = 'z'
 
 
 [[workspace.metadata.leptos]]
-name = "leptos_basics"
+name = "w4_d19_resource_fetch_ssr"
 bin-package = "server"
 lib-package = "frontend"
 site-root = "target/site"

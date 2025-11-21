@@ -1,12 +1,12 @@
 use leptos::prelude::*;
-use leptos_ui::input;
+use leptos_ui::void;
 
 use crate::components::ui::_styles::STYLES;
 
 mod components {
     use super::*;
 
-    input! {Input,
+    void! {Input, input,
         STYLES::PLACEHOLDER_MUTED_FOREGROUND,
         STYLES::FILE_STYLES,
         STYLES::DISABLED_NOT_ALLOWED,

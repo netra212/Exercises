@@ -4,7 +4,9 @@ use leptos_router::hooks::use_location;
 pub struct QUERY;
 
 impl QUERY {
-    pub const DEMO: &str = "demo";
+    // TODO: Set the correct value for DEMO constant
+    // Hint: It should be "demo"
+    pub const DEMO: &str = "";
 }
 
 /* ========================================================== */

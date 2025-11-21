@@ -29,6 +29,11 @@ impl ParamsUtils {
 pub struct PARAM {}
 
 impl PARAM {
-    pub const NAME: &str = "name";
-    pub const ID: &str = "id";
+    // TODO: Set the correct value for NAME constant
+    // Hint: It should be "name"
+    pub const NAME: &str = "";
+
+    // TODO: Set the correct value for ID constant
+    // Hint: It should be "id"
+    pub const ID: &str = "";
 }

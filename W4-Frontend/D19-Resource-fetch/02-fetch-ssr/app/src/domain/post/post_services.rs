@@ -4,13 +4,13 @@ use serde::{Deserialize, Serialize};
 const BASE_URL: &str = "https://jsonplaceholder.typicode.com/posts";
 const LIMIT: usize = 5;
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+// TODO: Add PartialEq and Eq to derives to enable equality comparison
+#[derive(Debug, Clone, Hash, Serialize, Deserialize)]
 pub struct PostDto {
     pub id: i32,
-    pub title: String,
-    pub body: String,
-    #[serde(rename = "userId")]
-    pub user_id: i32,
+    // TODO: Add title field of type String
+    // TODO: Add body field of type String
+    // TODO: Add user_id field of type i32 with #[serde(rename = "userId")] attribute
 }
 
 
@@ -20,15 +20,10 @@ pub struct PostDto {
 
 #[server(GetPosts)]
 pub async fn get_posts() -> Result<Vec<PostDto>, ServerFnError> {
-    let resp = match reqwest::get(format!("{BASE_URL}?_limit={LIMIT}")).await {
-        Ok(response) => response,
-        Err(err) => return Err(ServerFnError::ServerError(err.to_string())),
-    };
-    
-    let posts = match resp.json::<Vec<PostDto>>().await {
-        Ok(data) => data,
-        Err(err) => return Err(ServerFnError::ServerError(err.to_string())),
-    };
-    
-    Ok(posts)
+    // TODO: Implement the get_posts server function
+    // Hint: Make a reqwest::get to BASE_URL with _limit query parameter
+    // Hint: Parse the response as JSON Vec<PostDto>
+    // Hint: Return Ok(posts) on success or Err(ServerFnError::ServerError) on error
+
+    Ok(vec![])
 }
