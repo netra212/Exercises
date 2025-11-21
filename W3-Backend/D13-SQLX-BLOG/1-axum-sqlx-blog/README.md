@@ -24,6 +24,12 @@ Study the reference implementations:
 cargo run
 ```
 
+### Test the Program
+
+```bash
+cargo test
+```
+
 Test with `requests.http` or curl.
 
 ## Key Concepts

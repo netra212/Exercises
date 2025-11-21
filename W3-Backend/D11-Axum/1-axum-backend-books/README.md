@@ -17,10 +17,14 @@ Implement these handlers:
 - **`update`** - Update a book by ID
 - **`delete`** - Delete a book by ID
 
-### Run & Test
+### Run the Program
 
 ```bash
 cargo run
 ```
 
-Test with `requests.http` or curl.
+### Test the Program
+
+```bash
+cargo test
+```

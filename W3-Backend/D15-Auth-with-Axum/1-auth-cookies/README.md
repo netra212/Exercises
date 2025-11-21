@@ -24,6 +24,12 @@ Use tower_sessions for session management and bcrypt for password hashing.
 cargo run
 ```
 
+### Test the Program
+
+```bash
+cargo test
+```
+
 ## Key Concepts
 
 - Cookie-based authentication and session management

@@ -25,6 +25,12 @@ Use `sqlx::query_as!` for type-safe queries.
 cargo run
 ```
 
+### Test the Program
+
+```bash
+cargo test
+```
+
 ## Key Concepts
 
 - Database migrations with SQLX
