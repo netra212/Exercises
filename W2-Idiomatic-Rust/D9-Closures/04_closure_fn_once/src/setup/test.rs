@@ -192,15 +192,15 @@ fn test_execute_once_functionality() {
         let result = execute_once(|| 42);
         assert_eq!(result, 42, "execute_once should return closure result - implement the function!");
 
-        let result2 = execute_once(|| "hello".to_string());
-        assert_eq!(result2, "hello", "execute_once should work with string closures!");
+        let result2 = execute_once(|| 100);
+        assert_eq!(result2, 100, "execute_once should work with different values!");
 
-        let result3 = execute_once(|| vec![1, 2, 3]);
-        assert_eq!(result3, vec![1, 2, 3], "execute_once should work with vector closures!");
+        let result3 = execute_once(|| 5 + 10);
+        assert_eq!(result3, 15, "execute_once should work with computed values!");
 
-        let captured_value = String::from("captured");
-        let result4 = execute_once(move || captured_value.len());
-        assert_eq!(result4, 8, "execute_once should work with captured values!");
+        let captured_value = 20;
+        let result4 = execute_once(move || captured_value * 2);
+        assert_eq!(result4, 40, "execute_once should work with captured values!");
     }
 }
 

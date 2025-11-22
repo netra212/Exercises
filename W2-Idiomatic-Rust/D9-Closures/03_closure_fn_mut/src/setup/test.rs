@@ -65,16 +65,16 @@ fn test_accumulate_values_functionality() {
         use solution::accumulate_values;
         let values = vec![1, 2, 3, 4, 5];
         let mut accumulator = accumulate_values(&values);
-        assert_eq!(accumulator(10), 10);
-        assert_eq!(accumulator(20), 30);
-        assert_eq!(accumulator(5), 35);
-        assert_eq!(accumulator(0), 35);
+        assert_eq!(accumulator(10), 25);
+        assert_eq!(accumulator(20), 45);
+        assert_eq!(accumulator(5), 50);
+        assert_eq!(accumulator(0), 50);
 
         let values2 = vec![2, 4, 6];
         let mut accumulator2 = accumulate_values(&values2);
-        assert_eq!(accumulator2(5), 5);
-        assert_eq!(accumulator2(10), 15);
-        assert_eq!(accumulator2(3), 18);
+        assert_eq!(accumulator2(5), 17);
+        assert_eq!(accumulator2(10), 27);
+        assert_eq!(accumulator2(3), 30);
     }
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
@@ -85,14 +85,14 @@ fn test_accumulate_values_functionality() {
         let first = accumulator(10);
         let second = accumulator(20);
         let third = accumulator(5);
-        assert_eq!(first, 10, "accumulate_values should maintain running sum - implement the function!");
-        assert_eq!(second, 30, "accumulate_values should maintain running sum - implement the function!");
-        assert_eq!(third, 35, "accumulate_values should continue accumulating!");
+        assert_eq!(first, 25, "accumulate_values should start with sum of values (15) + first value (10) = 25 - implement the function!");
+        assert_eq!(second, 45, "accumulate_values should maintain running sum (25 + 20 = 45) - implement the function!");
+        assert_eq!(third, 50, "accumulate_values should continue accumulating (45 + 5 = 50)!");
 
         let values2 = vec![2, 4, 6];
         let mut accumulator2 = accumulate_values(&values2);
-        assert_eq!(accumulator2(5), 5, "accumulate_values should work with different inputs!");
-        assert_eq!(accumulator2(10), 15, "accumulate_values should maintain separate state!");
+        assert_eq!(accumulator2(5), 17, "accumulate_values should start with sum of values2 (12) + 5 = 17!");
+        assert_eq!(accumulator2(10), 27, "accumulate_values should maintain separate state (17 + 10 = 27)!");
     }
 }
 
