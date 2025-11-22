@@ -6,17 +6,17 @@
 # Exit on error
 set -e
 
-# Load env variables
+# Load .env file (containing POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DATABASE, etc.)
 source .env
 
-echo "Terminating all connections to database: $PGDATABASE"
-psql -h 127.0.0.1 -U "$PGUSER" -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$PGDATABASE';"
+echo "Terminating all connections to database: $POSTGRES_DATABASE"
+psql -h 127.0.0.1 -U "$POSTGRES_USER" -d postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$POSTGRES_DATABASE';"
 
-echo "Dropping database: $PGDATABASE"
-psql -h 127.0.0.1 -U "$PGUSER" -d postgres -c "DROP DATABASE IF EXISTS $PGDATABASE;"
+echo "Dropping database: $POSTGRES_DATABASE"
+psql -h 127.0.0.1 -U "$POSTGRES_USER" -d postgres -c "DROP DATABASE IF EXISTS $POSTGRES_DATABASE;"
 
-echo "Creating database: $PGDATABASE"
-psql -h 127.0.0.1 -U "$PGUSER" -d postgres -c "CREATE DATABASE $PGDATABASE;"
+echo "Creating database: $POSTGRES_DATABASE"
+psql -h 127.0.0.1 -U "$POSTGRES_USER" -d postgres -c "CREATE DATABASE $POSTGRES_DATABASE;"
 
 echo "Running migrations with sqlx"
 sqlx migrate run
