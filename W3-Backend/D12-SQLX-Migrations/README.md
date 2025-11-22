@@ -20,8 +20,7 @@ Learn to work with databases in Rust using SQLx, a compile-time checked SQL libr
 ## Exercises
 
 ### Core Exercises
-- **axum-sqlx-books** - Books API with SQLx database integration
-- **axum-sqlx-todos-sqlx-postgres** - Full-stack TODO application with PostgreSQL
+- **1-axum-sqlx-books** - Books API with SQLx database integration
 
 ## Key Concepts
 

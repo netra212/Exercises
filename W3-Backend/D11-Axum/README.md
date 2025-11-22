@@ -20,9 +20,7 @@ Learn to build web applications with Axum, a web framework that leverages Rust's
 ## Exercises
 
 ### Core Exercises
-- **1_axum_backend_books** - Building a REST API for managing books
-- **⭐1_axum_backend_books** - Enhanced books API with additional features
-- **⭐__axum-backend-todos** - Complete TODO application backend
+- **1-axum-backend-books** - Building a REST API for managing books
 
 ## Key Concepts
 

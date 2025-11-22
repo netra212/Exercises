@@ -19,7 +19,7 @@ Learn to build secure authentication systems with cookie-based sessions and pass
 ## Exercises
 
 ### Core Exercises
-- **⭐-1-auth-cookies** - Cookie-based authentication with sessions
+- **1-auth-cookies** - Cookie-based authentication with sessions
 
 ## Key Concepts
 

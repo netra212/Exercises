@@ -20,7 +20,7 @@ Learn to build a production-ready URL shortening service with database integrati
 ## Exercises
 
 ### Core Exercises
-- **01_axum_url_shortener** - Complete URL shortener service with Axum and SQLx
+- **1-url-shortener** - Complete URL shortener service with Axum and SQLx
 
 ## Key Concepts
 

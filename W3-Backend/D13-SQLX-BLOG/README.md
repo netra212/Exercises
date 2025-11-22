@@ -20,7 +20,7 @@ Build a complete blog application that combines Axum web framework with SQLx dat
 ## Exercises
 
 ### Core Exercises
-- **1-sqlx-blog** - Complete blog backend with posts, authors, and database integration
+- **1-axum-sqlx-blog** - Complete blog backend with posts, authors, and database integration
 
 ## Key Concepts
 
