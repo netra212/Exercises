@@ -22,7 +22,5 @@ pub fn SimpleCounter() -> impl IntoView {
     // - A <span> that displays "Value: " {value} "!"
     // - A <button> with on:click=increment that displays "+1"
 
-    view! {
-        <div>"TODO: Implement the counter component here"</div>
-    }
+    view! { <div>"TODO: Implement the counter component here"</div> }
 }

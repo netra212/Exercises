@@ -35,11 +35,7 @@ pub fn TodoList() -> impl IntoView {
                     on:input=move |ev| {
                         new_todo.set(event_target_value(&ev));
                     }
-                    on:keypress=move |ev: KeyboardEvent| {
-                        if ev.key() == "Enter" {
-                            // TODO: Add todo on Enter key press
-                        }
-                    }
+                    on:keypress=move |ev: KeyboardEvent| { if ev.key() == "Enter" {} }
                 />
                 <button on:click=add_todo>"Add"</button>
             </div>
