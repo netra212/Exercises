@@ -11,7 +11,6 @@ use leptos_axum::{LeptosRoutes, generate_route_list};
 async fn main() {
     // TODO: Get Leptos configuration using get_configuration(None)
     // TODO: Extract site_addr and leptos_options from configuration
-    todo!();
 
     // TODO: Generate route list from App component using generate_route_list
 

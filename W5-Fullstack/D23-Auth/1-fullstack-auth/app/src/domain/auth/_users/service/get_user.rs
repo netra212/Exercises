@@ -8,5 +8,5 @@ pub async fn get_user() -> Result<Option<User>, ServerFnError> {
 
     // TODO: Get auth context using auth()?
     // TODO: Return Ok(auth.current_user) to get the current authenticated user
-    todo!();
+    Ok(None)
 }
