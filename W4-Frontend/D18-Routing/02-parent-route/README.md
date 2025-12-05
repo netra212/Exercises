@@ -1,41 +1,22 @@
 +++
-title = "parent route"
-description = "Exercise for parent route"
+title = "Parent Routes"
+description = "Exercise for nested routing with ParentRoute"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Learn to create nested routes using `ParentRoute` in Leptos. This exercise teaches how to create layout components that wrap child routes.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Complete the TODOs in:
+- **`src/routing/page_home.rs`** - Implement the home page
+- **`src/domain/user/routing/user_profile_page.rs`** - Implement the user profile page
 
+Study `src/app.rs` to see how `ParentRoute` wraps child routes with `UserLayout`.
 
-### 2. Init the UI
-
-```bash
-cargo install ui-cli --force
-
-ui init
-```
-
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Run the Program
 
 ```bash
-ui add button
+trunk serve --open
 ```
-
-And that's it! 🙌 😄

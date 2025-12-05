@@ -1,41 +1,21 @@
 +++
-title = "param"
-description = "Exercise for param"
+title = "Route Params"
+description = "Exercise for dynamic route parameters"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Learn to use dynamic route parameters with `ParamSegment` in Leptos. This exercise teaches how to extract and use URL parameters in components.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Complete the TODOs in:
+- **`src/routing/page_home.rs`** - Implement the home page
 
+Study `src/app.rs` to see how `ParamSegment` is used with routes, and `src/routing/page_param.rs` to see how params are extracted.
 
-### 2. Init the UI
-
-```bash
-cargo install ui-cli --force
-
-ui init
-```
-
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Run the Program
 
 ```bash
-ui add button
+trunk serve --open
 ```
-
-And that's it! 🙌 😄

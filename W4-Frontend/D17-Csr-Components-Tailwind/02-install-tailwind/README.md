@@ -1,32 +1,25 @@
 +++
-title = "install tailwind"
-description = "Exercise for install tailwind"
+title = "Install Tailwind"
+description = "Exercise for Tailwind CSS integration"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Learn to integrate Tailwind CSS with a Leptos CSR project. This exercise teaches Tailwind setup and utility classes.
 
-### 1. Installation
+## Specs
+
+Complete the TODOs in `tests/tailwind_tests.rs`:
+- Implement helper functions returning correct Tailwind class strings
+
+### Run the Program
 
 ```bash
-pnpm i
+trunk serve --open
 ```
 
+### Test the Program
 
-### 2. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./input.css -o ./output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-## Task
-
-Follow the TODO comments in `tests/tailwind_tests.rs` to implement the helper functions that return the correct Tailwind CSS class strings.
-
-## Tests
-
-Run tests with:
 ```bash
 wasm-pack test --node
 ```

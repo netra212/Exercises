@@ -1,41 +1,24 @@
 +++
-title = "routing full"
-description = "Exercise for routing full"
+title = "Routing Full"
+description = "Complete routing exercise combining all concepts"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Combine all routing concepts: basic routes, parent routes, params, and query strings. This exercise reinforces everything learned in D18.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Complete the TODOs in:
+- **`src/routing/page_home.rs`** - Implement the home page
+- **`src/domain/user/routing/user_profile_page.rs`** - Implement the user profile page
+- **`src/utils/query.rs`** - Set the correct value for DEMO constant
+- **`src/utils/param.rs`** - Set values for NAME and ID constants
 
+Study `src/app.rs` to see how all routing concepts work together.
 
-### 2. Init the UI
-
-```bash
-cargo install ui-cli --force
-
-ui init
-```
-
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Run the Program
 
 ```bash
-ui add button
+trunk serve --open
 ```
-
-And that's it! 🙌 😄

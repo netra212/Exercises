@@ -1,19 +1,27 @@
 +++
-title = "derived signals"
-description = "Exercise for derived signals"
+title = "Derived Signals"
+description = "Exercise for derived/computed signals"
 +++
 
-## Quick Start
+## Background & Objectives
 
-Run `trunk serve --open` to run this example.
+Learn to create derived signals that compute values from other signals. This exercise teaches reactive computations and signal composition.
 
-## Task
+## Specs
 
-Follow the TODO comments in `tests/derived_signals_tests.rs` to implement the `create_test_signals()` helper function.
+Complete the TODOs in `tests/derived_signals_tests.rs`:
+- Implement `create_test_signals()` helper with base signal and derived closures
 
-## Tests
+Study `src/derived_signals.rs` to see how derived signals work.
 
-Run tests with:
+### Run the Program
+
+```bash
+trunk serve --open
+```
+
+### Test the Program
+
 ```bash
 wasm-pack test --node
 ```

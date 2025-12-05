@@ -1,23 +1,27 @@
 +++
-title = "components props"
-description = "Exercise for components props"
+title = "Components Props"
+description = "Exercise for Leptos component props"
 +++
 
-# Leptos Component Props Demo
+## Background & Objectives
 
-This project demonstrates different ways to define and use props in Leptos components.
+Learn different ways to define and use props in Leptos components. This exercise teaches component composition and prop patterns.
 
-## Quick Start
+## Specs
 
-Run `trunk serve --open` to run this example.
+Complete the TODOs in `tests/component_tests.rs`:
+- Implement helper functions for testing CounterBasic and CounterProps
 
-## Task
+Study `src/` to see different prop patterns in action.
 
-Follow the TODO comments in `tests/component_tests.rs` to implement the helper functions for testing the counter components.
+### Run the Program
 
-## Tests
+```bash
+trunk serve --open
+```
 
-Run tests with:
+### Test the Program
+
 ```bash
 wasm-pack test --node
 ```

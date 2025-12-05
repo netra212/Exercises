@@ -1,41 +1,24 @@
 +++
-title = "play with clx"
-description = "Exercise for play with clx"
+title = "Play with CLX"
+description = "Exercise for advanced CLX patterns"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Practice advanced CLX patterns for dynamic styling. This exercise reinforces class composition techniques learned in D17.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Explore and modify `src/components/ui/` to practice CLX patterns with different component variants.
 
-
-### 2. Init the UI
+### Run the Program
 
 ```bash
-cargo install ui-cli --force
-
-ui init
+trunk serve --open
 ```
 
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Test the Program
 
 ```bash
-ui add button
+wasm-pack test --node
 ```
-
-And that's it! 🙌 😄

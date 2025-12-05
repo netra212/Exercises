@@ -1,41 +1,24 @@
 +++
-title = "basics"
-description = "Exercise for basics"
+title = "Routing Basics"
+description = "Exercise for basic Leptos routing"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Learn the basics of client-side routing in Leptos. This exercise teaches how to set up routes with `Router`, `Routes`, and `Route` components using `StaticSegment`.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Complete the TODOs in `src/routing/`:
+- **`page_home.rs`** - Implement the home page component
+- **`page_user.rs`** - Implement the user page component
+- **`page_with_path.rs`** - Implement a page with a custom path
+- **`page_with_static_segment.rs`** - Implement a page using StaticSegment
 
+Study `src/app.rs` to see how routes are configured.
 
-### 2. Init the UI
-
-```bash
-cargo install ui-cli --force
-
-ui init
-```
-
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Run the Program
 
 ```bash
-ui add button
+trunk serve --open
 ```
-
-And that's it! 🙌 😄

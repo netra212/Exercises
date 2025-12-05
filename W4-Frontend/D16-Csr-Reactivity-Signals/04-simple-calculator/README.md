@@ -1,19 +1,26 @@
 +++
-title = "simple calculator"
-description = "Exercise for simple calculator"
+title = "Simple Calculator"
+description = "Exercise combining signals and derived values"
 +++
 
-## Quick Start
+## Background & Objectives
 
-Run `trunk serve --open` to run this example.
+Build a calculator using multiple signals and derived computations. This exercise combines previous concepts into a practical application.
 
-## Task
+## Specs
 
-Follow the TODO comments in `src/simple_calculator.rs` and `tests/calculator_tests.rs` to implement the calculator functionality.
+Complete the TODOs in:
+- **`src/simple_calculator.rs`** - Create RwSignals and implement calculate_sum
+- **`tests/calculator_tests.rs`** - Implement test helper function
 
-## Tests
+### Run the Program
 
-Run tests with:
+```bash
+trunk serve --open
+```
+
+### Test the Program
+
 ```bash
 wasm-pack test --node
 ```

@@ -1,19 +1,27 @@
 +++
-title = "simple counter signal"
-description = "Exercise for simple counter signal"
+title = "Simple Counter Signal"
+description = "Exercise for reactive signals in Leptos"
 +++
 
-## Quick Start
+## Background & Objectives
 
-Run `trunk serve --open` to run this example.
+Learn the basics of reactive signals in Leptos. This exercise teaches how to create signals, read/write their values, and build reactive closures.
 
-## Task
+## Specs
 
-Follow the TODO comments in `src/simple_counter.rs` to implement the counter component.
+Complete the TODOs in `src/simple_counter.rs`:
+- Create a reactive signal for the counter value
+- Implement increment, decrement, and clear closures
+- Build the counter view with buttons
 
-## Tests
+### Run the Program
 
-Run tests with:
+```bash
+trunk serve --open
+```
+
+### Test the Program
+
 ```bash
 wasm-pack test --node
 ```

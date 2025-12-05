@@ -1,19 +1,26 @@
 +++
-title = "todo list"
-description = "Exercise for todo list with signals"
+title = "Todo List"
+description = "Exercise for dynamic lists with signals"
 +++
 
-## Quick Start
+## Background & Objectives
 
-Run `trunk serve --open` to run this example.
+Build a todo list managing dynamic data with signals. This exercise teaches working with Vec signals and list operations.
 
-## Task
+## Specs
 
-Follow the TODO comments in `src/todo_list.rs` and `tests/todo_list_tests.rs` to implement the todo list functionality.
+Complete the TODOs in:
+- **`src/todo_list.rs`** - Create signals for todos/input and implement add/remove
+- **`tests/todo_list_tests.rs`** - Implement test helper function
 
-## Tests
+### Run the Program
 
-Run tests with:
+```bash
+trunk serve --open
+```
+
+### Test the Program
+
 ```bash
 wasm-pack test --node
 ```

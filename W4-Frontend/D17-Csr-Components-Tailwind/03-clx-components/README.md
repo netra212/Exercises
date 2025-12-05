@@ -1,41 +1,24 @@
 +++
-title = "clx components"
-description = "Exercise for clx components"
+title = "CLX Components"
+description = "Exercise for class-based component styling"
 +++
 
-## Quick Start
+## Background & Objectives
 
+Learn to use CLX for dynamic class composition in Leptos. This exercise teaches conditional styling and class utilities.
 
-### 1. Installation
+## Specs
 
-```bash
-pnpm i
-```
+Study `src/components/ui/button.rs` to understand CLX patterns and variant-based styling.
 
-
-### 2. Init the UI
+### Run the Program
 
 ```bash
-cargo install ui-cli --force
-
-ui init
+trunk serve --open
 ```
 
-
-
-### 3. Run the App
-
-
-Run first `npx @tailwindcss/cli -i ./style/tailwind.css -o ./style/output.css --watch`.
-
-In a new terminal, run `trunk serve --open` to run this example.
-
-
-
-### 4. Add components
+### Test the Program
 
 ```bash
-ui add button
+wasm-pack test --node
 ```
-
-And that's it! 🙌 😄
