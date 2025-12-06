@@ -54,27 +54,6 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 }
 
 /* ========================================================== */
-/*                   ✨ GET /signup ✨                       */
-/* ========================================================== */
-
-#[tokio::test]
-async fn test_get_signup_form() {
-    let app = create_test_app().await;
-
-    let request = Request::builder()
-        .uri("/signup")
-        .body(Body::empty())
-        .expect("Failed to build request");
-
-    let (status, body, _) = send_request(app, request).await;
-
-    assert_eq!(status, StatusCode::OK);
-    let response: AuthResponse = serde_json::from_str(&body).expect("Failed to parse response");
-    assert!(response.success);
-    assert!(!response.is_authenticated);
-}
-
-/* ========================================================== */
 /*                  ✨ POST /signup ✨                       */
 /* ========================================================== */
 

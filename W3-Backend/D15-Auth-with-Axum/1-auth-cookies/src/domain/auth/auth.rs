@@ -15,18 +15,6 @@ use crate::domain::user::user_db::User;
 pub struct Auth;
 
 impl Auth {
-    pub async fn signup_form(Extension(current_user): Extension<CurrentUser>) -> Response {
-        (
-            StatusCode::OK,
-            Json(AuthResponse {
-                is_authenticated: current_user.is_authenticated,
-                success: true,
-                errors: None,
-            }),
-        )
-            .into_response()
-    }
-
     pub async fn signup(
         Extension(_current_user): Extension<CurrentUser>,
         State(_app_state): State<AppState>,
