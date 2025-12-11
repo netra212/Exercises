@@ -1,0 +1,103 @@
+use leptos::prelude::*;
+use strum::{AsRefStr, Display};
+use tw_merge::tw_merge;
+
+use crate::components::hooks::use_random_id_for;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Display, AsRefStr, Default)]
+pub enum ChartCurve {
+    #[default]
+    Smooth,
+    Straight,
+    Stepline,
+}
+
+#[component]
+pub fn LineChart(
+    #[prop(into)] json_values: Signal<String>,
+    #[prop(into)] json_labels: Signal<String>,
+    #[prop(default = ChartCurve::default())] curve: ChartCurve,
+    #[prop(optional, into)] class: Signal<String>,
+    #[prop(optional, into)] series_names: Option<String>,
+    #[prop(optional, into)] show_yaxis: Option<bool>,
+    #[prop(optional, into)] show_grid: Option<bool>,
+    #[prop(optional, into)] show_markers: Option<bool>,
+) -> impl IntoView {
+    let line_chart_id = use_random_id_for("LineChart");
+    let merged_class = Signal::derive(move || tw_merge!("w-full", class.get()));
+
+    view! {
+        <div
+            id=line_chart_id
+            class=move || merged_class.get()
+            data-name="LineChart"
+            data-chart-curve=curve.to_string()
+            data-chart-values=move || json_values.get()
+            data-chart-labels=move || json_labels.get()
+            data-chart-series-names=series_names
+            data-chart-show-yaxis=show_yaxis.map(|y| y.to_string())
+            data-chart-show-grid=show_grid.map(|g| g.to_string())
+            data-chart-show-markers=show_markers.map(|m| m.to_string())
+        ></div>
+    }
+}
+
+#[component]
+pub fn AreaChart(
+    #[prop(into)] json_values: Signal<String>,
+    #[prop(into)] json_labels: Signal<String>,
+    #[prop(default = ChartCurve::default())] curve: ChartCurve,
+    #[prop(optional, into)] class: Signal<String>,
+    #[prop(optional, into)] series_names: Option<String>,
+    #[prop(optional, into)] stack_type: Option<String>,
+    #[prop(optional, into)] gradient: Option<bool>,
+    #[prop(optional, into)] show_yaxis: Option<bool>,
+    #[prop(optional, into)] show_grid: Option<bool>,
+) -> impl IntoView {
+    let area_chart_id = use_random_id_for("AreaChart");
+    let merged_class = Signal::derive(move || tw_merge!("w-full", class.get()));
+
+    view! {
+        <div
+            id=area_chart_id
+            class=move || merged_class.get()
+            data-name="AreaChart"
+            data-chart-curve=curve.to_string()
+            data-chart-values=move || json_values.get()
+            data-chart-labels=move || json_labels.get()
+            data-chart-series-names=series_names
+            data-chart-stack-type=stack_type
+            data-chart-gradient=gradient.map(|g| g.to_string())
+            data-chart-show-yaxis=show_yaxis.map(|y| y.to_string())
+            data-chart-show-grid=show_grid.map(|g| g.to_string())
+        ></div>
+    }
+}
+
+#[component]
+pub fn BarChart(
+    #[prop(into)] json_values: Signal<String>,
+    #[prop(into)] json_labels: Signal<String>,
+    #[prop(optional, into)] class: Signal<String>,
+    #[prop(optional, into)] series_names: Option<String>,
+    #[prop(optional, into)] show_yaxis: Option<bool>,
+    #[prop(optional, into)] show_grid: Option<bool>,
+    #[prop(optional, into)] horizontal: Option<bool>,
+) -> impl IntoView {
+    let bar_chart_id = use_random_id_for("BarChart");
+    let merged_class = Signal::derive(move || tw_merge!("w-full", class.get()));
+
+    view! {
+        <div
+            id=bar_chart_id
+            class=move || merged_class.get()
+            data-name="BarChart"
+            data-chart-values=move || json_values.get()
+            data-chart-labels=move || json_labels.get()
+            data-chart-series-names=series_names
+            data-chart-show-yaxis=show_yaxis.map(|y| y.to_string())
+            data-chart-show-grid=show_grid.map(|g| g.to_string())
+            data-chart-horizontal=horizontal.map(|h| h.to_string())
+        ></div>
+    }
+}
