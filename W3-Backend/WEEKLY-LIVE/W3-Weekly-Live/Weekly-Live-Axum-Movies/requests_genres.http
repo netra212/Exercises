@@ -1,0 +1,27 @@
+GET http://localhost:8000/genres
+
+###
+
+GET http://localhost:8000/genres/1
+
+###
+
+POST http://localhost:8000/genres
+Content-Type: application/json
+
+{
+    "name": "Documentary"
+}
+
+###
+
+PATCH http://localhost:8000/genres/1
+Content-Type: application/json
+
+{
+    "name": "Action & Adventure"
+}
+
+###
+
+DELETE http://localhost:8000/genres/9

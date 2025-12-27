@@ -1,0 +1,29 @@
+GET http://localhost:8000/actors
+
+###
+
+GET http://localhost:8000/actors/1
+
+###
+
+POST http://localhost:8000/actors
+Content-Type: application/json
+
+{
+    "name": "Scarlett Johansson",
+    "birth_year": 1984
+}
+
+###
+
+PATCH http://localhost:8000/actors/1
+Content-Type: application/json
+
+{
+    "name": "Keanu Charles Reeves",
+    "birth_year": 1964
+}
+
+###
+
+DELETE http://localhost:8000/actors/9

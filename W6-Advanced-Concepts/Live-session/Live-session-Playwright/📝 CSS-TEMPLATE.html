@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultra Advanced Kanban Board</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- * TAILWIND CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 min-h-screen p-6">
+
+  <div class="max-w-[1900px] mx-auto">
+    <!-- Header with Search and Keyboard Shortcuts -->
+    <div class="mb-6">
+      <div class="flex items-center justify-between mb-4">
+        <h1 class="text-4xl font-bold text-white">Ultra Advanced Kanban Board</h1>
+
+        <!-- Undo/Redo Controls -->
+        <div class="flex gap-2">
+          <button id="undo-btn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            ⟲ Undo (Ctrl+Z)
+          </button>
+          <button id="redo-btn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            ⟳ Redo (Ctrl+Y)
+          </button>
+          <button id="show-shortcuts-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg transition-colors">
+            ⌨️ Shortcuts
+          </button>
+        </div>
+      </div>
+
+      <!-- Search and Filter Bar -->
+      <div class="flex gap-3 mb-4">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search cards... (Ctrl+F)"
+          class="flex-1 bg-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <select id="filter-type" class="bg-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">All Types</option>
+          <option value="feature">Features</option>
+          <option value="bug">Bugs</option>
+          <option value="enhancement">Enhancements</option>
+        </select>
+        <select id="filter-priority" class="bg-gray-700 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="all">All Priorities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="clear-filters-btn" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Instructions -->
+      <div class="flex flex-wrap gap-3 text-sm text-gray-300">
+        <div class="bg-gray-700/50 px-3 py-1 rounded">Double-click to edit</div>
+        <div class="bg-gray-700/50 px-3 py-1 rounded">Shift+Click for multi-select</div>
+        <div class="bg-gray-700/50 px-3 py-1 rounded">Drag to priority zones</div>
+        <div class="bg-gray-700/50 px-3 py-1 rounded">Click "+" to add dependencies</div>
+      </div>
+    </div>
+
+    <!-- Priority Zones (Horizontal) -->
+    <div class="grid grid-cols-4 gap-3 mb-6">
+      <div class="priority-zone bg-red-900/30 border-2 border-dashed border-red-500 rounded-lg p-3 text-center" data-priority="critical">
+        <div class="text-red-400 font-bold text-sm">🔥 CRITICAL</div>
+        <div class="text-red-300 text-xs">Drag here to set critical priority</div>
+      </div>
+      <div class="priority-zone bg-orange-900/30 border-2 border-dashed border-orange-500 rounded-lg p-3 text-center" data-priority="high">
+        <div class="text-orange-400 font-bold text-sm">⚠️ HIGH</div>
+        <div class="text-orange-300 text-xs">Drag here to set high priority</div>
+      </div>
+      <div class="priority-zone bg-yellow-900/30 border-2 border-dashed border-yellow-500 rounded-lg p-3 text-center" data-priority="medium">
+        <div class="text-yellow-400 font-bold text-sm">◉ MEDIUM</div>
+        <div class="text-yellow-300 text-xs">Drag here to set medium priority</div>
+      </div>
+      <div class="priority-zone bg-blue-900/30 border-2 border-dashed border-blue-500 rounded-lg p-3 text-center" data-priority="low">
+        <div class="text-blue-400 font-bold text-sm">○ LOW</div>
+        <div class="text-blue-300 text-xs">Drag here to set low priority</div>
+      </div>
+    </div>
+
+    <!-- SVG Canvas for Dependency Lines -->
+    <svg id="dependency-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 1;">
+    </svg>
+
+    <!-- Kanban Board -->
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6 relative" style="z-index: 2;">
+      <!-- Backlog Column -->
+      <div class="bg-gray-800 rounded-lg shadow-2xl p-4 min-h-[600px]">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-gray-200">Backlog</h2>
+          <span class="column-count bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold" data-column="backlog">0</span>
+        </div>
+        <div
+          class="kanban-column space-y-3 min-h-[500px]"
+          data-column="backlog"
+          data-droppable="true"
+        >
+          <!-- Card 1 -->
+          <div class="kanban-card bg-gradient-to-br from-blue-600 to-blue-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="1"
+               data-card-type="feature"
+               data-priority="high"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-blue-800 text-blue-100 px-2 py-1 rounded card-type-badge">Feature</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-orange-500 text-white px-2 py-1 rounded">⚠️ HIGH</span>
+                <button class="add-dependency-btn text-white hover:text-blue-200 text-sm" data-card-id="1" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-blue-200" data-card-id="1">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">User Authentication</h3>
+            <p class="text-sm text-blue-100 mb-3 card-description editable" data-field="description">Implement OAuth 2.0 login system</p>
+            <div class="subtasks-container hidden" data-parent="1">
+              <div class="ml-4 space-y-2 mt-2 border-l-2 border-blue-400 pl-3">
+                <div class="subtask bg-blue-800/50 p-2 rounded text-sm text-white cursor-move"
+                     draggable="true"
+                     data-subtask-id="1-1">
+                  Setup OAuth provider
+                </div>
+                <div class="subtask bg-blue-800/50 p-2 rounded text-sm text-white cursor-move"
+                     draggable="true"
+                     data-subtask-id="1-2">
+                  Create login UI
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="kanban-card bg-gradient-to-br from-purple-600 to-purple-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="2"
+               data-card-type="feature"
+               data-priority="medium"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-purple-800 text-purple-100 px-2 py-1 rounded card-type-badge">Feature</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-yellow-500 text-white px-2 py-1 rounded">◉ MEDIUM</span>
+                <button class="add-dependency-btn text-white hover:text-purple-200 text-sm" data-card-id="2" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-purple-200" data-card-id="2">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">Dark Mode</h3>
+            <p class="text-sm text-purple-100 mb-3 card-description editable" data-field="description">Add theme toggle functionality</p>
+            <div class="subtasks-container hidden" data-parent="2">
+              <div class="ml-4 space-y-2 mt-2 border-l-2 border-purple-400 pl-3">
+                <div class="subtask bg-purple-800/50 p-2 rounded text-sm text-white cursor-move"
+                     draggable="true"
+                     data-subtask-id="2-1">
+                  Design dark theme colors
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="kanban-card bg-gradient-to-br from-green-600 to-green-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="3"
+               data-card-type="enhancement"
+               data-priority="low"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-green-800 text-green-100 px-2 py-1 rounded card-type-badge">Enhancement</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-blue-500 text-white px-2 py-1 rounded">○ LOW</span>
+                <button class="add-dependency-btn text-white hover:text-green-200 text-sm" data-card-id="3" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-green-200" data-card-id="3">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">Performance Optimization</h3>
+            <p class="text-sm text-green-100 card-description editable" data-field="description">Improve page load time</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="bg-gray-800 rounded-lg shadow-2xl p-4 min-h-[600px]">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-gray-200">In Progress</h2>
+          <span class="column-count bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold" data-column="in-progress">0</span>
+        </div>
+        <div
+          class="kanban-column space-y-3 min-h-[500px]"
+          data-column="in-progress"
+          data-droppable="true"
+        >
+          <!-- Card 4 -->
+          <div class="kanban-card bg-gradient-to-br from-yellow-600 to-yellow-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="4"
+               data-card-type="bug"
+               data-priority="critical"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-yellow-800 text-yellow-100 px-2 py-1 rounded card-type-badge">Bug</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-red-500 text-white px-2 py-1 rounded">🔥 CRITICAL</span>
+                <button class="add-dependency-btn text-white hover:text-yellow-200 text-sm" data-card-id="4" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-yellow-200" data-card-id="4">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">Fix Navigation Menu</h3>
+            <p class="text-sm text-yellow-100 mb-3 card-description editable" data-field="description">Mobile menu not closing properly</p>
+            <div class="subtasks-container hidden" data-parent="4">
+              <div class="ml-4 space-y-2 mt-2 border-l-2 border-yellow-400 pl-3">
+                <div class="subtask bg-yellow-800/50 p-2 rounded text-sm text-white cursor-move"
+                     draggable="true"
+                     data-subtask-id="4-1">
+                  Debug event listeners
+                </div>
+                <div class="subtask bg-yellow-800/50 p-2 rounded text-sm text-white cursor-move"
+                     draggable="true"
+                     data-subtask-id="4-2">
+                  Test on mobile devices
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Column -->
+      <div class="bg-gray-800 rounded-lg shadow-2xl p-4 min-h-[600px]">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-gray-200">Review</h2>
+          <span class="column-count bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold" data-column="review">0</span>
+        </div>
+        <div
+          class="kanban-column space-y-3 min-h-[500px]"
+          data-column="review"
+          data-droppable="true"
+        >
+          <!-- Card 5 -->
+          <div class="kanban-card bg-gradient-to-br from-orange-600 to-orange-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="5"
+               data-card-type="feature"
+               data-priority="high"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-orange-800 text-orange-100 px-2 py-1 rounded card-type-badge">Feature</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-orange-500 text-white px-2 py-1 rounded">⚠️ HIGH</span>
+                <button class="add-dependency-btn text-white hover:text-orange-200 text-sm" data-card-id="5" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-orange-200" data-card-id="5">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">API Integration</h3>
+            <p class="text-sm text-orange-100 card-description editable" data-field="description">Connect to payment gateway</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Done Column -->
+      <div class="bg-gray-800 rounded-lg shadow-2xl p-4 min-h-[600px]">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold text-gray-200">Done</h2>
+          <span class="column-count bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold" data-column="done">0</span>
+        </div>
+        <div
+          class="kanban-column space-y-3 min-h-[500px]"
+          data-column="done"
+          data-droppable="true"
+        >
+          <!-- Card 6 -->
+          <div class="kanban-card bg-gradient-to-br from-teal-600 to-teal-700 p-4 rounded-lg shadow-lg cursor-move relative"
+               draggable="true"
+               data-card-id="6"
+               data-card-type="feature"
+               data-priority="medium"
+               data-dependencies="">
+            <div class="flex items-start justify-between mb-2">
+              <span class="text-xs bg-teal-800 text-teal-100 px-2 py-1 rounded card-type-badge">Feature</span>
+              <div class="flex gap-1">
+                <span class="priority-badge text-xs bg-yellow-500 text-white px-2 py-1 rounded">◉ MEDIUM</span>
+                <button class="add-dependency-btn text-white hover:text-teal-200 text-sm" data-card-id="6" title="Add dependency">+</button>
+                <button class="expand-btn text-white hover:text-teal-200" data-card-id="6">▼</button>
+              </div>
+            </div>
+            <h3 class="font-bold text-white mb-1 card-title editable" data-field="title">User Dashboard</h3>
+            <p class="text-sm text-teal-100 card-description editable" data-field="description">Completed dashboard layout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trash Zone -->
+    <div class="flex justify-center">
+      <div id="trash-zone"
+           class="bg-red-900/30 border-2 border-dashed border-red-500 rounded-lg p-6 text-center cursor-pointer hover:bg-red-900/50 transition-all"
+           data-droppable="true">
+        <div class="text-red-400 text-xl mb-2">🗑️</div>
+        <div class="text-red-300 font-semibold">Drag here to delete</div>
+        <div class="text-red-400 text-sm mt-1">Cards: <span id="trash-count">0</span></div>
+      </div>
+    </div>
+
+    <!-- Status Message -->
+    <div id="status-message" class="mt-6 text-center text-gray-300 font-medium min-h-[24px]"></div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md mx-4 shadow-2xl">
+      <h3 class="text-xl font-bold text-white mb-4">Confirm Delete</h3>
+      <p class="text-gray-300 mb-6">Are you sure you want to delete <span id="delete-count"></span> card(s)?</p>
+      <div class="flex gap-3 justify-end">
+        <button id="cancel-delete" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Cancel
+        </button>
+        <button id="confirm-delete" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcuts-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-2xl mx-4 shadow-2xl">
+      <h3 class="text-2xl font-bold text-white mb-4">⌨️ Keyboard Shortcuts</h3>
+      <div class="grid grid-cols-2 gap-4 text-gray-300">
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">Ctrl+Z</kbd> - Undo</div>
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">Ctrl+Y</kbd> - Redo</div>
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">Ctrl+F</kbd> - Focus Search</div>
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">Escape</kbd> - Clear Selection</div>
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">Delete</kbd> - Delete Selected</div>
+        <div><kbd class="bg-gray-700 px-2 py-1 rounded">?</kbd> - Show Shortcuts</div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button id="close-shortcuts" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dependency Selection Modal -->
+  <div id="dependency-modal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div class="bg-gray-800 rounded-lg p-6 max-w-md mx-4 shadow-2xl">
+      <h3 class="text-xl font-bold text-white mb-4">Add Dependency</h3>
+      <p class="text-gray-300 mb-4">Select a card that this card depends on:</p>
+      <div id="dependency-list" class="space-y-2 max-h-[400px] overflow-y-auto mb-6">
+        <!-- Will be populated dynamically -->
+      </div>
+      <div class="flex gap-3 justify-end">
+        <button id="cancel-dependency" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg transition-colors">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .kanban-card.dragging {
+      opacity: 0.4;
+      transform: scale(0.95);
+    }
+
+    .kanban-card.selected {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    .kanban-card.hidden-by-filter {
+      display: none;
+    }
+
+    .kanban-column.drag-over {
+      background-color: rgba(59, 130, 246, 0.1);
+      border: 2px dashed #3b82f6;
+      border-radius: 0.5rem;
+    }
+
+    .priority-zone.drag-over {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+
+    #trash-zone.drag-over {
+      background-color: rgba(220, 38, 38, 0.3);
+      border-color: #ef4444;
+      transform: scale(1.05);
+    }
+
+    .drop-indicator {
+      height: 4px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border-radius: 2px;
+      margin: 8px 0;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .drop-indicator.show {
+      opacity: 1;
+    }
+
+    .subtask.dragging {
+      opacity: 0.4;
+    }
+
+    .clone-indicator {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      background: #3b82f6;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      z-index: 1000;
+      display: none;
+    }
+
+    .clone-indicator.show {
+      display: block;
+    }
+
+    .editable:hover {
+      outline: 1px dashed rgba(255, 255, 255, 0.3);
+      outline-offset: 2px;
+    }
+
+    .editable.editing {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 4px;
+      outline: 2px solid #3b82f6;
+    }
+
+    .dependency-line {
+      stroke: #8b5cf6;
+      stroke-width: 2;
+      fill: none;
+      marker-end: url(#arrowhead);
+      pointer-events: none;
+    }
+
+    kbd {
+      font-family: monospace;
+      font-size: 0.9em;
+    }
+
+    .highlight-match {
+      background-color: yellow;
+      color: black;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+  </style>
+
+  <script>
+    // ==================== GLOBAL STATE ====================
+    let draggedElements = [];
+    let selectedCards = new Set();
+    let isCloneMode = false;
+    let draggedCard = null;
+    let cardIdCounter = 7;
+    let undoStack = [];
+    let redoStack = [];
+    let dependencies = {}; // cardId -> [dependencyIds]
+    let currentDependencyCard = null;
+
+    // ==================== UNDO/REDO SYSTEM ====================
+    function saveState(action) {
+      const state = {
+        action,
+        timestamp: Date.now(),
+        boardState: captureBoardState(),
+        dependencies: JSON.parse(JSON.stringify(dependencies))
+      };
+
+      undoStack.push(state);
+      redoStack = []; // Clear redo stack on new action
+
+      updateUndoRedoButtons();
+      showStatus(`Action recorded: ${action}`);
+    }
+
+    function captureBoardState() {
+      const columns = {};
+      document.querySelectorAll('.kanban-column').forEach(column => {
+        const columnName = column.dataset.column;
+        const cards = Array.from(column.querySelectorAll('.kanban-card')).map(card => ({
+          id: card.dataset.cardId,
+          html: card.outerHTML,
+          priority: card.dataset.priority,
+          dependencies: card.dataset.dependencies
+        }));
+        columns[columnName] = cards;
+      });
+      return columns;
+    }
+
+    function restoreBoardState(state) {
+      // Restore board
+      Object.keys(state.boardState).forEach(columnName => {
+        const column = document.querySelector(`.kanban-column[data-column="${columnName}"]`);
+        if (column) {
+          column.innerHTML = '';
+          state.boardState[columnName].forEach(cardData => {
+            const temp = document.createElement('div');
+            temp.innerHTML = cardData.html;
+            const card = temp.firstChild;
+            column.appendChild(card);
+            setupCardDragEvents(card);
+            setupCardEditEvents(card);
+          });
+        }
+      });
+
+      // Restore dependencies
+      dependencies = JSON.parse(JSON.stringify(state.dependencies));
+      drawAllDependencies();
+      updateAllCounts();
+    }
+
+    function undo() {
+      if (undoStack.length === 0) return;
+
+      const currentState = {
+        boardState: captureBoardState(),
+        dependencies: JSON.parse(JSON.stringify(dependencies))
+      };
+      redoStack.push(currentState);
+
+      const previousState = undoStack.pop();
+      restoreBoardState(previousState);
+
+      updateUndoRedoButtons();
+      showStatus(`Undone: ${previousState.action}`);
+    }
+
+    function redo() {
+      if (redoStack.length === 0) return;
+
+      const currentState = {
+        boardState: captureBoardState(),
+        dependencies: JSON.parse(JSON.stringify(dependencies))
+      };
+      undoStack.push(currentState);
+
+      const nextState = redoStack.pop();
+      restoreBoardState(nextState);
+
+      updateUndoRedoButtons();
+      showStatus('Redone action');
+    }
+
+    function updateUndoRedoButtons() {
+      document.getElementById('undo-btn').disabled = undoStack.length === 0;
+      document.getElementById('redo-btn').disabled = redoStack.length === 0;
+    }
+
+    // ==================== INLINE EDITING ====================
+    function setupCardEditEvents(card) {
+      const editableElements = card.querySelectorAll('.editable');
+
+      editableElements.forEach(element => {
+        element.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          startEditing(element, card);
+        });
+      });
+    }
+
+    function startEditing(element, card) {
+      if (element.classList.contains('editing')) return;
+
+      const originalText = element.textContent;
+      element.classList.add('editing');
+      element.contentEditable = true;
+      element.focus();
+
+      // Select all text
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      const finishEditing = () => {
+        element.contentEditable = false;
+        element.classList.remove('editing');
+
+        const newText = element.textContent.trim();
+        if (newText !== originalText && newText !== '') {
+          const field = element.dataset.field;
+          saveState(`Edited card ${field}`);
+          showStatus(`✓ Updated ${field}`);
+        } else {
+          element.textContent = originalText;
+        }
+      };
+
+      element.addEventListener('blur', finishEditing, { once: true });
+      element.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          element.blur();
+        }
+        if (e.key === 'Escape') {
+          element.textContent = originalText;
+          element.blur();
+        }
+      });
+    }
+
+    // ==================== PRIORITY SYSTEM ====================
+    function setupPriorityZones() {
+      document.querySelectorAll('.priority-zone').forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over');
+        });
+
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+
+          if (draggedElements.length === 0) return;
+
+          const priority = zone.dataset.priority;
+          const priorityLabels = {
+            critical: '🔥 CRITICAL',
+            high: '⚠️ HIGH',
+            medium: '◉ MEDIUM',
+            low: '○ LOW'
+          };
+
+          const priorityColors = {
+            critical: 'bg-red-500',
+            high: 'bg-orange-500',
+            medium: 'bg-yellow-500',
+            low: 'bg-blue-500'
+          };
+
+          draggedElements.forEach(card => {
+            card.dataset.priority = priority;
+            const badge = card.querySelector('.priority-badge');
+            if (badge) {
+              badge.className = `priority-badge text-xs ${priorityColors[priority]} text-white px-2 py-1 rounded`;
+              badge.textContent = priorityLabels[priority];
+            }
+          });
+
+          saveState(`Set priority to ${priority} for ${draggedElements.length} card(s)`);
+          showStatus(`✓ Priority set to ${priorityLabels[priority]}`);
+          clearSelection();
+        });
+      });
+    }
+
+    // ==================== DEPENDENCY SYSTEM ====================
+    function setupDependencyButtons() {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.add-dependency-btn')) {
+          const btn = e.target.closest('.add-dependency-btn');
+          const cardId = btn.dataset.cardId;
+          showDependencyModal(cardId);
+        }
+      });
+    }
+
+    function showDependencyModal(cardId) {
+      currentDependencyCard = cardId;
+      const modal = document.getElementById('dependency-modal');
+      const list = document.getElementById('dependency-list');
+
+      list.innerHTML = '';
+
+      // Get all cards except current one
+      const allCards = document.querySelectorAll('.kanban-card');
+      allCards.forEach(card => {
+        if (card.dataset.cardId !== cardId) {
+          const title = card.querySelector('.card-title').textContent;
+          const type = card.dataset.cardType;
+          const id = card.dataset.cardId;
+
+          const item = document.createElement('button');
+          item.className = 'w-full text-left bg-gray-700 hover:bg-gray-600 p-3 rounded transition-colors';
+          item.innerHTML = `
+            <div class="font-semibold text-white">${title}</div>
+            <div class="text-sm text-gray-400">ID: ${id} | Type: ${type}</div>
+          `;
+          item.addEventListener('click', () => addDependency(cardId, id));
+          list.appendChild(item);
+        }
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function addDependency(fromCardId, toCardId) {
+      if (!dependencies[fromCardId]) {
+        dependencies[fromCardId] = [];
+      }
+
+      if (!dependencies[fromCardId].includes(toCardId)) {
+        dependencies[fromCardId].push(toCardId);
+
+        // Update card data attribute
+        const card = document.querySelector(`[data-card-id="${fromCardId}"]`);
+        if (card) {
+          card.dataset.dependencies = dependencies[fromCardId].join(',');
+        }
+
+        drawAllDependencies();
+        saveState(`Added dependency: ${fromCardId} depends on ${toCardId}`);
+        showStatus(`✓ Dependency added`);
+      }
+
+      closeDependencyModal();
+    }
+
+    function closeDependencyModal() {
+      const modal = document.getElementById('dependency-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      currentDependencyCard = null;
+    }
+
+    function drawAllDependencies() {
+      const canvas = document.getElementById('dependency-canvas');
+      canvas.innerHTML = `
+        <defs>
+          <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+            <polygon points="0 0, 10 3, 0 6" fill="#8b5cf6" />
+          </marker>
+        </defs>
+      `;
+
+      Object.keys(dependencies).forEach(fromId => {
+        dependencies[fromId].forEach(toId => {
+          drawDependencyLine(fromId, toId);
+        });
+      });
+    }
+
+    function drawDependencyLine(fromId, toId) {
+      const fromCard = document.querySelector(`[data-card-id="${fromId}"]`);
+      const toCard = document.querySelector(`[data-card-id="${toId}"]`);
+
+      if (!fromCard || !toCard) return;
+
+      const fromRect = fromCard.getBoundingClientRect();
+      const toRect = toCard.getBoundingClientRect();
+
+      const canvas = document.getElementById('dependency-canvas');
+
+      // Calculate positions
+      const x1 = fromRect.left + fromRect.width / 2;
+      const y1 = fromRect.top + fromRect.height / 2;
+      const x2 = toRect.left + toRect.width / 2;
+      const y2 = toRect.top + toRect.height / 2;
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const d = `M ${x1} ${y1} Q ${(x1 + x2) / 2} ${y1}, ${x2} ${y2}`;
+      path.setAttribute('d', d);
+      path.setAttribute('class', 'dependency-line');
+
+      canvas.appendChild(path);
+    }
+
+    // ==================== FILTERING & SEARCH ====================
+    function setupFiltering() {
+      const searchInput = document.getElementById('search-input');
+      const filterType = document.getElementById('filter-type');
+      const filterPriority = document.getElementById('filter-priority');
+      const clearBtn = document.getElementById('clear-filters-btn');
+
+      const applyFilters = () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedType = filterType.value;
+        const selectedPriority = filterPriority.value;
+
+        let visibleCount = 0;
+
+        document.querySelectorAll('.kanban-card').forEach(card => {
+          const title = card.querySelector('.card-title').textContent.toLowerCase();
+          const description = card.querySelector('.card-description').textContent.toLowerCase();
+          const type = card.dataset.cardType;
+          const priority = card.dataset.priority;
+
+          const matchesSearch = !searchTerm || title.includes(searchTerm) || description.includes(searchTerm);
+          const matchesType = selectedType === 'all' || type === selectedType;
+          const matchesPriority = selectedPriority === 'all' || priority === selectedPriority;
+
+          if (matchesSearch && matchesType && matchesPriority) {
+            card.classList.remove('hidden-by-filter');
+            visibleCount++;
+
+            // Highlight search matches
+            if (searchTerm) {
+              highlightText(card.querySelector('.card-title'), searchTerm);
+              highlightText(card.querySelector('.card-description'), searchTerm);
+            } else {
+              removeHighlight(card.querySelector('.card-title'));
+              removeHighlight(card.querySelector('.card-description'));
+            }
+          } else {
+            card.classList.add('hidden-by-filter');
+          }
+        });
+
+        showStatus(`Showing ${visibleCount} cards`);
+      };
+
+      searchInput.addEventListener('input', applyFilters);
+      filterType.addEventListener('change', applyFilters);
+      filterPriority.addEventListener('change', applyFilters);
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterType.value = 'all';
+        filterPriority.value = 'all';
+        applyFilters();
+      });
+    }
+
+    function highlightText(element, searchTerm) {
+      if (!element) return;
+
+      // Remove existing highlights first
+      removeHighlight(element);
+
+      const text = element.textContent;
+
+      // Escape special regex characters
+      const escapedTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escapedTerm})`, 'gi');
+
+      const highlighted = text.replace(regex, '<span class="highlight-match">$1</span>');
+
+      if (text !== highlighted) {
+        element.innerHTML = highlighted;
+      }
+    }
+
+    function removeHighlight(element) {
+      if (!element) return;
+
+      // Remove all highlight spans and restore original text
+      const highlights = element.querySelectorAll('.highlight-match');
+      highlights.forEach(span => {
+        const parent = span.parentNode;
+        parent.replaceChild(document.createTextNode(span.textContent), span);
+        parent.normalize(); // Merge adjacent text nodes
+      });
+    }
+
+    // ==================== KEYBOARD SHORTCUTS ====================
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        // Ctrl+Z - Undo
+        if (e.ctrlKey && e.key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+        }
+
+        // Ctrl+Y - Redo
+        if (e.ctrlKey && e.key === 'y') {
+          e.preventDefault();
+          redo();
+        }
+
+        // Ctrl+F - Focus search
+        if (e.ctrlKey && e.key === 'f') {
+          e.preventDefault();
+          document.getElementById('search-input').focus();
+        }
+
+        // Escape - Clear selection
+        if (e.key === 'Escape') {
+          clearSelection();
+          closeAllModals();
+        }
+
+        // Delete - Delete selected cards
+        if (e.key === 'Delete' && selectedCards.size > 0) {
+          draggedElements = Array.from(selectedCards);
+          showDeleteModal(draggedElements.length);
+        }
+
+        // ? - Show shortcuts
+        if (e.key === '?' && !e.target.matches('input, textarea')) {
+          showShortcutsModal();
+        }
+
+        // Shift/Control for clone mode
+        if (e.key === 'Shift' || e.key === 'Control') {
+          isCloneMode = true;
+          document.querySelector('.clone-indicator')?.classList.add('show');
+        }
+      });
+
+      document.addEventListener('keyup', (e) => {
+        if (e.key === 'Shift' || e.key === 'Control') {
+          isCloneMode = false;
+          document.querySelector('.clone-indicator')?.classList.remove('show');
+        }
+      });
+
+      // Shortcut buttons
+      document.getElementById('show-shortcuts-btn').addEventListener('click', showShortcutsModal);
+      document.getElementById('close-shortcuts').addEventListener('click', () => {
+        document.getElementById('shortcuts-modal').classList.add('hidden');
+        document.getElementById('shortcuts-modal').classList.remove('flex');
+      });
+
+      // Undo/Redo buttons
+      document.getElementById('undo-btn').addEventListener('click', undo);
+      document.getElementById('redo-btn').addEventListener('click', redo);
+    }
+
+    function showShortcutsModal() {
+      const modal = document.getElementById('shortcuts-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll('.fixed').forEach(modal => {
+        if (modal.classList.contains('flex')) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+
+    // ==================== DRAG AND DROP (from previous version) ====================
+    const cloneIndicator = document.createElement('div');
+    cloneIndicator.className = 'clone-indicator';
+    cloneIndicator.textContent = '📋 Clone Mode';
+    document.body.appendChild(cloneIndicator);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateAllCounts();
+      setupEventListeners();
+      setupPriorityZones();
+      setupDependencyButtons();
+      setupFiltering();
+      setupKeyboardShortcuts();
+
+      // Initial draw of dependencies
+      drawAllDependencies();
+
+      // Redraw dependencies on scroll/resize
+      window.addEventListener('scroll', drawAllDependencies);
+      window.addEventListener('resize', drawAllDependencies);
+    });
+
+    function setupEventListeners() {
+      // Card selection
+      document.addEventListener('click', (e) => {
+        const card = e.target.closest('.kanban-card');
+        if (card && !e.target.closest('.expand-btn') && !e.target.closest('.add-dependency-btn')) {
+          if (e.shiftKey) {
+            toggleCardSelection(card);
+          } else if (!e.target.closest('.editable')) {
+            clearSelection();
+            toggleCardSelection(card);
+          }
+        } else if (!e.target.closest('.kanban-card') && !e.target.closest('.fixed')) {
+          clearSelection();
+        }
+      });
+
+      // Expand/collapse subtasks
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.expand-btn')) {
+          const btn = e.target.closest('.expand-btn');
+          const cardId = btn.dataset.cardId;
+          const container = document.querySelector(`.subtasks-container[data-parent="${cardId}"]`);
+          if (container) {
+            container.classList.toggle('hidden');
+            btn.textContent = container.classList.contains('hidden') ? '▼' : '▲';
+          }
+        }
+      });
+
+      // Drag events for cards
+      document.querySelectorAll('.kanban-card').forEach(card => {
+        setupCardDragEvents(card);
+        setupCardEditEvents(card);
+      });
+
+      // Drag events for columns
+      document.querySelectorAll('.kanban-column').forEach(column => {
+        setupColumnDragEvents(column);
+      });
+
+      // Trash zone events
+      const trashZone = document.getElementById('trash-zone');
+      setupTrashZoneEvents(trashZone);
+
+      // Modal events
+      document.getElementById('cancel-delete').addEventListener('click', closeDeleteModal);
+      document.getElementById('confirm-delete').addEventListener('click', confirmDelete);
+      document.getElementById('cancel-dependency').addEventListener('click', closeDependencyModal);
+    }
+
+    function setupCardDragEvents(card) {
+      card.addEventListener('dragstart', (e) => {
+        draggedCard = card;
+
+        if (selectedCards.has(card)) {
+          draggedElements = Array.from(selectedCards);
+        } else {
+          draggedElements = [card];
+          clearSelection();
+          selectedCards.add(card);
+          card.classList.add('selected');
+        }
+
+        draggedElements.forEach(el => el.classList.add('dragging'));
+
+        const cardName = card.querySelector('h3').textContent;
+        const count = draggedElements.length;
+        showStatus(`Dragging ${count} card(s): ${cardName}${count > 1 ? ' and others' : ''}`);
+
+        e.dataTransfer.effectAllowed = isCloneMode ? 'copy' : 'move';
+      });
+
+      card.addEventListener('dragend', () => {
+        draggedElements.forEach(el => el.classList.remove('dragging'));
+        removeAllDropIndicators();
+        draggedCard = null;
+        drawAllDependencies(); // Redraw after drag
+      });
+    }
+
+    function setupColumnDragEvents(column) {
+      column.addEventListener('dragover', (e) => {
+        e.preventDefault();
+
+        if (draggedElements.length === 0) return;
+
+        column.classList.add('drag-over');
+
+        const afterElement = getDragAfterElement(column, e.clientY);
+        const indicator = getOrCreateDropIndicator(column);
+
+        if (afterElement == null) {
+          column.appendChild(indicator);
+        } else {
+          column.insertBefore(indicator, afterElement);
+        }
+
+        indicator.classList.add('show');
+      });
+
+      column.addEventListener('dragleave', (e) => {
+        if (e.target === column) {
+          column.classList.remove('drag-over');
+          removeDropIndicator(column);
+        }
+      });
+
+      column.addEventListener('drop', (e) => {
+        e.preventDefault();
+        column.classList.remove('drag-over');
+        removeDropIndicator(column);
+
+        if (draggedElements.length === 0) return;
+
+        const afterElement = getDragAfterElement(column, e.clientY);
+        const columnName = column.dataset.column;
+
+        draggedElements.forEach(draggedElement => {
+          let elementToInsert;
+
+          if (isCloneMode) {
+            elementToInsert = cloneCard(draggedElement);
+          } else {
+            elementToInsert = draggedElement;
+          }
+
+          if (afterElement == null) {
+            column.appendChild(elementToInsert);
+          } else {
+            column.insertBefore(elementToInsert, afterElement);
+          }
+        });
+
+        const count = draggedElements.length;
+        const action = isCloneMode ? 'Cloned' : 'Moved';
+
+        saveState(`${action} ${count} card(s) to ${formatColumnName(columnName)}`);
+        showStatus(`✓ ${action} ${count} card(s) to ${formatColumnName(columnName)}`);
+
+        updateAllCounts();
+        clearSelection();
+        drawAllDependencies();
+      });
+    }
+
+    function setupTrashZoneEvents(trashZone) {
+      trashZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        trashZone.classList.add('drag-over');
+      });
+
+      trashZone.addEventListener('dragleave', () => {
+        trashZone.classList.remove('drag-over');
+      });
+
+      trashZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        trashZone.classList.remove('drag-over');
+
+        if (draggedElements.length === 0) return;
+
+        showDeleteModal(draggedElements.length);
+      });
+    }
+
+    function cloneCard(card) {
+      const clone = card.cloneNode(true);
+      const newId = cardIdCounter++;
+      clone.dataset.cardId = newId;
+
+      const subtasksContainer = clone.querySelector('.subtasks-container');
+      if (subtasksContainer) {
+        subtasksContainer.dataset.parent = newId;
+      }
+
+      const expandBtn = clone.querySelector('.expand-btn');
+      if (expandBtn) {
+        expandBtn.dataset.cardId = newId;
+      }
+
+      const addDepBtn = clone.querySelector('.add-dependency-btn');
+      if (addDepBtn) {
+        addDepBtn.dataset.cardId = newId;
+      }
+
+      clone.classList.remove('selected', 'dragging');
+
+      setupCardDragEvents(clone);
+      setupCardEditEvents(clone);
+
+      return clone;
+    }
+
+    function getDragAfterElement(column, y) {
+      const draggableElements = [...column.querySelectorAll('.kanban-card:not(.dragging)')];
+
+      return draggableElements.reduce((closest, child) => {
+        const box = child.getBoundingClientRect();
+        const offset = y - box.top - box.height / 2;
+
+        if (offset < 0 && offset > closest.offset) {
+          return { offset: offset, element: child };
+        } else {
+          return closest;
+        }
+      }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
+
+    function getOrCreateDropIndicator(column) {
+      let indicator = column.querySelector('.drop-indicator');
+      if (!indicator) {
+        indicator = document.createElement('div');
+        indicator.className = 'drop-indicator';
+      }
+      return indicator;
+    }
+
+    function removeDropIndicator(column) {
+      const indicator = column.querySelector('.drop-indicator');
+      if (indicator) {
+        indicator.classList.remove('show');
+      }
+    }
+
+    function removeAllDropIndicators() {
+      document.querySelectorAll('.drop-indicator').forEach(indicator => {
+        indicator.classList.remove('show');
+      });
+      document.querySelectorAll('.kanban-column').forEach(col => {
+        col.classList.remove('drag-over');
+      });
+    }
+
+    function toggleCardSelection(card) {
+      if (selectedCards.has(card)) {
+        selectedCards.delete(card);
+        card.classList.remove('selected');
+      } else {
+        selectedCards.add(card);
+        card.classList.add('selected');
+      }
+    }
+
+    function clearSelection() {
+      selectedCards.forEach(card => card.classList.remove('selected'));
+      selectedCards.clear();
+    }
+
+    function updateAllCounts() {
+      document.querySelectorAll('.kanban-column').forEach(column => {
+        const columnName = column.dataset.column;
+        const count = column.querySelectorAll('.kanban-card:not(.hidden-by-filter)').length;
+        const countElement = document.querySelector(`.column-count[data-column="${columnName}"]`);
+        if (countElement) {
+          countElement.textContent = count;
+        }
+      });
+    }
+
+    function showStatus(message) {
+      const statusElement = document.getElementById('status-message');
+      statusElement.textContent = message;
+      setTimeout(() => {
+        statusElement.textContent = '';
+      }, 3000);
+    }
+
+    function formatColumnName(columnName) {
+      return columnName.split('-').map(word =>
+        word.charAt(0).toUpperCase() + word.slice(1)
+      ).join(' ');
+    }
+
+    function showDeleteModal(count) {
+      const modal = document.getElementById('delete-modal');
+      const countSpan = document.getElementById('delete-count');
+      countSpan.textContent = count;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      const modal = document.getElementById('delete-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      clearSelection();
+    }
+
+    function confirmDelete() {
+      const count = draggedElements.length;
+
+      saveState(`Deleted ${count} card(s)`);
+
+      draggedElements.forEach(element => {
+        const cardId = element.dataset.cardId;
+
+        // Remove dependencies
+        delete dependencies[cardId];
+        Object.keys(dependencies).forEach(key => {
+          dependencies[key] = dependencies[key].filter(id => id !== cardId);
+        });
+
+        element.remove();
+      });
+
+      updateAllCounts();
+      drawAllDependencies();
+
+      const trashCount = document.getElementById('trash-count');
+      trashCount.textContent = parseInt(trashCount.textContent) + count;
+
+      showStatus(`✓ Deleted ${count} card(s)`);
+
+      closeDeleteModal();
+      draggedElements = [];
+    }
+  </script>
+
+</body>
+</html>

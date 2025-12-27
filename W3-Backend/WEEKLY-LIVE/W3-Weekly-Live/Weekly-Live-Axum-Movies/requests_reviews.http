@@ -1,0 +1,39 @@
+GET http://localhost:8000/reviews
+
+###
+
+GET http://localhost:8000/reviews/1
+
+###
+
+POST http://localhost:8000/reviews
+Content-Type: application/json
+
+{
+    "movie_id": 2,
+    "user_id": 3,
+    "rating": 9,
+    "review_text": "A visually stunning film with a complex narrative."
+}
+
+###
+
+PATCH http://localhost:8000/reviews/1
+Content-Type: application/json
+
+{
+    "rating": 10,
+    "review_text": "A groundbreaking sci-fi masterpiece that redefined the genre. Updated review!"
+}
+
+###
+
+DELETE http://localhost:8000/reviews/9
+
+###
+
+# ========================================
+# Reviews by Movie
+# ========================================
+
+GET http://localhost:8000/movies/1/reviews

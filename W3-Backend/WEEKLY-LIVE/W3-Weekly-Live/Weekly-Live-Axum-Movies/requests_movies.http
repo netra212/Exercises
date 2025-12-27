@@ -1,0 +1,52 @@
+GET http://localhost:8000/movies
+
+###
+
+GET http://localhost:8000/movies/1
+
+###
+
+POST http://localhost:8000/movies
+Content-Type: application/json
+
+{
+    "title": "Interstellar",
+    "release_year": 2014,
+    "director": "Christopher Nolan",
+    "genre_id": 4
+}
+
+###
+
+PATCH http://localhost:8000/movies/1
+Content-Type: application/json
+
+{
+    "title": "The Matrix Reloaded",
+    "release_year": 2003
+}
+
+###
+
+DELETE http://localhost:8000/movies/9
+
+###
+
+# ========================================
+# Movie Actors
+# ========================================
+
+GET http://localhost:8000/movies/1/actors
+
+###
+
+POST http://localhost:8000/movies/1/actors
+Content-Type: application/json
+
+{
+    "actor_id": 2
+}
+
+###
+
+DELETE http://localhost:8000/movies/1/actors/2

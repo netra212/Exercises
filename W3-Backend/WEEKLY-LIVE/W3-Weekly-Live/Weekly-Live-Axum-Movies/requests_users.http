@@ -1,0 +1,29 @@
+GET http://localhost:8000/users
+
+###
+
+GET http://localhost:8000/users/1
+
+###
+
+POST http://localhost:8000/users
+Content-Type: application/json
+
+{
+    "username": "newuser123",
+    "email": "newuser123@example.com"
+}
+
+###
+
+PATCH http://localhost:8000/users/1
+Content-Type: application/json
+
+{
+    "username": "cinephile_updated",
+    "email": "cinephile_updated@example.com"
+}
+
+###
+
+DELETE http://localhost:8000/users/6
