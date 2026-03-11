@@ -19,7 +19,7 @@ Learn to build native desktop applications using Leptos as the frontend and Taur
 ## Exercises
 
 ### Core Exercises
-- **⭐1-Tauri-native-apps** - Complete Tauri desktop application example
+- **1-Tauri-native-apps** - Complete Tauri desktop application example
 
 ## Key Concepts
 
