@@ -1,4 +1,4 @@
-# ⭐7 Optional: Payment Processor
+# 7 Optional: Payment Processor
 
 A comprehensive exercise demonstrating advanced error handling in Rust with multiple modules, custom error types, and real-world payment processing scenarios.
 
