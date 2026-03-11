@@ -49,7 +49,7 @@ async fn main() -> anyhow::Result<()> {
 
     let app = build_app_router(conf, pool).await?;
     info!("listening on http://{}", &addr);
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
+    let listener = tokio::net::TcpListener::bind(&addr).await.unwrap();
     axum::serve(listener, app).await.unwrap();
     Ok(())
 }
