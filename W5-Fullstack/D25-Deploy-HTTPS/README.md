@@ -21,7 +21,7 @@ Learn to deploy fullstack Leptos applications to production with HTTPS, SSL cert
 ## Exercises
 
 ### Core Exercise
-- **⭐-1-deploy-https** - Complete deployment example with Docker, Nginx, and HTTPS
+- **1-deploy-https** - Complete deployment example with Docker, Nginx, and HTTPS
 
 ## Key Deployment Steps
 
