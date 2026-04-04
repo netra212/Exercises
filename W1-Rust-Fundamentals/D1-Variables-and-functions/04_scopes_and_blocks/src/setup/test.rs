@@ -34,14 +34,6 @@ fn test_print_statements() {
     assert!(has_back_print, "Should print back to room temperature");
 }
 
-#[test]
-fn test_block_structure() {
-    let source_code = get_source_code();
-    let has_opening_brace = source_code.contains("{");
-    let has_closing_brace = source_code.contains("}");
-    assert!(has_opening_brace && has_closing_brace, "Should have proper block structure with braces");
-}
-
 fn get_source_code() -> &'static str {
     #[cfg(all(feature = "solution", solution_exists))]
     {

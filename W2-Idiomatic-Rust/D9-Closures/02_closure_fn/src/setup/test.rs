@@ -123,7 +123,7 @@ fn test_create_formatter_functionality() {
 #[test]
 fn test_apply_multiple_times_uses_loop() {
     let source_code = get_source_code();
-    let has_loop = source_code.contains("for") || source_code.contains("loop");
+    let has_loop = source_code.contains("for ") || source_code.contains("loop");
     assert!(has_loop, "apply_multiple_times should use a loop to call the closure multiple times");
 }
 

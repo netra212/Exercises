@@ -8,7 +8,7 @@ fn test_bank_account_struct_exists() {
 #[test]
 fn test_display_trait_implemented() {
     let source_code = get_source_code();
-    let has_display = source_code.contains("impl") && source_code.contains("Display");
+    let has_display = source_code.contains("impl fmt::Display") || source_code.contains("impl Display");
     assert!(has_display, "Display trait should be implemented for BankAccount");
 }
 

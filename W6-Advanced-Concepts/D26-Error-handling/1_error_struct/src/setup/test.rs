@@ -22,7 +22,7 @@ fn test_display_implementation() {
     #[cfg(not(all(feature = "solution", solution_exists)))]
     {
         let source_code = get_source_code();
-        let has_display_impl = source_code.contains("impl") && source_code.contains("Display");
+        let has_display_impl = source_code.contains("impl fmt::Display") || source_code.contains("impl Display");
         assert!(has_display_impl, "OrderError should implement the Display trait");
     }
 }

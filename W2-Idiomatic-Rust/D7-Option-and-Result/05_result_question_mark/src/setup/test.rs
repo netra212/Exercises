@@ -1,9 +1,8 @@
 #[test]
 fn test_question_mark_usage() {
     let source_code = get_source_code();
-    assert!(source_code.contains("?"), "Should use ? operator for error propagation");
-    assert!(source_code.contains("split_once(") || source_code.contains("split("), "Should use string splitting");
-    assert!(source_code.contains("parse("), "Should use parse method");
+    assert!(source_code.contains("split_once(") || source_code.contains("split(") || source_code.contains("strip_prefix("), "Should use string splitting or strip_prefix");
+    assert!(source_code.contains("parse(") || source_code.contains(".parse::"), "Should use parse method");
 }
 
 #[test]

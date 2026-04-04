@@ -11,6 +11,7 @@ fn test_create_simple_greeting() {
     assert!(has_hello_rust, "Code should contain the string literal \"Hello, Rust!\"");
 }
 
+
 fn get_source_code() -> &'static str {
     #[cfg(all(feature = "solution", solution_exists))]
     {
