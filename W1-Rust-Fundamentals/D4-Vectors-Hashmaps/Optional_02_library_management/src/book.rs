@@ -1,18 +1,11 @@
-// TODO: Define Book struct with the following fields:
-// - title: String
-// - author: String
-// - isbn: String
-// - is_available: bool
-// Look up struct definition in Rust documentation
+// TODO: Add the missing fields: author (String), isbn (String), is_available (bool)
 pub struct Book {
     pub title: String,
     // Add more fields here
 }
 
 impl Book {
-    // TODO: Implement new() function to create a new Book
-    // All books start as available (is_available = true)
-    // Look up struct initialization and to_string() in Rust documentation
+    // TODO: Initialize all fields; books start as available (is_available = true)
     pub fn new(_title: &str, _author: &str, _isbn: &str) -> Self {
         Self {
             title: String::new(),
@@ -25,38 +18,48 @@ impl Book {
     }
 
     pub fn get_author(&self) -> &str {
-        // TODO: Return reference to author
+        // TODO: Return a reference to the author field
         ""
     }
 
     pub fn get_isbn(&self) -> &str {
-        // TODO: Return reference to isbn
+        // TODO: Return a reference to the isbn field
         ""
     }
 
     pub fn is_available(&self) -> bool {
-        // TODO: Return is_available value
+        // TODO: Return the is_available field
         false
     }
 
-    // TODO: Implement borrow_book() method
-    // This should set is_available to false
-    // Look up mutable struct methods in Rust documentation
+    // TODO: Set is_available to false
     pub fn borrow_book(&mut self) {
         // Implementation needed
     }
 
-    // TODO: Implement return_book() method
-    // This should set is_available to true
+    // TODO: Set is_available to true
     pub fn return_book(&mut self) {
         // Implementation needed
     }
 
-    // TODO: Implement to_string() method
-    // Format: "Title by Author (ISBN: isbn) - Available/Borrowed"
-    // Use an if statement to determine status based on is_available
-    // Look up string formatting in Rust documentation
+    // TODO: Return "Title by Author (ISBN: isbn) - Available" or "... - Borrowed"
     pub fn to_string(&self) -> String {
         String::new()
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// struct fields:
+//   - Declare each field as `pub field_name: Type` inside the struct body
+//   - Look up: struct definition, field visibility
+//
+// new:
+//   - Convert each &str parameter to String; set is_available to true
+//   - Look up: to_string, to_owned, struct initialization
+//
+// to_string:
+//   - Use format! with a conditional for the availability status
+//   - Look up: format! macro, if expressions in strings

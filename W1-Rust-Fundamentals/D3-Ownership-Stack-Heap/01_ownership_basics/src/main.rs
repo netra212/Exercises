@@ -4,26 +4,22 @@ mod setup;
 const SONG_LIBRARY: [&str; 4] = ["Bohemian Rhapsody", "Stairway to Heaven", "Hotel California", "Sweet Child O' Mine"];
 
 fn create_music_collection() -> Vec<String> {
-    // TODO: Create a collection of 3 song titles from the library
-    // Research: Look up Vec creation methods and String conversion in Rust documentation
+    // TODO: Build a Vec of 3 song title Strings from SONG_LIBRARY
     vec![]
 }
 
 fn transfer_song_ownership(songs: Vec<String>) -> Vec<String> {
-    // TODO: Take ownership of the songs collection and return it after processing
-    // Research: Understanding ownership transfer and move semantics in Rust
+    // TODO: Take ownership of the songs collection, process it, and return it
     vec![]
 }
 
 fn copy_track_number(track: i32) -> (i32, i32) {
-    // TODO: Return both the original track number and a copy
-    // Research: Copy trait and how primitive types behave differently from heap data
+    // TODO: Return both the original track number and a copy of it
     (0, 0)
 }
 
 fn demonstrate_ownership_rules(songs: Vec<String>, track: i32) -> String {
-    // TODO: Use both parameters to create a formatted playlist entry
-    // Research: How to use owned data without losing access to it
+    // TODO: Create a formatted playlist entry using both owned parameters
     String::new()
 }
 
@@ -44,3 +40,23 @@ fn main() {
     let playlist_entry = demonstrate_ownership_rules(processed, track_num);
     println!("Playlist entry: {}", playlist_entry);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_music_collection:
+//   - String values can be created from &str with several conversion methods
+//   - Look up: String::from, to_string, to_owned, vec! macro
+//
+// transfer_song_ownership:
+//   - When a Vec is passed by value, the function takes full ownership; just return it
+//   - Look up: move semantics, ownership transfer
+//
+// copy_track_number:
+//   - Primitive types like i32 implement Copy, so they are duplicated automatically
+//   - Look up: Copy trait, stack vs heap
+//
+// demonstrate_ownership_rules:
+//   - Use format! to combine the owned data into a single String
+//   - Look up: format! macro, string formatting

@@ -18,29 +18,24 @@ fn main() {
     println!("Here are the available destinations:");
     println!("{}", Destination::all_to_string());
 
-    // TODO: Add loop to get user input for destinations
-    // Look up loop and user input in Rust documentation
     loop {
         println!("Where would you like to visit? (press Enter when finished)");
         let mut input = String::new();
         io::stdin().read_line(&mut input).unwrap();
         let destination = input.trim().to_lowercase();
 
-        // TODO: Add break condition when user enters empty string
-        // Look up string methods and break statements in Rust documentation
+        // TODO: Break when the user submits an empty string
         if destination.is_empty() {
             break;
         }
 
-        // TODO: Add validation to check if destination is available
-        // Look up Destination::is_available() method
+        // TODO: Skip unavailable destinations with a helpful message
         if !Destination::is_available(&destination) {
             println!("Sorry, {} is not available as a destination.", destination);
             continue;
         }
 
-        // TODO: Add destination to itinerary if valid
-        // Look up Option, if let, and method calls in Rust documentation
+        // TODO: Add the destination to the itinerary if it resolves to a valid Destination
         if let Some(dest) = Destination::from_name(&destination) {
             itinerary.add_destination(&destination);
             println!("{} added to your itinerary!", dest.display_name());

@@ -15,10 +15,7 @@ impl Destination {
         }
     }
 
-    // TODO: Implement get_destinations() function
-    // Look up HashMap in Rust documentation
-    // Should return HashMap<&'static str, i32> with destinations and costs:
-    // - paris: 250, rome: 300, barcelona: 220, amsterdam: 180, berlin: 200
+    // TODO: Return a HashMap with destinations and costs: paris=250, rome=300, barcelona=220, amsterdam=180, berlin=200
     pub fn get_destinations() -> HashMap<&'static str, i32> {
         let mut m = HashMap::new();
         m.insert("PLACEHOLDER", 0);
@@ -41,24 +38,35 @@ impl Destination {
 
     // --- Destination Logic ---
 
-    // TODO: Implement is_available() function
-    // Look up HashMap contains_key method in Rust documentation
-    // Should check if destination exists in get_destinations()
+    // TODO: Return true if the destination key exists in get_destinations()
     pub fn is_available(_destination: &str) -> bool {
         false
     }
 
-    // TODO: Implement all_to_string() function
-    // Look up iterators, map, and join in Rust documentation
-    // Should format all destinations as "- Name: Cost€" separated by newlines
+    // TODO: Format all destinations as "- Name: Cost€" lines joined by newlines
     pub fn all_to_string() -> String {
         String::new()
     }
 
-    // TODO: Implement capitalize() function
-    // Look up string methods and character manipulation in Rust documentation
-    // Should capitalize the first letter of a string
+    // TODO: Return the string with its first letter uppercased
     pub fn capitalize(s: &str) -> String {
         s.to_string()
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_destinations:
+//   - Look up: HashMap::insert, HashMap literal patterns
+//
+// is_available:
+//   - Look up: HashMap::contains_key
+//
+// all_to_string:
+//   - Look up: Iterator::map, Iterator::collect, Vec::join
+//
+// capitalize:
+//   - Split on the first character boundary, uppercase it, then concatenate the rest
+//   - Look up: chars, to_uppercase, string slicing

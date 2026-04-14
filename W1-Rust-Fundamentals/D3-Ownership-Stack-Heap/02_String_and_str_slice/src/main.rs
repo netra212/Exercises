@@ -5,26 +5,22 @@ const BOOK_TITLES: [&str; 3] = ["The Great Gatsby", "To Kill a Mockingbird", "19
 const AUTHORS: [&str; 3] = ["F. Scott Fitzgerald", "Harper Lee", "George Orwell"];
 
 fn create_book_title() -> &'static str {
-    // TODO: Return a string literal for your favorite classic book
-    // Research: Look up string literals and static string slices in Rust documentation
+    // TODO: Return a string literal (&'static str) for a classic book title
     ""
 }
 
 fn build_author_name() -> String {
-    // TODO: Create a growable string with a first name, then add a last name
-    // Research: String creation and modification methods in Rust
+    // TODO: Create a String, then push a last name onto it to form a full name
     String::new()
 }
 
 fn convert_to_string_slice(book: String) -> String {
-    // TODO: Convert the String to a string slice for processing, then back to String
-    // Research: String borrowing and conversion between String and &str
+    // TODO: Borrow the String as a &str for some processing, then return it as-is
     book
 }
 
 fn combine_title_and_author(title: &str, author: &str) -> String {
-    // TODO: Create a formatted string combining the book title and author
-    // Research: String formatting and concatenation methods
+    // TODO: Return a formatted string combining title and author
     String::new()
 }
 
@@ -44,3 +40,19 @@ fn main() {
     let book_info = combine_title_and_author(title, &author);
     println!("Book info: {}", book_info);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_book_title:
+//   - String literals are `&'static str`; just return one directly
+//   - Look up: string literals, static lifetime
+//
+// build_author_name:
+//   - String::new() gives an empty growable string; push_str appends to it
+//   - Look up: String::push_str, String::new
+//
+// combine_title_and_author:
+//   - String slices (&str) can be combined with format!
+//   - Look up: format! macro, string concatenation

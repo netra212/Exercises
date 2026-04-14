@@ -7,19 +7,16 @@ const ASTEROIDS: [&str; 3] = ["Ceres", "Vesta", "Pallas"];
 
 fn combine_celestial_bodies(planets: &[&str], moons: &[&str]) -> Vec<String> {
     // TODO: Combine two arrays of celestial bodies into a single collection
-    // Research: Look up iterator chaining methods in Rust documentation
     vec![]
 }
 
 fn count_total_objects(planets: &[&str], moons: &[&str]) -> usize {
     // TODO: Count total number of celestial objects without creating an intermediate collection
-    // Research: Iterator methods that can count elements from chained iterators
     0
 }
 
 fn find_first_planet_or_moon(planets: &[&str], moons: &[&str]) -> Option<String> {
     // TODO: Get the first celestial body from either planets or moons
-    // Hint: Chain iterators and use iterator methods to get the first element
     None
 }
 
@@ -36,3 +33,17 @@ fn main() {
     let first = find_first_planet_or_moon(&PLANETS, &MOONS);
     println!("First celestial body: {:?}", first);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// combine_celestial_bodies:
+//   - Look up: chain(), collect()
+//
+// count_total_objects:
+//   - Chain then count without materializing a Vec
+//   - Look up: chain(), count()
+//
+// find_first_planet_or_moon:
+//   - Look up: chain(), next() or first()

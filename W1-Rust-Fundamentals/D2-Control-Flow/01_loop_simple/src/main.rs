@@ -10,13 +10,19 @@ fn main() {
         println!("Animal: {}", animals[index]);
 
         // TODO: Increment the index to move to the next animal
-        // Look up compound assignment operators in Rust documentation
         index += 0;
 
-        // TODO: Add break condition when we've printed all animals
-        // Look up how to get the length of an array in Rust documentation
+        // TODO: Break when all animals have been printed
         if index == 0 {
             break;
         }
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// loop body:
+//   - `loop` runs forever until a `break` is hit; use the array length as the stop condition
+//   - Look up: loop, break, len method, compound assignment operators

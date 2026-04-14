@@ -5,27 +5,22 @@ const _COLORS: [&str; 3] = ["red", "blue", "green"];
 const _SCORES: [i32; 5] = [85, 92, 78, 96, 88];
 
 fn get_element_safely(_data: &[String], _index: usize) -> Option<String> {
-    // TODO: Access an element at the given index without risking a panic
-    // Research: Safe methods for accessing vector elements
+    // TODO: Return the element at _index without risking a panic, wrapped in an Option
     None
 }
 
 fn get_with_bounds_check(_data: &[String], _index: usize) -> String {
-    // TODO: Get element or return "Not found" if index is out of bounds
-    // Research: Pattern matching with Option types
+    // TODO: Return the element or "Not found" if the index is out of bounds
     String::new()
 }
 
 fn slice_vector(_data: &[i32], _start: usize, _end: usize) -> Vec<i32> {
-    // TODO: Extract a portion of the vector between start and end indices
-    // Research: Vector slicing methods
+    // TODO: Return a copy of the elements between _start and _end indices
     vec![]
 }
 
 fn check_vector_properties(_data: &[i32]) -> (usize, bool, bool) {
-    // TODO: Return (length, is_empty, contains_specific_value)
-    // Check if the vector contains the value 78
-    // Research: Vector utility methods for length, emptiness, and searching
+    // TODO: Return (length, is_empty, contains_78)
     (0, false, false)
 }
 
@@ -49,3 +44,22 @@ fn main() {
     let (length, is_empty, contains_78) = check_vector_properties(&scores_vec);
     println!("Vector properties - Length: {}, Empty: {}, Contains 78: {}", length, is_empty, contains_78);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_element_safely:
+//   - Slices have a method that returns Option instead of panicking on bad indices
+//   - Look up: slice::get, Option
+//
+// get_with_bounds_check:
+//   - Combine safe access with pattern matching to provide a default string
+//   - Look up: Option::unwrap_or, if let
+//
+// slice_vector:
+//   - Range indexing on a slice returns a sub-slice; convert it with to_vec
+//   - Look up: slice ranges, to_vec
+//
+// check_vector_properties:
+//   - Look up: len, is_empty, contains methods on slices
