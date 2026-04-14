@@ -10,28 +10,21 @@ enum OrderStatus {
 
 fn process_order_status(_status: OrderStatus) -> String {
     // TODO: Use pattern matching to return appropriate status messages
-    // Research: match expressions and enum pattern matching in Rust
     String::new()
 }
 
 fn categorize_status_type(_status: &OrderStatus) -> String {
     // TODO: Group statuses into categories: "active", "in_transit", "complete"
-    // Pending/Processing = "active", Shipped = "in_transit", Delivered = "complete"
-    // Research: How to match on enum references
     String::new()
 }
 
 fn check_status_transition(_from: &OrderStatus, _to: &OrderStatus) -> bool {
-    // TODO: Return true if the status transition is valid
-    // Valid: Pending->Processing->Shipped->Delivered (only forward transitions)
-    // Research: How to compare enum variants
+    // TODO: Return true if the status transition is valid (Pending->Processing->Shipped->Delivered)
     false
 }
 
 fn count_orders_by_status(_orders: &[OrderStatus]) -> (u32, u32, u32, u32) {
-    // TODO: Count how many orders are in each status
-    // Return (pending_count, processing_count, shipped_count, delivered_count)
-    // Research: How to iterate and match on collections of enums
+    // TODO: Count orders in each status, return (pending, processing, shipped, delivered)
     (0, 0, 0, 0)
 }
 
@@ -63,3 +56,25 @@ fn main() {
     let counts = count_orders_by_status(&orders);
     println!("Order counts: {:?}", counts);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// process_order_status:
+//   - Use a match expression with each enum variant
+//   - Return a descriptive string for each variant
+//   - Look up: match, enum pattern matching
+//
+// categorize_status_type:
+//   - Match on the enum reference; group Pending and Processing together
+//   - Look up: matching on references, multiple patterns with |
+//
+// check_status_transition:
+//   - Match on the (from, to) tuple; only allow sequential forward moves
+//   - Look up: tuple patterns in match
+//
+// count_orders_by_status:
+//   - Iterate and count with a mutable counter for each variant
+//   - Or use filter().count() for each variant
+//   - Look up: iter(), filter(), match inside closures

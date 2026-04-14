@@ -6,25 +6,21 @@ const USER_INPUTS: [Option<&str>; 4] = [Some("42"), Some("hello"), None, Some("1
 
 fn get_score_with_panic(scores: &[Option<i32>], index: usize) -> i32 {
     // TODO: Extract the score at the given index, panic if None or out of bounds
-    // Research: Look up Option methods for extracting values that can panic
     0
 }
 
 fn get_score_with_message(scores: &[Option<i32>], index: usize) -> i32 {
     // TODO: Extract the score at the given index with a custom panic message
-    // Research: Option methods that allow custom error messages when panicking
     0
 }
 
 fn get_score_or_default(scores: &[Option<i32>], index: usize, default: i32) -> i32 {
     // TODO: Extract the score or return the default value if None
-    // Research: Option methods for providing fallback values
     0
 }
 
 fn parse_number_or_panic(input: Option<&str>) -> i32 {
     // TODO: Parse the string to number, panic with message if None or invalid
-    // Research: Combine Option unwrapping with string parsing
     0
 }
 
@@ -41,3 +37,23 @@ fn main() {
     // println!("This will panic: {}", get_score_with_panic(&SCORES, 1));
     // println!("This will panic: {}", parse_number_or_panic(USER_INPUTS[1]));
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_score_with_panic:
+//   - Access scores[index] then call .unwrap() on the Option
+//   - Look up: Option::unwrap(), slice indexing
+//
+// get_score_with_message:
+//   - Use .expect("your message here") instead of unwrap
+//   - Look up: Option::expect()
+//
+// get_score_or_default:
+//   - Use .unwrap_or(default) on the Option
+//   - Look up: Option::unwrap_or()
+//
+// parse_number_or_panic:
+//   - First unwrap the outer Option, then parse the &str to i32
+//   - Look up: str::parse(), expect()

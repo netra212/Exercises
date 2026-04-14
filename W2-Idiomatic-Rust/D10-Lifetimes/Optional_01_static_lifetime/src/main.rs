@@ -4,19 +4,16 @@ mod setup;
 static mut COUNT: i32 = 0;
 
 fn get_static_message() -> &'static str {
-    // TODO: Return a string literal with 'static lifetime
-    // Research: What is a 'static lifetime and when is it used?
+    // TODO: Return a string literal (string literals have 'static lifetime)
     ""
 }
 
 fn print_message(msg: &'static str) {
-    // TODO: Print the message that has a 'static lifetime
-    // Research: How do 'static lifetimes work with function parameters?
+    // TODO: Print the message
 }
 
 fn increment_counter() -> i32 {
-    // TODO: Safely increment and return the COUNT static variable
-    // Research: Why do we need unsafe to modify static mut variables?
+    // TODO: Safely increment the static COUNT variable and return its new value
     0
 }
 
@@ -36,3 +33,19 @@ fn main() {
     let count2 = increment_counter();
     println!("Count is now: {}", count2);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_static_message:
+//   - Just return a string literal: "some message here"
+//   - Look up: 'static lifetime, string literals, &'static str
+//
+// print_message:
+//   - Just println!("{}", msg)
+//   - Look up: 'static lifetime as parameter constraint
+//
+// increment_counter:
+//   - Use: unsafe { COUNT += 1; COUNT }
+//   - Look up: static mut, unsafe block, why mutation of globals requires unsafe

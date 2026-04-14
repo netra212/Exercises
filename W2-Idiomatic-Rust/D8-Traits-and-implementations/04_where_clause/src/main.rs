@@ -21,7 +21,6 @@ where
     T: Debug + Display + Clone
 {
     // TODO: Print item using both Debug and Display, then return a clone
-    // Research: Where clauses for complex trait bounds
     item
 }
 
@@ -31,7 +30,6 @@ where
     U: Debug + Display
 {
     // TODO: Compare two different types and display the comparison process
-    // Research: Where clauses with multiple type parameters and cross-type comparison
     false
 }
 
@@ -39,8 +37,7 @@ fn analyze_collection<T>(items: Vec<T>) -> (usize, Option<T>)
 where
     T: Debug + Clone + PartialEq
 {
-    // TODO: Analyze a collection, print details, find duplicates, return count and first duplicate
-    // Research: Complex where clauses with collection processing
+    // TODO: Analyze a collection, find duplicates, return (count, first_duplicate)
     (items.len(), None)
 }
 
@@ -51,7 +48,6 @@ where
     R: Debug + PartialEq<T>
 {
     // TODO: Transform an item using a closure and validate the transformation
-    // Research: Where clauses with function parameters and complex relationships
     None
 }
 
@@ -77,3 +73,28 @@ fn main() {
     let result: Option<i32> = transform_and_validate(42, |x| x);
     println!("Transformation result: {:?}", result);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// process_and_display:
+//   - Use println!("{:?}", item) for Debug and println!("{}", item) for Display
+//   - Return item.clone()
+//   - Look up: Debug vs Display formatting, Clone
+//
+// compare_complex_types:
+//   - Use first == second to compare (PartialEq<U> allows cross-type comparison)
+//   - Print both with their Display or Debug formats
+//   - Look up: where clauses, PartialEq with different types
+//
+// analyze_collection:
+//   - Iterate and look for any item that appears more than once using windows or nested loops
+//   - Return the length and the first duplicate wrapped in Some()
+//   - Look up: iter(), windows(), nested loops, PartialEq
+//
+// transform_and_validate:
+//   - Call transformer(item.clone()) to get result r
+//   - Then optionally check r == item (PartialEq<T> allows this comparison)
+//   - Return Some(r) if valid
+//   - Look up: Fn trait, closure calls, PartialEq across types

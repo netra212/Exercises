@@ -74,8 +74,14 @@ fn test_analyze_collection() {
         use crate::analyze_collection;
 
         let items = vec![1, 2, 3, 2, 4];
-        let (count, _) = analyze_collection(items);
+        let (count, duplicate) = analyze_collection(items);
         assert_eq!(count, 5, "Should return correct count");
+        assert_eq!(duplicate, Some(2), "Should find first duplicate");
+
+        let unique_items = vec![1, 2, 3, 4];
+        let (count2, duplicate2) = analyze_collection(unique_items);
+        assert_eq!(count2, 4);
+        assert_eq!(duplicate2, None, "Should return None when no duplicates");
     }
 }
 

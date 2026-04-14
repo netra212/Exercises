@@ -2,11 +2,7 @@
 /*              🦀 CUSTOM ERROR TYPES 🦀                      */
 /* ========================================================== */
 
-// TODO 1: Define DbError enum with the following variants:
-// - ConnectionFailed
-// - QueryFailed(String) - holds an error message
-// - Timeout
-// Look up enum variants with data in Rust documentation
+// TODO 1: Define DbError enum with variants: ConnectionFailed, QueryFailed(String), Timeout
 #[derive(Debug, PartialEq)]
 pub enum DbError {
     ConnectionFailed,
@@ -14,12 +10,7 @@ pub enum DbError {
     Timeout,
 }
 
-// TODO 2: Define UserError enum with the following variants:
-// - NotFound
-// - InvalidEmail
-// - AlreadyExists
-// - DatabaseError(DbError) - wraps a DbError
-// Look up enum variants that contain other enums in Rust documentation
+// TODO 2: Define UserError enum with variants: NotFound, InvalidEmail, AlreadyExists, DatabaseError(DbError)
 #[derive(Debug, PartialEq)]
 pub enum UserError {
     NotFound,
@@ -29,9 +20,7 @@ pub enum UserError {
 }
 
 impl DbError {
-    // TODO 3: Implement message() method
-    // Return a descriptive error message for each error type
-    // Look up pattern matching on enum variants in Rust documentation
+    // TODO 3: Implement message() — return a descriptive &str for each variant
     pub fn message(&self) -> &str {
         match self {
             DbError::ConnectionFailed => "Database connection failed",
@@ -42,10 +31,7 @@ impl DbError {
 }
 
 impl UserError {
-    // TODO 4: Implement message() method
-    // Return a descriptive error message for each error type
-    // For DatabaseError, combine the error type with the inner error's message
-    // Look up pattern matching with nested data in Rust documentation
+    // TODO 4: Implement message() — return a String; for DatabaseError include the inner message
     pub fn message(&self) -> String {
         match self {
             UserError::NotFound => "User not found".to_string(),
@@ -55,3 +41,17 @@ impl UserError {
         }
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// DbError::message():
+//   - Match each variant and return a static string slice
+//   - For QueryFailed(msg) you can include the msg or ignore it
+//   - Look up: match, &str return type
+//
+// UserError::message():
+//   - For simple variants return a descriptive String
+//   - For DatabaseError(db_err), call db_err.message() and include it in the output
+//   - Look up: format!(), nested pattern matching, to_string()

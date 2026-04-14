@@ -10,25 +10,21 @@ struct User {
 
 fn parse_user_name(input: &str) -> Result<String, String> {
     // TODO: Parse name from format "name:Alice", return error if invalid format
-    // Research: String parsing and Result error propagation
     Err("not implemented".to_string())
 }
 
 fn parse_user_age(input: &str) -> Result<u8, String> {
     // TODO: Parse age from format "age:25", return error if invalid format or number
-    // Research: Combining string parsing with number conversion using ?
     Err("not implemented".to_string())
 }
 
 fn parse_user_email(input: &str) -> Result<String, String> {
-    // TODO: Parse email from format "email:alice@example.com", validate contains @
-    // Research: String validation with Result types
+    // TODO: Parse email from format "email:alice@example.com", validate it contains @
     Err("not implemented".to_string())
 }
 
 fn parse_complete_user(name_input: &str, age_input: &str, email_input: &str) -> Result<User, String> {
-    // TODO: Parse all three inputs and create a User, propagate any errors
-    // Research: Using ? operator to chain multiple fallible operations
+    // TODO: Parse all three inputs and create a User, propagate any errors with ?
     Err("not implemented".to_string())
 }
 
@@ -51,3 +47,18 @@ fn main() {
     let invalid_user = parse_complete_user("invalid", "age:30", "email:bob@test.com");
     println!("Invalid user: {:?}", invalid_user);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// parse_user_name / parse_user_age / parse_user_email:
+//   - Split on ':' and check that the prefix matches the expected key
+//   - For age: further parse the value part to a number
+//   - For email: check that the value contains '@'
+//   - Look up: str::split_once(), str::parse(), contains()
+//
+// parse_complete_user:
+//   - Call each parse function and use ? to propagate errors
+//   - Build the User struct once you have all three values
+//   - Look up: ? operator, Result propagation, struct initialization

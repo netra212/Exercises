@@ -13,7 +13,6 @@ struct Movie {
 
 fn create_movie(_title: &str, _director: &str, _year: i32) -> Movie {
     // TODO: Create a Movie struct instance with the given parameters
-    // Research: Look up struct instantiation syntax in Rust documentation
     Movie {
         title: String::new(),
         director: String::new(),
@@ -23,19 +22,15 @@ fn create_movie(_title: &str, _director: &str, _year: i32) -> Movie {
 
 fn update_movie_year(_movie: &mut Movie, _new_year: i32) {
     // TODO: Update the year field of the given movie
-    // Research: How to modify struct fields through mutable references
 }
 
 fn format_movie_display(_movie: &Movie) -> String {
     // TODO: Create a formatted string showing movie information
-    // Format: "Title (Year) - Directed by Director"
-    // Research: String formatting with struct field access
     String::new()
 }
 
 fn compare_movies(_movie1: &Movie, _movie2: &Movie) -> bool {
     // TODO: Return true if both movies have the same title and director
-    // Research: String comparison methods in Rust
     false
 }
 
@@ -55,3 +50,24 @@ fn main() {
     println!("Movies 1 and 2 same? {}", compare_movies(&movie1, &movie2));
     println!("Movies 2 and 3 same? {}", compare_movies(&movie2, &movie3));
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_movie:
+//   - Each field needs to be initialized; think about how to convert &str to String
+//   - Look up: struct initialization syntax, String::from() or .to_string()
+//
+// update_movie_year:
+//   - You have a mutable reference — you can assign directly to its fields
+//   - Look up: mutable references, field assignment
+//
+// format_movie_display:
+//   - Use format!() macro with {} placeholders for each field
+//   - The expected format is "Title (Year) - Directed by Director"
+//   - Look up: format!(), struct field access
+//
+// compare_movies:
+//   - Compare two String fields for equality using ==
+//   - Look up: String equality, && operator

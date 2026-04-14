@@ -1,7 +1,6 @@
 use std::cmp::Ordering;
 
 // TODO: Derive Debug and Eq for LateExcuse
-// Research: Deriving standard traits in Rust
 #[derive(Debug)]
 pub struct LateExcuse {
     text: String,
@@ -13,7 +12,6 @@ pub struct LateExcuse {
 impl LateExcuse {
     pub fn new(text: &str, creativity: u32, believability: u32, reuse_count: u32) -> Self {
         // TODO: Initialize all fields from parameters
-        // Research: Converting &str to String
         Self {
             text: text.to_string(),
             creativity,
@@ -23,12 +21,7 @@ impl LateExcuse {
     }
 
     pub fn effectiveness(&self) -> u32 {
-        // TODO: Calculate effectiveness:
-        // Creativity is worth 5 points per unit
-        // Believability is worth 10 points per unit
-        // But each reuse reduces effectiveness (divide by 20)
-        // Formula: (creativity * 5) + (believability * 10) - (reuse_count / 20)
-        // Research: Basic arithmetic in Rust
+        // TODO: Formula: (creativity * 5) + (believability * 10) - (reuse_count / 20)
         (self.creativity * 5) + (self.believability * 10) - (self.reuse_count / 20)
     }
 
@@ -38,9 +31,7 @@ impl LateExcuse {
     }
 }
 
-// TODO: Implement Ord trait to make LateExcuse fully orderable
-// Compare based on effectiveness()
-// Research: Ord trait and Ordering in Rust
+// TODO: Implement Ord — compare based on effectiveness()
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Ord for LateExcuse {
     fn cmp(&self, other: &Self) -> Ordering {
@@ -48,9 +39,7 @@ impl Ord for LateExcuse {
     }
 }
 
-// TODO: Implement PartialOrd trait for partial ordering
-// Use Some(self.cmp(other)) to delegate to Ord
-// Research: PartialOrd vs Ord traits
+// TODO: Implement PartialOrd — delegate to cmp() with Some(self.cmp(other))
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl PartialOrd for LateExcuse {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
@@ -58,9 +47,7 @@ impl PartialOrd for LateExcuse {
     }
 }
 
-// TODO: Implement PartialEq trait for equality comparison
-// Compare based on effectiveness()
-// Research: PartialEq trait in Rust
+// TODO: Implement PartialEq — compare effectiveness() values
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl PartialEq for LateExcuse {
     fn eq(&self, other: &Self) -> bool {
@@ -68,8 +55,27 @@ impl PartialEq for LateExcuse {
     }
 }
 
-// TODO: Implement Eq trait (marker trait, no methods needed)
-// Required for full equality semantics
-// Research: Eq trait as a marker trait
+// TODO: Implement Eq (marker trait, no methods needed)
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Eq for LateExcuse {}
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Derive Eq:
+//   - Add Eq to the #[derive(...)] list; but since you're implementing PartialEq manually
+//     you cannot derive Eq at the same time — use impl Eq for LateExcuse {} instead
+//   - Look up: Eq marker trait, derive vs manual impl
+//
+// Ord::cmp:
+//   - Compare self.effectiveness().cmp(&other.effectiveness())
+//   - Look up: Ordering, u32::cmp()
+//
+// PartialOrd::partial_cmp:
+//   - Return Some(self.cmp(other)) to delegate to your Ord impl
+//   - Look up: PartialOrd, delegating to Ord
+//
+// PartialEq::eq:
+//   - Return self.effectiveness() == other.effectiveness()
+//   - Look up: PartialEq, == operator

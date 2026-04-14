@@ -14,11 +14,7 @@ pub struct AudioFile {
     pub sample_rate: u32,
 }
 
-// TODO: Define a trait called Playable with the following methods:
-// - play(&self) -> String
-// - get_duration(&self) -> u32
-// - get_info(&self) -> String
-// Research: How to define traits in Rust
+// TODO: Define a trait called Playable with methods: play(&self)->String, get_duration(&self)->u32, get_info(&self)->String
 pub trait Playable {
     fn play(&self) -> String {
         "TODO: Implement play method".to_string()
@@ -32,18 +28,15 @@ pub trait Playable {
 }
 
 // TODO: Implement the Playable trait for VideoFile
-// Research: How to implement traits for structs
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Playable for VideoFile {}
 
 // TODO: Implement the Playable trait for AudioFile
-// Research: Implementing the same trait for different types
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Playable for AudioFile {}
 
 pub fn create_video_file(filename: String, duration: u32, size: u32) -> VideoFile {
     // TODO: Create a new VideoFile instance
-    // Research: Struct initialization in Rust
     VideoFile {
         filename,
         duration_seconds: duration,
@@ -53,7 +46,6 @@ pub fn create_video_file(filename: String, duration: u32, size: u32) -> VideoFil
 
 pub fn create_audio_file(filename: String, duration: u32, size: u32, sample_rate: u32) -> AudioFile {
     // TODO: Create a new AudioFile instance
-    // Research: Struct initialization with multiple fields
     AudioFile {
         filename,
         duration_seconds: duration,
@@ -64,13 +56,11 @@ pub fn create_audio_file(filename: String, duration: u32, size: u32, sample_rate
 
 pub fn play_media_file(media: &dyn Playable) -> String {
     // TODO: Use trait object to play any type that implements Playable
-    // Research: Trait objects and dynamic dispatch
     media.play()
 }
 
 pub fn get_total_playtime(media_files: Vec<&dyn Playable>) -> u32 {
     // TODO: Calculate total duration of all media files using trait methods
-    // Research: Iterating over trait objects and calling trait methods
     media_files.iter().map(|media| media.get_duration()).sum()
 }
 
@@ -87,3 +77,21 @@ fn main() {
     let total_time = get_total_playtime(media_collection);
     println!("Total playtime: {} seconds", total_time);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Playable trait default methods:
+//   - Override play(), get_duration(), get_info() in each impl block
+//   - For VideoFile: play returns something like "Playing video: {filename}", get_duration returns duration_seconds
+//   - For AudioFile: similar but include sample_rate in get_info
+//   - Look up: trait method overriding, self field access
+//
+// impl Playable for VideoFile / AudioFile:
+//   - Add method bodies inside the impl block
+//   - Look up: implementing traits for structs, overriding default methods
+//
+// play_media_file / get_total_playtime:
+//   - Already call the right trait methods — just need the impls above to work
+//   - Look up: trait objects (&dyn Trait), dynamic dispatch
