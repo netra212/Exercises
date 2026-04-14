@@ -15,33 +15,29 @@ struct CounterFuture {
 }
 
 impl Future for CounterFuture {
-    // TODO 1: Set the Output associated type to u32 instead of ()
-    // Research: Future trait associated types
     type Output = u32;
 
-    // TODO 2: Make sure poll method signature is correct with Pin<&mut Self> and cx: &mut Context
-    // You need `mut self` to modify the count field
-    // Research: Pin, Context, and mutable access in poll
     fn poll(mut self: Pin<&mut Self>, cx: &mut Context) -> Poll<Self::Output> {
         self.count += 1;
         println!("Polling... count is now {}", self.count);
 
         if self.count < 3 {
-            // TODO 3: Use cx.waker().wake_by_ref() here to signal readiness
-            // This tells the runtime to poll this future again
-            // Research: Waker and wake_by_ref()
-
-            // Without calling wake_by_ref(), the executor won't know to poll again
+            // TODO: signal the runtime to poll again using the waker
             Poll::Pending
         } else {
-            // TODO 4: Return Poll::Ready with self.count when count >= 3
-            // Research: Poll::Ready and returning values
-
-            // Should return the final count value
+            // TODO: return the final count wrapped in Poll::Ready
             Poll::Ready(self.count)
         }
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// poll method:
+//   - Without calling wake_by_ref(), the executor never polls again and the future stalls
+//   - Look up: cx.waker().wake_by_ref(), Poll::Pending, Poll::Ready
 
 #[tokio::main]
 async fn main() {

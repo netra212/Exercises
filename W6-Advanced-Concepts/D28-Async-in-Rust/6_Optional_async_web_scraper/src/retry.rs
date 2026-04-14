@@ -2,13 +2,7 @@ use std::future::Future;
 use std::time::Duration;
 use tokio::time::sleep;
 
-// TODO: Implement retry_with_backoff function
-// This should retry a failing async operation with exponential backoff
-// Parameters:
-// - max_retries: Maximum number of retry attempts
-// - operation: An async closure that returns Result
-// Returns: The result of the operation or the last error
-// Research: Exponential backoff algorithm, async closures
+// TODO: retry an async operation up to max_retries times with exponential backoff delay
 pub async fn retry_with_backoff<F, Fut, T, E>(
     max_retries: u32,
     mut operation: F,
@@ -29,12 +23,7 @@ where
                     return Err(err);
                 }
 
-                // TODO: Implement exponential backoff
-                // Formula: base_delay * 2^attempts
-                // Example: 100ms, 200ms, 400ms, 800ms...
-                // Research: Exponential backoff calculation
-
-                // Placeholder - implement exponential backoff here!
+                // TODO: compute delay as base_delay * 2^attempts (exponential backoff)
                 let delay = Duration::from_millis(100);
 
                 println!("Retry attempt {} after {:?}", attempts, delay);
@@ -43,6 +32,14 @@ where
         }
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// retry_with_backoff:
+//   - Exponential delay formula: base_ms * 2u64.pow(attempts)
+//   - Look up: u64::pow, Duration::from_millis, tokio::time::sleep
 
 #[cfg(test)]
 mod tests {

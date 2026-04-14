@@ -9,8 +9,6 @@ use std::fmt;
 
 #[derive(Debug)]
 enum OrderError {
-    // TODO: Define three variants: OutOfStock, InvalidQuantity, PaymentFailed
-    // Research: Enum variant syntax in Rust
     OutOfStock,
     InvalidQuantity,
     PaymentFailed,
@@ -18,8 +16,7 @@ enum OrderError {
 
 impl fmt::Display for OrderError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        // TODO: Implement Display trait to return user-friendly error messages
-        // Research: Pattern matching in Display implementations
+        // TODO: return a user-friendly message for each variant
         match self {
             OrderError::OutOfStock => write!(f, "Error"),
             OrderError::InvalidQuantity => write!(f, "Error"),
@@ -29,17 +26,13 @@ impl fmt::Display for OrderError {
 }
 
 fn place_order(_item: &str) -> Result<String, OrderError> {
-    // TODO: Implement place_order function that returns Result<String, OrderError>
-    // - Return Err(OrderError::OutOfStock) if item contains "soldout"
-    // - Return Err(OrderError::InvalidQuantity) if item contains "qty0"
-    // - Return Err(OrderError::PaymentFailed) if item contains "nopay"
-    // - Return Ok("Order placed!".to_string()) for valid orders
-    // Research: String methods (contains), Result type
+    // TODO: return the appropriate OrderError variant based on the item string, or Ok
     Ok(String::new())
 }
 
 fn main() {
     println!("=== Order Processing ===");
+    // (run the tests to verify your implementations)
 
     // Test your implementations
     match place_order("laptop") {
@@ -62,3 +55,15 @@ fn main() {
         Err(err) => println!("✗ {}", err),
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// fmt::Display for OrderError:
+//   - Each match arm should write a descriptive string, not "Error"
+//   - Look up: fmt::Display, write! macro
+//
+// place_order:
+//   - Think about str::contains to detect the keyword in the item name
+//   - Look up: Result, early return with Err(...)

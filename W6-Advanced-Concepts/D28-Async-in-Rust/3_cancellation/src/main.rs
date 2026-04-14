@@ -26,22 +26,23 @@ async fn main() {
 
     println!("=== With Cancellation ===");
 
-    // TODO: Spawn a task using tokio::spawn() with long_running_task(2)
-    // Research: tokio::spawn returns a JoinHandle that can be used to control the task
+    // TODO: spawn long_running_task(2) with tokio::spawn and store the JoinHandle
     let task = tokio::spawn(async {});
 
     // Let it run for a bit
     sleep(Duration::from_secs(2)).await;
 
-    // TODO: Cancel the task by calling .abort() on the task handle
-    // Research: JoinHandle::abort() method for task cancellation
-
+    // TODO: cancel the task by calling .abort() on the handle
     println!("Cancelling task 2...");
 
-    // TODO: Await the task result and match on the Result
-    // - Ok(_) => Task completed normally
-    // - Err(e) if e.is_cancelled() => Task was cancelled
-    // - Err(e) => Task failed with other error
-    // Research: JoinError methods (is_cancelled(), is_panic())
+    // TODO: await the task and match Ok / Err(cancelled) / Err(other)
     let _ = task.await;
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// tokio::spawn + abort:
+//   - tokio::spawn returns a JoinHandle — call .abort() on it to cancel
+//   - Look up: JoinHandle::abort, JoinError::is_cancelled

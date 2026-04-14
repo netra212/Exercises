@@ -6,45 +6,32 @@ mod setup;
 /* ========================================================== */
 
 macro_rules! retry {
-    // TODO: Implement the retry! macro that accepts:
-    // - $code:expr - the code expression to retry
-    // - times: $n:expr - the number of retry attempts
-    //
-    // The macro should:
-    // 1. Create a mutable result variable to store the outcome
-    // 2. Loop from attempt 1 to $n (inclusive)
-    // 3. Match on the $code execution:
-    //    - On Ok(val): store the value, break the loop
-    //    - On Err(err) when attempt < $n: print error, continue retrying
-    //    - On Err(err) when all attempts exhausted: print final message, return the error
-    // 4. Return Ok with the unwrapped result if successful
-    //
-    // Research: macro_rules! syntax, expr fragments, pattern matching in macros
+    // TODO: loop up to $n times, break on Ok, print and continue on Err, return Err when exhausted
     ($code:expr, times: $n:expr) => {{
-        // Your implementation here
-        $code
+        $code // placeholder — implement the retry loop
     }};
 }
 
 fn unstable_operation() -> Result<String, &'static str> {
-    // TODO: Implement a function that simulates a flaky network call
-    // - Use rand::random::<bool>() to randomly succeed or fail
-    // - Return Ok("Success!".to_string()) on success
-    // - Return Err("Connection failed") on failure
-    //
-    // Research: rand::random, Result type, String vs &str
+    // TODO: randomly return Ok("Success!") or Err("Connection failed") using rand::random::<bool>()
     Ok(String::new())
 }
 
 fn main() -> Result<(), &'static str> {
     println!("=== Retry Connection ===");
 
-    // TODO: Use the retry! macro to call unstable_operation() with 3 retry attempts
-    // - Call retry!(unstable_operation(), times: 3)
-    // - Use the ? operator to propagate errors
-    // - Print the result on success
-    //
-    // Research: Macro invocation syntax, ? operator
-
+    // TODO: call retry!(unstable_operation(), times: 3) and print the result with ?
     Ok(())
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// retry! macro:
+//   - Create a local mut result, loop from 1..=$n, match $code on each iteration
+//   - Look up: macro_rules! expr fragment, loop/break, Rust match
+//
+// unstable_operation:
+//   - rand::random::<bool>() returns true or false with equal probability
+//   - Look up: rand crate, random()

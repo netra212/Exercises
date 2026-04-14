@@ -3,8 +3,7 @@ mod setup;
 
 use std::rc::Rc;
 
-// TODO: Create a Document struct with a title field of type String
-// Research: How to define a struct in Rust
+// TODO: define a Document struct with a title: String field
 struct Document {
     title: String,
 }
@@ -16,22 +15,17 @@ struct Document {
 fn main() {
     println!("📄 Team Document Sharing! 📄\n");
 
-    // TODO: Use Rc::new() to wrap the Document struct for shared ownership
-    // Research: How Rc::new() creates a reference-counted pointer
-    // The project manager creates the requirements document
+    // TODO: wrap the Document in Rc::new() for shared ownership
     let team_document = Rc::new(Document {
         title: String::from("Project Requirements v1.0"),
     });
 
-    // TODO: Use Rc::strong_count() to track how many references exist
-    // Research: What Rc::strong_count() returns and why it's useful
+    // TODO: print Rc::strong_count() to track how many references exist
     println!("At first, only the PM has the document!");
     println!("Document: {}", team_document.title);
     println!("Active readers: {}\n", Rc::strong_count(&team_document));
 
-    // TODO: Use Rc::clone() to create additional references to the same document
-    // Research: How Rc::clone() differs from deep copying
-    // Alice needs to review it
+    // TODO: use Rc::clone() to hand out references to Alice and Bob
     {
         let alice_copy = Rc::clone(&team_document);
         println!("Alice is now reviewing the document!");
@@ -58,3 +52,11 @@ fn main() {
     println!("\n📋 The document exists as long as someone is reading it!");
     println!("When everyone closes it, the memory is freed automatically.");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Rc with a struct:
+//   - Access struct fields through the Rc just like a regular reference
+//   - Look up: std::rc::Rc, Rc::clone, Rc::strong_count, block scoping to drop refs
