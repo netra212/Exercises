@@ -10,20 +10,18 @@ use crate::domain::todos::todos_services::AddTodo;
 
 #[component]
 pub fn TodosFormAdd(_add_todo: ServerMultiAction<AddTodo>) -> impl IntoView {
-    // TODO: Create on_submit handler that:
-    // - Calls ev.prevent_default()
-    // - Gets the form from ev.target() using .dyn_into::<web_sys::HtmlFormElement>()
-    // - Creates FormData from the form
-    // - Gets the "name" field value using form_data.get("name").as_string()
-    // - Shows success toast with the todo name
-
-    // TODO: Create view with:
-    // - <MultiActionForm action=add_todo on:submit=on_submit>
-    // - <Input> with attr:type="text" and attr:name="name"
-    // - <Button> with attr:type="submit"
+    // TODO: Create an on_submit handler that shows a success toast, then render a MultiActionForm with Input + Button
     view! {
         <div>
             <p>"TODO: Implement TodosFormAdd with MultiActionForm"</p>
         </div>
     }
+
+    // ============================================================
+    // 💡 HINTS (read only if stuck)
+    // ============================================================
+    //
+    // - In the submit handler: prevent default, extract the form element, read FormData fields
+    // - Use dyn_into to cast the event target to HtmlFormElement
+    // - Look up: MultiActionForm, FormData, dyn_into, SubmitEvent, show_toast
 }

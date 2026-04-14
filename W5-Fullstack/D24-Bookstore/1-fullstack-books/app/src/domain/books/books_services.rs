@@ -40,12 +40,7 @@ pub struct BookForm {
 pub async fn get_books() -> Result<Vec<BookDto>, ServerFnError> {
     use crate::{common::app_state::use_app_state, domain::books::books_db::BooksDb};
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Call BooksDb::get_all(&app_state.pool).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(books)
+    // TODO: Get app_state, call BooksDb::get_all, return Ok(books)
     todo!();
 }
 
@@ -59,18 +54,7 @@ pub async fn add_book(input: BookForm) -> Result<BookDto, ServerFnError> {
 
     let _ = input; // Prevent unused variable warning
 
-    // TODO: Validate input using input.validate()
-    // TODO: Use .map_err(|e| ServerFnError::new(format!("Validation error: {e}")))?
-
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Convert img_url to Option<String>
-    // TODO: If input.img_url.is_empty(), use None, else Some(input.img_url)
-
-    // TODO: Call BooksDb::add(&app_state.pool, input.title, input.author, input.year as i32, img_url).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(book)
+    // TODO: Validate the input, convert img_url to Option<String>, call BooksDb::add, return Ok(book)
     todo!();
 }
 
@@ -80,11 +64,18 @@ pub async fn delete_book(unid: Unid<BooksPk>) -> Result<Unid<BooksPk>, ServerFnE
 
     let _ = unid; // Prevent unused variable warning
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Call BooksDb::delete(&app_state.pool, unid).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(book_unid)
+    // TODO: Get app_state, call BooksDb::delete with unid, return Ok(book_unid)
     todo!();
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_books / delete_book:
+//   - Same pattern as todos: get app_state, call BooksDb method, convert error with map_err
+//
+// add_book:
+//   - Validate first with the Validate trait before hitting the DB
+//   - An empty img_url string should become None, non-empty becomes Some
+//   - Look up: validator::Validate, use_app_state, ServerFnError::new

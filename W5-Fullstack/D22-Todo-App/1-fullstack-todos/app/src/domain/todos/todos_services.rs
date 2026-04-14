@@ -21,12 +21,7 @@ pub struct TodoDto {
 pub async fn get_todos() -> Result<Vec<TodoDto>, ServerFnError> {
     use crate::{common::app_state::use_app_state, domain::todos::todos_db::TodosDb};
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Call TodosDb::get_all(&app_state.pool).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(todos)
+    // TODO: Get app_state, call TodosDb::get_all, return Ok(todos)
     todo!();
 }
 
@@ -40,12 +35,7 @@ pub async fn add_todo(name: String) -> Result<TodoDto, ServerFnError> {
 
     let _ = name; // Prevent unused variable warning
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Call TodosDb::add(&app_state.pool, name).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(todo)
+    // TODO: Get app_state, call TodosDb::add with name, return Ok(todo)
     todo!();
 }
 
@@ -55,11 +45,14 @@ pub async fn delete_todo(unid: Unid<TodosPk>) -> Result<Unid<TodosPk>, ServerFnE
 
     let _ = unid; // Prevent unused variable warning
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Call TodosDb::delete(&app_state.pool, unid).await
-    // TODO: Use .map_err(ServerFnError::new)? to handle errors
-
-    // TODO: Return Ok(todo_unid)
+    // TODO: Get app_state, call TodosDb::delete with unid, return Ok(todo_unid)
     todo!();
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// All three server fns follow the same pattern:
+//   - Get app_state from context, call the matching TodosDb method, convert the error
+//   - Look up: use_app_state, ServerFnError::new, map_err, #[server(...)]
