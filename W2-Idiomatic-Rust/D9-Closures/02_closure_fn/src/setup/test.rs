@@ -5,8 +5,8 @@ mod solution;
 #[test]
 fn test_repeat_message_uses_closure() {
     let source_code = get_source_code();
-    let has_closure = source_code.contains("||") && source_code.contains("format!");
-    assert!(has_closure, "repeat_message should use a closure with format! to repeat the message");
+    let has_closure = source_code.contains(".map(");
+    assert!(has_closure, "repeat_message should use .map() with a closure to repeat the message");
 }
 
 #[test]
@@ -123,8 +123,8 @@ fn test_create_formatter_functionality() {
 #[test]
 fn test_apply_multiple_times_uses_loop() {
     let source_code = get_source_code();
-    let has_loop = source_code.contains("for ") || source_code.contains("loop");
-    assert!(has_loop, "apply_multiple_times should use a loop to call the closure multiple times");
+    let has_loop = source_code.contains("for ") || source_code.contains("loop") || source_code.contains(".fold(");
+    assert!(has_loop, "apply_multiple_times should use a loop or fold to call the closure multiple times");
 }
 
 #[test]

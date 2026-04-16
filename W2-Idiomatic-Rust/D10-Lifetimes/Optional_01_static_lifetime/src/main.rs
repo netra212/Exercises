@@ -39,7 +39,7 @@ fn main() {
 // ============================================================
 //
 // get_static_message:
-//   - Just return a string literal: "some message here"
+//   - Return this exact string literal: "I live for the entire program!"
 //   - Look up: 'static lifetime, string literals, &'static str
 //
 // print_message:
