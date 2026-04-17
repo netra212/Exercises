@@ -22,6 +22,9 @@ Build a complete blog application that combines Axum web framework with SQLx dat
 ### Core Exercises
 - **1-axum-sqlx-blog** - Complete blog backend with posts, authors, and database integration
 
+### Bonus (Self-Study — no video)
+- **2-axum-sqlx-stored-procedures** - Call PostgreSQL stored procedures from SQLx using `query_as!`
+
 ## Key Concepts
 
 - **Entity Relationships**: One-to-many and many-to-many relationships
@@ -31,3 +34,4 @@ Build a complete blog application that combines Axum web framework with SQLx dat
 - **Filtering**: Dynamic WHERE clauses based on parameters
 - **CRUD Operations**: Create, Read, Update, Delete for blog entities
 - **Data Modeling**: Designing normalized database schemas
+- **Stored Procedures**: Defining and calling PostgreSQL functions via `RETURNS TABLE` + `query_as!`
