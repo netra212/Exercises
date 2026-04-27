@@ -1,28 +1,18 @@
 use axum::Router;
 use axum::body::Body;
-use axum::error_handling::HandleErrorLayer;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
-use std::time::Duration;
-use tower::ServiceBuilder;
 use tower::ServiceExt;
 use W3_D11_02_axum_backend_books::domain::book::book::Book;
 use W3_D11_02_axum_backend_books::domain::book::routes::books_routes;
 use W3_D11_02_axum_backend_books::utils::db::DbArcRwLock;
-use W3_D11_02_axum_backend_books::utils::handle_timeout_error::handle_timeout_error;
 
 fn create_test_app() -> Router {
     let db = DbArcRwLock::default();
 
     Router::new()
         .merge(books_routes())
-        .layer(
-            ServiceBuilder::new()
-                .layer(HandleErrorLayer::new(handle_timeout_error))
-                .timeout(Duration::from_secs(10))
-                .into_inner(),
-        )
         .with_state(db)
 }
 
