@@ -3,17 +3,17 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
+use sqlx::PgPool;
 use tower::ServiceExt;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::app_state::AppState;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::book::book::Book;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::book::routes::books_routes;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let app_state = AppState::init()
-        .await
-        .expect("Failed to initialize database");
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+fn create_test_app(pool: PgPool) -> Router {
+    let app_state = AppState { pool };
 
     Router::new()
         .merge(books_routes())
@@ -32,9 +32,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                      ✨ GET /books ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_all_books() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_all_books(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/books")
@@ -53,9 +53,9 @@ async fn test_get_all_books() {
 /*                    ✨ GET /books/:id ✨                    */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_book_by_id_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_book_by_id_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a book to ensure we have a valid ID
     let create_request = Request::builder()
@@ -89,9 +89,9 @@ async fn test_get_book_by_id_success() {
     assert_eq!(book.title, "Get By ID Test");
 }
 
-#[tokio::test]
-async fn test_get_book_by_id_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_book_by_id_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/books/999999")
@@ -109,9 +109,9 @@ async fn test_get_book_by_id_not_found() {
 /*                     ✨ POST /books ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_create_book_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_book_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -140,9 +140,9 @@ async fn test_create_book_success() {
 /*                   ✨ PATCH /books/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_update_book_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_book_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a book
     let create_request = Request::builder()
@@ -186,9 +186,9 @@ async fn test_update_book_success() {
     assert_eq!(updated_book.year, 2023);
 }
 
-#[tokio::test]
-async fn test_update_book_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_book_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("PATCH")
@@ -213,9 +213,9 @@ async fn test_update_book_not_found() {
 /*                  ✨ DELETE /books/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_delete_book_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_book_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a book
     let create_request = Request::builder()
@@ -258,9 +258,9 @@ async fn test_delete_book_success() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
-#[tokio::test]
-async fn test_delete_book_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_book_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("DELETE")
@@ -279,9 +279,9 @@ async fn test_delete_book_not_found() {
 /*              ✨ INTEGRATION FLOW TESTS ✨                 */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_crud_flow() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_crud_flow(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 1. CREATE a new book
     let create_request = Request::builder()
