@@ -5,14 +5,12 @@ mod setup;
 ///
 /// # Examples
 ///
-/// TODO: Add a doctest example that tests formatting 49.99 as "$49.99"
-/// Research: How to write code examples in doc comments using ```
+/// TODO: add a doctest that asserts format_price(49.99) == "$49.99"
 /// ```
 /// // Your test here
 /// ```
 ///
-/// TODO: Add a doctest example that tests formatting 1000.0 as "$1000.00"
-/// Research: How to use assert_eq! in doctests
+/// TODO: add a doctest that asserts format_price(1000.0) == "$1000.00"
 /// ```
 /// // Your test here
 /// ```
@@ -24,14 +22,12 @@ pub fn format_price(amount: f64) -> String {
 ///
 /// # Examples
 ///
-/// TODO: Add a doctest example that tests calculating 3 items at $49.99 each = Ok(149.97)
-/// Research: How to test Result types in doctests
+/// TODO: add a doctest that asserts calculate_total(49.99, 3) == Ok(149.97)
 /// ```
 /// // Your test here
 /// ```
 ///
-/// TODO: Add a doctest example that tests quantity 0 returns an error
-/// Research: How to use assert! with .is_err() in doctests
+/// TODO: add a doctest that asserts calculate_total(49.99, 0) returns an Err
 /// ```
 /// // Your test here
 /// ```
@@ -41,3 +37,12 @@ pub fn calculate_total(price: f64, quantity: u32) -> Result<f64, String> {
     }
     Ok(price * quantity as f64)
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Doctests:
+//   - Code inside ``` blocks in doc comments is compiled and run as tests
+//   - You need to import or use the full path to call the function inside a doctest
+//   - Look up: doc-test, assert_eq!, assert!(result.is_err())

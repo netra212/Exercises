@@ -1,0 +1,32 @@
+GET http://localhost:8000/books
+
+###
+
+GET http://localhost:8000/books/1
+
+###
+
+POST http://localhost:8000/books
+Content-Type: application/json
+
+{
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925
+}
+
+###
+
+PATCH http://localhost:8000/books/1
+Content-Type: application/json
+
+{
+    "title": "The Great Gatsby Second Edition",
+    "author": "F. Scott Fitzgerald",
+    "year": 1925
+}
+
+###
+
+DELETE http://localhost:8000/books/2
+

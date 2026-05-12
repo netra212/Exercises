@@ -5,8 +5,9 @@ mod solution;
 #[test]
 fn test_get_static_message_has_static_lifetime() {
     let source_code = get_source_code();
-    let has_static = source_code.contains("'static");
-    assert!(has_static, "get_static_message should return a reference with 'static lifetime");
+    // The stub returns "", so check the student replaced it with an actual string literal
+    let replaced_stub = !source_code.contains("-> &'static str {\n    \"\"");
+    assert!(replaced_stub, "get_static_message should return a non-empty string literal, not the empty stub \"\"");
 }
 
 #[test]
@@ -31,8 +32,10 @@ fn test_get_static_message_functionality() {
 #[test]
 fn test_print_message_accepts_static_lifetime() {
     let source_code = get_source_code();
+    // &'static str is already in the stub signature — check the student also implemented the body
     let has_static_param = source_code.contains("&'static str");
-    assert!(has_static_param, "print_message should accept a parameter with 'static lifetime");
+    let has_body = source_code.contains("println!");
+    assert!(has_static_param && has_body, "print_message should accept a &'static str and print it with println!");
 }
 
 #[test]

@@ -3,6 +3,7 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode, header};
 use http_body_util::BodyExt;
 use serde_json::json;
+use sqlx::PgPool;
 use tower::ServiceExt;
 use w3_d15_axum_auth::app_state::AppState;
 use w3_d15_axum_auth::common::api_response::ApiResponse;
@@ -15,11 +16,12 @@ use w3_d15_axum_auth::domain::xxx_todos::data::TodosData;
 use w3_d15_axum_auth::domain::xxx_todos::routes::todos_routes;
 use w3_d15_axum_auth::session::Session;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let app_state = AppState::init().await;
-    let session_layer = Session::init(app_state.pool.clone()).await;
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+async fn create_test_app(pool: PgPool) -> Router {
+    let app_state = AppState { pool: pool.clone() };
+    let session_layer = Session::init(pool).await;
 
     let protected_routes = Router::new()
         .merge(todos_routes())
@@ -57,9 +59,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                  ✨ POST /signup ✨                       */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_signup_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_signup_success(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("test_{}@example.com", uuid::Uuid::new_v4());
 
@@ -85,9 +87,9 @@ async fn test_signup_success() {
     assert!(response.errors.is_none());
 }
 
-#[tokio::test]
-async fn test_signup_invalid_email() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_signup_invalid_email(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .method("POST")
@@ -110,9 +112,9 @@ async fn test_signup_invalid_email() {
     assert!(response.errors.is_some());
 }
 
-#[tokio::test]
-async fn test_signup_short_password() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_signup_short_password(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .method("POST")
@@ -135,9 +137,9 @@ async fn test_signup_short_password() {
     assert!(response.errors.is_some());
 }
 
-#[tokio::test]
-async fn test_signup_duplicate_email() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_signup_duplicate_email(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("duplicate_{}@example.com", uuid::Uuid::new_v4());
 
@@ -183,9 +185,9 @@ async fn test_signup_duplicate_email() {
 /*                   ✨ GET /login ✨                        */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_login_form() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_login_form(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .uri("/login")
@@ -204,9 +206,9 @@ async fn test_get_login_form() {
 /*                  ✨ POST /login ✨                        */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_login_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_login_success(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("login_test_{}@example.com", uuid::Uuid::new_v4());
 
@@ -250,9 +252,9 @@ async fn test_login_success() {
     assert!(!cookies.is_empty(), "Session cookie should be set");
 }
 
-#[tokio::test]
-async fn test_login_wrong_password() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_login_wrong_password(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("wrong_pass_{}@example.com", uuid::Uuid::new_v4());
 
@@ -295,9 +297,9 @@ async fn test_login_wrong_password() {
     assert!(response.errors.is_some());
 }
 
-#[tokio::test]
-async fn test_login_nonexistent_user() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_login_nonexistent_user(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .method("POST")
@@ -324,9 +326,9 @@ async fn test_login_nonexistent_user() {
 /*                  ✨ POST /logout ✨                       */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_logout_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_logout_success(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("logout_test_{}@example.com", uuid::Uuid::new_v4());
 
@@ -381,9 +383,9 @@ async fn test_logout_success() {
 /*            ✨ Protected Endpoints - Todos ✨              */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_todos_without_auth() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_todos_without_auth(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .uri("/todos")
@@ -395,9 +397,9 @@ async fn test_get_todos_without_auth() {
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 }
 
-#[tokio::test]
-async fn test_get_todos_with_auth() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_todos_with_auth(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("todos_auth_{}@example.com", uuid::Uuid::new_v4());
 
@@ -453,9 +455,9 @@ async fn test_get_todos_with_auth() {
 /*            ✨ Protected Endpoints - Books ✨              */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_books_without_auth() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_books_without_auth(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let request = Request::builder()
         .uri("/books")
@@ -467,9 +469,9 @@ async fn test_get_books_without_auth() {
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 }
 
-#[tokio::test]
-async fn test_get_books_with_auth() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_books_with_auth(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("books_auth_{}@example.com", uuid::Uuid::new_v4());
 
@@ -525,9 +527,9 @@ async fn test_get_books_with_auth() {
 /*            ✨ INTEGRATION FLOW TESTS ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_auth_flow() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_auth_flow(pool: PgPool) {
+    let app = create_test_app(pool).await;
 
     let email = format!("full_flow_{}@example.com", uuid::Uuid::new_v4());
 

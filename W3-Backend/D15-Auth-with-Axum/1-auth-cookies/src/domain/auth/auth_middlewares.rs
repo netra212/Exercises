@@ -11,20 +11,25 @@ use crate::domain::error::app_error::AppError;
 use crate::domain::user::current_user::CurrentUser;
 
 pub async fn authenticate(_req: Request, _next: Next) -> Result<Response, AppError> {
-    // TODO: Get Session from request extensions
-    // TODO: If no session, create unauthenticated CurrentUser and proceed
-    // TODO: Get "authenticated_user_id" from session
-    // TODO: Create CurrentUser with is_authenticated and user_id based on session data
-    // TODO: Insert CurrentUser into request extensions
-    // TODO: Call next.run(req) and return response
+    // TODO: Read the session, build a CurrentUser (authenticated or not), inject into extensions, call next
     todo!()
 }
 
 pub async fn required_authentication(_req: Request, _next: Next) -> Response {
-    // TODO: Get CurrentUser from request extensions (or use default)
-    // TODO: If not authenticated, return UNAUTHORIZED with error message
-    // TODO: Call next.run(req) to proceed
-    // TODO: Add "no-store" Cache-Control header to response
-    // TODO: Return the response
+    // TODO: Check CurrentUser from extensions; reject with 401 if not authenticated, else call next and set Cache-Control: no-store
     todo!()
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// authenticate:
+//   - Read the session from extensions, check for "authenticated_user_id", build CurrentUser accordingly
+//   - Insert the CurrentUser back into extensions before calling next
+//   - Look up: Request::extensions_mut, tower_sessions::Session::get, CurrentUser
+//
+// required_authentication:
+//   - Get CurrentUser from extensions; if not authenticated, return 401 early
+//   - After calling next, add Cache-Control: no-store to the response headers
+//   - Look up: CACHE_CONTROL, HeaderMap::insert, Next::run

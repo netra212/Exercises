@@ -17,41 +17,34 @@ impl PaymentProcessor {
         }
     }
 
-    // TODO 1: Implement process_payment() method
-    // This is the main method that processes a payment transaction
-    // Steps:
-    // 1. Validate the transaction using validation::validate_transaction()
-    // 2. Check if card is expired using card.is_expired()
-    // 3. Check if account has sufficient funds
-    // 4. Deduct amount from account_balance
-    // 5. Return a Receipt with success status
-    //
-    // Use ? operator to propagate ValidationError (it will auto-convert to ProcessorError)
-    // Return Result<Receipt, ProcessorError>
-    // Look up error propagation and From trait in Rust documentation
+    // TODO: validate the transaction, check expiry, check funds, deduct, and return a Receipt
     pub fn process_payment(&mut self, _transaction: Transaction) -> Result<Receipt, ProcessorError> {
         Err(ProcessorError::Payment(PaymentError::ProcessingFailed(
             "Not implemented".to_string(),
         )))
     }
 
-    // TODO 2: Implement refund() method
-    // Add the amount back to the account balance
-    // Validate that amount is positive
-    // Return Result<(), ProcessorError>
+    // TODO: validate the amount is positive, then add it back to account_balance
     pub fn refund(&mut self, _amount: f64) -> Result<(), ProcessorError> {
-        Ok(()) // TODO: Implement refund
+        Ok(())
     }
 
-    // TODO 3: Implement batch_process() method
-    // Process multiple transactions
-    // If any transaction fails, stop processing and return the error
-    // Return Result<Vec<Receipt>, ProcessorError>
-    // Look up collecting Results in Rust documentation
+    // TODO: call process_payment for each transaction, stopping and returning on the first error
     pub fn batch_process(
         &mut self,
         _transactions: Vec<Transaction>,
     ) -> Result<Vec<Receipt>, ProcessorError> {
-        Ok(Vec::new()) // TODO: Implement batch processing
+        Ok(Vec::new())
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// process_payment:
+//   - Use ? on validate_transaction — the From impl in errors.rs handles the conversion
+//   - Check is_expired() and insufficient funds before mutating account_balance
+//
+// batch_process:
+//   - A simple for loop with ? is enough — you don't need iterator magic here

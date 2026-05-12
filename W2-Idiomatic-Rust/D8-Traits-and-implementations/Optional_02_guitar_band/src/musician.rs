@@ -1,7 +1,4 @@
-// TODO: Implement Guitarist struct with:
-// - skill: u32
-// - solos: u32
-// Research: Creating structs with multiple fields
+// TODO: Implement Guitarist struct with fields: skill: u32, solos: u32
 pub struct Guitarist {
     skill: u32,
     solos: u32,
@@ -20,7 +17,6 @@ impl Guitarist {
 
     pub fn practice(&mut self) {
         // TODO: Increase skill by 1 and solos by 2
-        // Research: Modifying mutable struct fields
     }
 
     pub fn play(&self) -> &str {
@@ -29,10 +25,7 @@ impl Guitarist {
     }
 }
 
-// TODO: Implement Drummer struct with:
-// - skill: u32
-// - beats: u32
-// Research: Similar struct patterns for different types
+// TODO: Implement Drummer struct with fields: skill: u32, beats: u32
 pub struct Drummer {
     skill: u32,
     beats: u32,
@@ -59,11 +52,7 @@ impl Drummer {
     }
 }
 
-// TODO: Implement Vocalist struct with:
-// - skill: u32
-// - voice_type: String
-// - high_notes: u32
-// Research: Structs with String fields
+// TODO: Implement Vocalist struct with fields: skill: u32, voice_type: String, high_notes: u32
 pub struct Vocalist {
     skill: u32,
     voice_type: String,
@@ -72,8 +61,7 @@ pub struct Vocalist {
 
 impl Vocalist {
     pub fn new(voice_type: &str) -> Self {
-        // TODO: Initialize with skill and high_notes set to 0
-        // and voice_type as a String
+        // TODO: Initialize with skill=0, high_notes=0, voice_type as String
         Self {
             skill: 0,
             voice_type: String::new(),
@@ -100,27 +88,16 @@ impl Vocalist {
     }
 
     pub fn practice(&mut self) {
-        // TODO: Increase skill by 1
-        // If voice_type is "soprano", increase high_notes by 3
-        // If voice_type is "tenor", increase high_notes by 2
-        // Research: String comparison and conditional logic
+        // TODO: skill += 1; soprano => high_notes += 3; tenor => high_notes += 2
     }
 
     pub fn play(&self) -> &str {
-        // TODO: Return based on voice_type:
-        // "soprano" => "high melodic notes"
-        // "tenor" => "powerful mid-range notes"
-        // _ => "versatile vocal range"
-        // Research: Match expressions with string slices
+        // TODO: "soprano"=>"high melodic notes", "tenor"=>"powerful mid-range notes", _=>"versatile vocal range"
         ""
     }
 }
 
-// TODO: Create an enum BandMember with variants:
-// - Guitar(Guitarist)
-// - Drums(Drummer)
-// - Vocals(Vocalist)
-// Research: Enums with associated data in Rust
+// TODO: Create BandMember enum with variants: Guitar(Guitarist), Drums(Drummer), Vocals(Vocalist)
 pub enum BandMember {
     Guitar(Guitarist),
     Drums(Drummer),
@@ -130,6 +107,31 @@ pub enum BandMember {
 impl BandMember {
     pub fn practice(&mut self) {
         // TODO: Match on self and call practice on the inner musician
-        // Research: Pattern matching on enums with mutable references
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Guitarist / Drummer:
+//   - solos() and beats() return self.solos / self.beats
+//   - practice() mutates self fields with += operator
+//   - play() returns a string literal
+//   - Look up: returning &str from methods, field mutation
+//
+// Vocalist::new():
+//   - Store voice_type.to_string() in the field
+//   - Look up: &str to String conversion
+//
+// Vocalist::practice():
+//   - Increment skill first, then check self.voice_type with if/else or match
+//   - Look up: as_str(), string comparison in match
+//
+// Vocalist::play():
+//   - Use match self.voice_type.as_str() { "soprano" => ..., "tenor" => ..., _ => ... }
+//   - Look up: match on &str, as_str()
+//
+// BandMember::practice():
+//   - Use match self { BandMember::Guitar(g) => g.practice(), ... }
+//   - Look up: match with mutable references, enum destructuring

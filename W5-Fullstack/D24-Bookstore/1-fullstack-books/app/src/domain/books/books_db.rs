@@ -12,9 +12,7 @@ pub struct BooksDb {}
 
 impl BooksDb {
     pub async fn get_all(_pool: &PgPool) -> Result<Vec<BookDto>, sqlx::Error> {
-        // TODO: Implement get_all using query_as! macro
-        // TODO: SELECT unid, title, author, year, img_url, created_at, updated_at FROM app_schema.books
-        // TODO: Use .fetch_all(pool).await
+        // TODO: Query all books from app_schema.books and return them
         todo!();
     }
 
@@ -25,19 +23,29 @@ impl BooksDb {
         _year: i32,
         _img_url: Option<String>,
     ) -> Result<BookDto, sqlx::Error> {
-        // TODO: Implement add using query_as! macro
-        // TODO: INSERT INTO app_schema.books (title, author, year, img_url) VALUES ($1, $2, $3, $4)
-        // TODO: RETURNING unid, title, author, year, img_url, created_at, updated_at
-        // TODO: Use .fetch_one(pool).await
+        // TODO: Insert a new book into app_schema.books and return it
         todo!();
     }
 
     pub async fn delete(_pool: &PgPool, _unid: Unid<BooksPk>) -> Result<Unid<BooksPk>, sqlx::Error> {
-        // TODO: Implement delete using sqlx::query! macro
-        // TODO: DELETE FROM app_schema.books WHERE unid = $1
-        // TODO: RETURNING unid
-        // TODO: Use .fetch_one(pool).await?
-        // TODO: Convert result.unid to Unid<BooksPk> using .into() and return Ok
+        // TODO: Delete the book by unid from app_schema.books and return the deleted unid
         todo!();
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_all:
+//   - Look up: query_as! macro, fetch_all
+//
+// add:
+//   - Think about how to get the inserted row back immediately
+//   - img_url is Option<String> — sqlx handles nullable columns naturally
+//   - Look up: INSERT ... RETURNING, fetch_one
+//
+// delete:
+//   - Use query! (not query_as!) since you only need the unid back
+//   - You'll need to convert the raw result into Unid<BooksPk>
+//   - Look up: DELETE ... RETURNING, .into()

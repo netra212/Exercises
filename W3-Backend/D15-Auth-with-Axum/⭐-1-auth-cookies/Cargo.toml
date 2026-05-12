@@ -1,0 +1,37 @@
+[package]
+name = "w3_d15_axum_auth"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+
+[workspace] # ✅ This tells the compiler not to look parent.
+
+
+[lib]
+name = "w3_d15_axum_auth"
+path = "src/lib.rs"
+
+
+[dependencies]
+axum = { version = "0.8", features = ["macros"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util", "timeout"] }
+tower-http = { version = "0.6", features = ["add-extension", "trace", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "time", "uuid", "macros"] }
+dotenvy = "0.15"
+time = { version = "0.3", features = ["serde", "macros"] }
+thiserror = "2"
+validator = { version = "0.20", features = ["derive"] }
+bcrypt = "0.15"
+tower-sessions = "0.14"
+tower-sessions-sqlx-store = { version = "0.15", features = ["postgres"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+serde_json = "1"
+tower = { version = "0.5", features = ["util"] }
+uuid = { version = "1", features = ["v4"] }

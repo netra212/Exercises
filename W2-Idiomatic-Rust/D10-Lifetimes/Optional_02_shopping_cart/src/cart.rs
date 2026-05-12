@@ -1,41 +1,39 @@
 use crate::product::Product;
 
-// TODO 1: Implement Cart with lifetime parameter
-// This is the KEY challenge of this exercise!
-// The cart will store REFERENCES to products, not owned products
-// The struct is already defined with lifetime parameter <'a>
-// Your task is to implement the methods below
-// Research: Why do we need a lifetime parameter here but not in Catalog?
+// Cart holds REFERENCES to products — hence the lifetime parameter <'a>
+// This ensures the cart cannot outlive the catalog that owns the products
 pub struct Cart<'a> {
     items: Vec<&'a Product>,
 }
 
 impl<'a> Cart<'a> {
-
-    // TODO 2: Implement new() constructor
-    // This should return a new Cart with an empty Vec
+    // TODO: Return a new empty Cart
     pub fn new() -> Self {
-        // TODO: Create and return a Cart
         todo!()
     }
 
-    // TODO 3: Implement add_item() method
-    // This should:
-    //   - Take &mut self and product: &'a Product
-    //   - Add the product reference to the items vector
-    // The &'a Product parameter means the product must live as long as 'a
-    // This is what prevents the cart from outliving the catalog!
+    // TODO: Add a product reference to the cart
     pub fn add_item(&mut self, product: &'a Product) {
-        // TODO: Add the product to items
     }
 
-    // TODO 4: Implement calculate_total() method
-    // This should:
-    //   - Take &self
-    //   - Sum up the prices of all products in the cart
-    //   - Return f64
+    // TODO: Sum up and return the total price of all items
     pub fn calculate_total(&self) -> f64 {
-        // TODO: Calculate and return total
         0.0
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// new():
+//   - Cart { items: Vec::new() }
+//
+// add_item():
+//   - self.items.push(product)
+//   - Look up: why &'a Product? The reference must live as long as the Cart.
+//
+// calculate_total():
+//   - self.items.iter().map(|p| p.price).sum()
+//   - Look up: map(), sum(), accessing fields through references
+//   - Key concept: why does Cart need 'a but Catalog doesn't?

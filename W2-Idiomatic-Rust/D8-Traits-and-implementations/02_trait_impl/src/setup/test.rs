@@ -82,7 +82,7 @@ fn test_play_media_file() {
         use crate::{create_video_file, play_media_file};
         let video = create_video_file("test.mp4".to_string(), 120, 50);
         let result = play_media_file(&video);
-        assert!(!result.is_empty(), "Should return a non-empty string when playing media");
+        assert!(result.contains("Playing") && result.contains("test.mp4"), "Should play the video file");
     }
 }
 
@@ -105,7 +105,7 @@ fn test_get_total_playtime() {
         let audio = create_audio_file("test.mp3".to_string(), 180, 5, 44100);
         let media_collection: Vec<&dyn Playable> = vec![&video, &audio];
         let total = get_total_playtime(media_collection);
-        assert!(total > 0, "Should calculate a positive total playtime");
+        assert_eq!(total, 300, "Should sum durations: 120 + 180 = 300");
     }
 }
 

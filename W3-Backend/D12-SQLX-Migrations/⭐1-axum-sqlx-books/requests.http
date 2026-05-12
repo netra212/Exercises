@@ -1,0 +1,32 @@
+GET http://localhost:8000/books
+
+###
+
+GET http://localhost:8000/books/1
+
+###
+
+POST http://localhost:8000/books
+Content-Type: application/json
+
+{
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "year": 2008
+}
+
+###
+
+PATCH http://localhost:8000/books/1
+Content-Type: application/json
+
+{
+    "title": "The Rust Programming Language (2nd Edition)",
+    "author": "Steve Klabnik and Carol Nichols",
+    "year": 2023
+}
+
+###
+
+DELETE http://localhost:8000/books/2
+

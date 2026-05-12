@@ -82,6 +82,10 @@ fn test_safe_reference_access_functionality() {
         let data = vec!["first".to_string(), "second".to_string()];
         let result = safe_reference_access(data);
         assert_eq!(result, Some("first".to_string()), "should return owned first element");
+
+        let empty_data: Vec<String> = vec![];
+        let result2 = safe_reference_access(empty_data);
+        assert_eq!(result2, None, "should return None for empty input");
     }
 }
 

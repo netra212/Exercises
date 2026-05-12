@@ -5,13 +5,11 @@ const PLANET_DISTANCES: [u32; 5] = [58, 108, 150, 228, 778]; // Million km from 
 
 fn sum_all_distances(distances: &[u32]) -> u32 {
     // TODO: Sum all planetary distances using fold
-    // Research: How to use fold to accumulate values from an iterator
     0
 }
 
 fn count_planets_beyond_distance(distances: &[u32], threshold: u32) -> usize {
     // TODO: Count how many planets are beyond the threshold distance using fold
-    // Research: Using fold for counting with conditional logic
     0
 }
 
@@ -25,3 +23,15 @@ fn main() {
     let distant_count = count_planets_beyond_distance(&PLANET_DISTANCES, 200);
     println!("Planets beyond 200 million km: {}", distant_count);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// sum_all_distances:
+//   - fold takes an initial accumulator and a closure: (acc, x) => acc + x
+//   - Look up: fold(), also consider sum() as a simpler alternative
+//
+// count_planets_beyond_distance:
+//   - Use fold with a usize accumulator, increment conditionally
+//   - Look up: fold(), also consider filter().count() as an alternative

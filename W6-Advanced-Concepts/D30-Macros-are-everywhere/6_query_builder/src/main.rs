@@ -2,19 +2,13 @@
 mod setup;
 
 macro_rules! access_log {
-    // TODO: Implement the basic access_log! pattern that takes only a table name
-    // Research: How to define a macro_rules! with a single pattern that matches an expression
-    // Hint: Use format!("SELECT * FROM {}", $table)
+    // TODO: return a "SELECT * FROM $table" string
     ($table:expr) => {
-        // Your code here
-        String::new()
+        String::new() // replace with format!(...)
     };
-    // TODO: Implement the WHERE clause pattern
-    // Research: How to add multiple arms to a macro with pattern matching
-    // Hint: Use format!("SELECT * FROM {} WHERE {}", $table, $condition)
+    // TODO: return a "SELECT * FROM $table WHERE $condition" string
     ($table:expr, where $condition:expr) => {
-        // Your code here
-        String::new()
+        String::new() // replace with format!(...)
     };
 }
 
@@ -29,3 +23,12 @@ fn main() {
     println!("{}", query1); // SELECT * FROM api_requests
     println!("{}", query2); // SELECT * FROM api_requests WHERE status_code = 403
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// access_log! macro:
+//   - Use format!() inside the macro expansion to build the SQL string
+//   - The where keyword in the second arm is a literal token in the pattern, not a Rust keyword
+//   - Look up: macro_rules! multi-arm patterns, literal tokens

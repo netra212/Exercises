@@ -17,8 +17,7 @@ struct AuditLog {
 fn main() {
     println!("📝 Multiple Services Writing to Shared Audit Log!\n");
 
-    // TODO: Wrap AuditLog in Arc<Mutex<>> to share it safely across threads
-    // Research: Why do we need both Arc and Mutex for shared mutable state?
+    // TODO: wrap AuditLog in Arc<Mutex<>> so multiple threads can write to it safely
     let audit_log = Arc::new(Mutex::new(AuditLog {
         latest_entry: "System initialized".to_string(),
         entries_logged: 0,
@@ -26,15 +25,11 @@ fn main() {
 
     let mut services = vec![];
 
-    // Let 5 services write to the log
     for service_id in 1..=5 {
-        // TODO: Clone the Arc to give each thread a reference to the AuditLog
-        // Research: What is the difference between Arc::clone() and .clone()?
+        // TODO: clone the Arc for each thread, then lock the Mutex inside the thread
         let my_audit_log = Arc::clone(&audit_log);
 
         let service = thread::spawn(move || {
-            // TODO: Lock the Mutex to access the AuditLog data
-            // Research: What happens if you try to access the data without locking?
             let mut entry = my_audit_log.lock().unwrap();
 
             println!("🔧 Service {}: Writing to audit log!", service_id);
@@ -60,3 +55,12 @@ fn main() {
     let final_log = audit_log.lock().unwrap();
     println!("\n📊 Final audit log state: {:?}", *final_log);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Arc<Mutex<Struct>>:
+//   - The pattern is the same as with primitives — Arc for sharing, Mutex for mutation
+//   - Access struct fields through the MutexGuard with dot notation
+//   - Look up: Arc::clone, Mutex::lock, MutexGuard deref

@@ -65,9 +65,7 @@ impl Author {
         _app_state: State<AppState>,
         _body: Json<CreateAuthorDto>,
     ) -> Result<(StatusCode, Json<Author>), AuthorError> {
-        // TODO: Implement create using sqlx::query_as! with INSERT INTO authors
-        // TODO: Use RETURNING id, name, created_at, updated_at to get the created author
-        // TODO: Return StatusCode::CREATED with the author
+        // TODO: Insert a new author and return it with 201 Created
         todo!()
     }
 
@@ -76,10 +74,7 @@ impl Author {
         _app_state: State<AppState>,
         _body: Json<UpdateAuthorDto>,
     ) -> Result<Json<Author>, AuthorError> {
-        // TODO: Implement update using sqlx::query_as! with UPDATE authors
-        // TODO: Use COALESCE($1, name) for partial updates
-        // TODO: Update updated_at to NOW()
-        // TODO: Use .map_err to handle RowNotFound error
+        // TODO: Partially update an author's fields and updated_at, returning NotFound if missing
         todo!()
     }
 
@@ -87,9 +82,26 @@ impl Author {
         _path: Path<i32>,
         _app_state: State<AppState>,
     ) -> Result<Json<DeleteAuthorResult>, AuthorError> {
-        // TODO: Implement delete using sqlx::query_as! with DELETE FROM authors
-        // TODO: Use RETURNING id to get the deleted author id
-        // TODO: Use .map_err to handle RowNotFound error
+        // TODO: Delete an author by id and return the deleted id, or NotFound if missing
         todo!()
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create:
+//   - "INSERT INTO authors (name) VALUES ($1) RETURNING id, name, created_at, updated_at"
+//   - fetch_one + return (StatusCode::CREATED, Json(author))
+//   - Look up: RETURNING, fetch_one, StatusCode::CREATED
+//
+// update:
+//   - "UPDATE authors SET name = COALESCE($1, name), updated_at = NOW() WHERE id = $2 RETURNING id, name, created_at, updated_at"
+//   - fetch_optional + ok_or(AuthorError::NotFound(id))
+//   - Look up: COALESCE, NOW(), fetch_optional
+//
+// delete:
+//   - "DELETE FROM authors WHERE id = $1 RETURNING id"
+//   - sqlx::query_as!(DeleteAuthorResult, ...).fetch_optional(...).await?
+//   - Look up: DELETE ... RETURNING, fetch_optional, ok_or

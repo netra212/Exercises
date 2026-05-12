@@ -4,26 +4,22 @@ mod setup;
 const CHARACTERS: [&str; 4] = ["Mario", "Luigi", "Peach", "Bowser"];
 
 fn create_character_backup(name: &str) -> (String, String) {
-    // TODO: Create both an original and backup copy of character data
-    // Research: Look up methods for duplicating heap-allocated strings in Rust
+    // TODO: Return both an original and an independent copy of the character name
     (String::new(), String::new())
 }
 
 fn demonstrate_copy_semantics(lives: i32) -> (i32, i32) {
-    // TODO: Show how primitive types behave differently from heap data
-    // Research: Which Rust types implement Copy trait automatically
+    // TODO: Return two separate copies of the lives count
     (0, 0)
 }
 
 fn handle_ownership_transfer(character: String) -> String {
-    // TODO: Transfer ownership while keeping original accessible through cloning
-    // Research: How to prevent move semantics when you need to keep using data
+    // TODO: Clone the character so you keep a copy, then return the clone
     character
 }
 
 fn compare_memory_addresses(data: &str) -> (String, String, bool) {
-    // TODO: Create two versions and check if they share memory locations
-    // Research: Methods to inspect memory addresses and compare heap allocations
+    // TODO: Create two independent Strings from data and check if they point to the same memory
     (String::new(), String::new(), false)
 }
 
@@ -44,3 +40,19 @@ fn main() {
     let (str1, str2, same_memory) = compare_memory_addresses("Peach");
     println!("String 1: {}, String 2: {}, Same memory: {}", str1, str2, same_memory);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_character_backup:
+//   - Heap-allocated types like String must be explicitly duplicated
+//   - Look up: clone method, Clone trait
+//
+// demonstrate_copy_semantics:
+//   - Primitive types like i32 are copied automatically when assigned or passed
+//   - Look up: Copy trait, stack allocation
+//
+// compare_memory_addresses:
+//   - Two independently cloned Strings live at different heap addresses
+//   - Look up: as_ptr, pointer comparison

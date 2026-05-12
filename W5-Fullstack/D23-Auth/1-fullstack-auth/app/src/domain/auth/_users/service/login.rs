@@ -9,18 +9,15 @@ pub async fn login(
     use crate::domain::auth::_users::data::users_db::UsersDb;
     use crate::domain::auth::auth_context::auth;
 
-    // TODO: Get app_state using use_app_state()?
-
-    // TODO: Get user from database using UsersDb::get_from_email(user_login, &app_state.pool).await
-    // TODO: Use match to handle Some(user) and None cases
-    // TODO: Return ServerFnError if user doesn't exist
-
-    // TODO: Verify password using pwhash::unix::verify(password, user.password.as_str())
-    // TODO: If password matches:
-    //   - Get auth context using auth()?
-    //   - Call auth.login_user(user.unid)
-    //   - Redirect to "/" using leptos_axum::redirect
-    //   - Return Ok(())
-    // TODO: If password doesn't match, return ServerFnError
+    // TODO: Look up the user by email, verify the password, log them in and redirect — or return an error
     todo!();
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// - Fetch user by email with UsersDb::get_from_email; return error if None
+// - Verify with pwhash::unix::verify — it returns bool, not Result
+// - On success: get auth context, call login_user, redirect with leptos_axum::redirect
+// - Look up: pwhash::unix::verify, auth(), auth.login_user, leptos_axum::redirect

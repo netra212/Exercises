@@ -11,38 +11,26 @@ pub struct GameConfig {
 }
 
 // TODO: Implement Default trait for GameConfig
-// The default values should be:
-// - player_name: Should begin with the player's name set to "Player1"
-// - difficulty: By default, the difficulty level starts at "Normal"
-// - sound_enabled: Sound is turned on when the game launch
-// - auto_save: The game automatically saves progress unless the user disables it
-// - graphics_quality: Graphics are initially configured to use the "Medium" quality setting
-// Research: How to implement the Default trait for custom structs
+// Default values: player_name="Player1", difficulty="Normal", sound_enabled=true,
+// auto_save=true, graphics_quality="Medium"
 
 pub fn create_default_game_config() -> GameConfig {
     // TODO: Create a default game configuration using the Default trait
-    // Hint: Use GameConfig::default()
-    // Research: Look up the Default trait in Rust documentation
     todo!("Implement using Default trait")
 }
 
 pub fn create_custom_player_config(player_name: String) -> GameConfig {
     // TODO: Create a game config with custom player name but default everything else
-    // Hint: Use struct update syntax with ..GameConfig::default()
-    // Research: Struct update syntax with Default trait
     todo!("Implement using struct update syntax")
 }
 
 pub fn create_hard_mode_config() -> GameConfig {
-    // TODO: Create a hard difficulty config with high graphics and custom settings
-    // Hint: Override difficulty="Hard" and graphics_quality="High", use defaults for the rest
-    // Research: Using Default trait with selective field overrides
+    // TODO: Create a hard difficulty config (difficulty="Hard", graphics_quality="High")
     todo!("Implement using struct update syntax")
 }
 
 pub fn reset_config_to_defaults(config: &mut GameConfig) {
     // TODO: Reset an existing config back to default values
-    // Research: How to replace a struct instance with default values
     todo!("Implement using Default trait")
 }
 
@@ -69,3 +57,27 @@ fn main() {
     reset_config_to_defaults(&mut user_config);
     println!("After reset: {:?}", user_config);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Default trait impl:
+//   - Implement `impl Default for GameConfig` and return a GameConfig with the specified values
+//   - Look up: Default trait, impl Default
+//
+// create_default_game_config:
+//   - Call GameConfig::default()
+//   - Look up: Default::default(), trait method calls
+//
+// create_custom_player_config:
+//   - Use struct update syntax: GameConfig { player_name, ..GameConfig::default() }
+//   - Look up: struct update syntax (..)
+//
+// create_hard_mode_config:
+//   - Override specific fields using struct update syntax
+//   - Look up: struct update syntax with multiple overrides
+//
+// reset_config_to_defaults:
+//   - Assign *config = GameConfig::default()
+//   - Look up: dereferencing mutable references, assignment

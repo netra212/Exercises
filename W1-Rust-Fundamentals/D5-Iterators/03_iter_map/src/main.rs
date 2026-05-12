@@ -6,27 +6,21 @@ const DISTANCES: [u32; 5] = [58, 108, 150, 228, 778]; // Million km from sun
 
 fn transform_to_uppercase(names: &[&str]) -> Vec<String> {
     // TODO: Transform each string in the array to uppercase
-    // Research: Iterator methods for transforming elements
     vec![]
 }
 
 fn add_prefix_to_names(names: &[&str], prefix: &str) -> Vec<String> {
     // TODO: Add a prefix to each planet name (e.g., "Planet Mars")
-    // Research: String manipulation in iterator transformations
     vec![]
 }
 
 fn convert_distances_to_au(distances_km: &[u32]) -> Vec<f64> {
-    // TODO: Convert distances from million km to Astronomical Units (AU)
-    // 1 AU = 150 million km, so divide each distance by 150.0
-    // Research: Iterator methods for mathematical transformations
+    // TODO: Convert distances from million km to Astronomical Units (AU) — 1 AU = 150 million km
     vec![]
 }
 
 fn create_planet_info(names: &[&str], distances: &[u32]) -> Vec<String> {
-    // TODO: Combine planet names and distances into formatted strings
-    // Format: "Mars is 228 million km from the sun"
-    // Research: How to iterate over multiple arrays simultaneously
+    // TODO: Combine planet names and distances into formatted strings like "Mars is 228 million km from the sun"
     vec![]
 }
 
@@ -49,3 +43,21 @@ fn main() {
         println!("  {}", info);
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// transform_to_uppercase:
+//   - Look up: map(), to_uppercase(), collect()
+//
+// add_prefix_to_names:
+//   - Look up: map(), format!, collect()
+//
+// convert_distances_to_au:
+//   - Cast or convert the u32 to f64 before dividing
+//   - Look up: map(), as f64, collect()
+//
+// create_planet_info:
+//   - You need to iterate two slices together
+//   - Look up: zip(), map(), format!, collect()

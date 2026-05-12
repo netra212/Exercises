@@ -9,25 +9,21 @@ enum MyOption<T> {
 
 fn create_some_value(value: i32) -> MyOption<i32> {
     // TODO: Create a MyOption::Some containing the given value
-    // Research: How to construct enum variants with data
     MyOption::None
 }
 
 fn double_if_some(option: MyOption<i32>) -> MyOption<i32> {
     // TODO: Double the value if Some, return None if None
-    // Research: Pattern matching on custom enums
     MyOption::None
 }
 
 fn combine_options(opt1: MyOption<i32>, opt2: MyOption<i32>) -> MyOption<i32> {
     // TODO: Add the values if both are Some, return None otherwise
-    // Research: Multiple pattern matching with custom enums
     MyOption::None
 }
 
 fn convert_to_string(option: MyOption<i32>) -> MyOption<String> {
     // TODO: Convert the integer to string if Some, preserve None
-    // Research: Transforming data inside enum variants
     MyOption::None
 }
 
@@ -54,3 +50,23 @@ fn main() {
     let as_string = convert_to_string(create_some_value(42));
     println!("As string: {:?}", as_string);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_some_value:
+//   - Return MyOption::Some(value)
+//   - Look up: enum variant construction with data
+//
+// double_if_some:
+//   - Match on the enum: MyOption::Some(v) => MyOption::Some(v * 2), MyOption::None => MyOption::None
+//   - Look up: match expressions, destructuring enum data
+//
+// combine_options:
+//   - Match on both options simultaneously: (MyOption::Some(a), MyOption::Some(b)) => ...
+//   - Look up: tuple patterns in match
+//
+// convert_to_string:
+//   - Match Some(v) => MyOption::Some(v.to_string()), None => MyOption::None
+//   - Look up: to_string(), type conversion inside match

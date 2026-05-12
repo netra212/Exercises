@@ -1,18 +1,11 @@
-// TODO: Define Transaction struct with the following fields:
-// - Product name (String)
-// - Product category (String)
-// - Transaction amount (f64)
-// - Customer name (String)
-// Look up struct definition in Rust documentation
 #[derive(Debug, Clone)]
 pub struct Transaction {
     pub product: String,
-    // TODO: Add 3 more fields here
+    // TODO: Add category (String), amount (f64), and customer (String) fields
 }
 
 impl Transaction {
-    // TODO: Implement new() function to create a new Transaction
-    // Look up struct initialization in Rust documentation
+    // TODO: Implement new() to initialize all four fields from the parameters
     pub fn new(_product: &str, _category: &str, _amount: f64, _customer: &str) -> Self {
         Self {
             product: String::new(),
@@ -39,3 +32,17 @@ impl Transaction {
         ""
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Struct fields:
+//   - Add category: String, amount: f64, customer: String alongside product
+//
+// new():
+//   - Convert &str params to String with .to_string()
+//   - Look up: struct initialization, to_string()
+//
+// Getters:
+//   - Return &self.field_name for Strings, self.field_name for f64

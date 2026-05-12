@@ -79,6 +79,10 @@ fn test_get_persistent_reference_functionality() {
         use crate::get_persistent_reference;
         let result = get_persistent_reference(&numbers);
         assert_eq!(result, Some(10), "should return owned copy of first element");
+
+        let empty: [i32; 0] = [];
+        let result2 = get_persistent_reference(&empty);
+        assert_eq!(result2, None, "should return None for empty slice");
     }
 }
 

@@ -3,18 +3,16 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
+use sqlx::PgPool;
 use tower::ServiceExt;
 use W3_D14_01_axum_url_shortener::app_state::AppState;
 use W3_D14_01_axum_url_shortener::domain::url::dtos::{CreateUrlResponse, UrlStats};
 use W3_D14_01_axum_url_shortener::domain::url::routes::url_routes;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let pool = AppState::create_db_pool()
-        .await
-        .expect("Failed to create database pool");
-
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+fn create_test_app(pool: PgPool) -> Router {
     let app_state = AppState { pool };
 
     Router::new()
@@ -34,9 +32,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                   ✨ POST /shorten ✨                     */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_create_short_url_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_short_url_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -59,9 +57,9 @@ async fn test_create_short_url_success() {
     assert!(response.short_url.contains(&response.short_code));
 }
 
-#[tokio::test]
-async fn test_create_short_url_invalid_url() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_short_url_invalid_url(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -86,9 +84,9 @@ async fn test_create_short_url_invalid_url() {
 /*                ✨ GET /{short_code} ✨                    */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_redirect_to_url_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_redirect_to_url_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a short URL
     let create_request = Request::builder()
@@ -117,9 +115,9 @@ async fn test_redirect_to_url_success() {
     assert_eq!(status, StatusCode::PERMANENT_REDIRECT);
 }
 
-#[tokio::test]
-async fn test_redirect_to_url_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_redirect_to_url_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/nonexistent")
@@ -133,9 +131,9 @@ async fn test_redirect_to_url_not_found() {
     assert!(error["error"].as_str().expect("Error field missing").contains("not found"));
 }
 
-#[tokio::test]
-async fn test_redirect_increments_click_count() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_redirect_increments_click_count(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // Create a short URL
     let create_request = Request::builder()
@@ -204,9 +202,9 @@ async fn test_redirect_increments_click_count() {
 /*              ✨ GET /stats/{short_code} ✨                */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_url_stats_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_url_stats_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a short URL
     let create_request = Request::builder()
@@ -239,9 +237,9 @@ async fn test_get_url_stats_success() {
     assert_eq!(stats.click_count, 0);
 }
 
-#[tokio::test]
-async fn test_get_url_stats_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_url_stats_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/stats/nonexistent")
@@ -259,9 +257,9 @@ async fn test_get_url_stats_not_found() {
 /*            ✨ INTEGRATION FLOW TESTS ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_url_shortener_flow() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_url_shortener_flow(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 1. CREATE a short URL
     let create_request = Request::builder()

@@ -44,8 +44,7 @@ impl Blog {
     }
 
     pub async fn get_by_id(_path: Path<i32>, _app_state: State<AppState>) -> Result<Json<Blog>, BlogError> {
-        // TODO: Implement get_by_id using sqlx::query_as! with WHERE id = $1
-        // TODO: Use .map_err to handle RowNotFound error
+        // TODO: Query blog by id, returning NotFound if it doesn't exist
         todo!()
     }
 
@@ -53,9 +52,7 @@ impl Blog {
         _path: Path<i32>,
         _app_state: State<AppState>,
     ) -> Result<Json<Vec<Blog>>, BlogError> {
-        // TODO: Implement get_all_by_author_id using sqlx::query_as!
-        // TODO: Filter WHERE author_id = $1 to get blogs by specific author
-        // TODO: Order by created_at DESC
+        // TODO: Query all blogs for a given author_id, ordered by created_at DESC
         todo!()
     }
 
@@ -63,10 +60,7 @@ impl Blog {
         _app_state: State<AppState>,
         _body: Json<CreateBlogDto>,
     ) -> Result<(StatusCode, Json<Blog>), BlogError> {
-        // TODO: Implement create using sqlx::query_as! with INSERT INTO blogs
-        // TODO: Include title, content, and author_id (foreign key)
-        // TODO: Use RETURNING * to get the created blog
-        // TODO: Return StatusCode::CREATED with the blog
+        // TODO: Insert a new blog (title, content, author_id) and return it with 201 Created
         todo!()
     }
 
@@ -75,17 +69,39 @@ impl Blog {
         _app_state: State<AppState>,
         _body: Json<UpdateBlogDto>,
     ) -> Result<Json<Blog>, BlogError> {
-        // TODO: Implement update using sqlx::query_as! with UPDATE blogs
-        // TODO: Use COALESCE for partial updates on title, content, and author_id
-        // TODO: Update updated_at to NOW()
-        // TODO: Use .map_err to handle RowNotFound error
+        // TODO: Partially update a blog's fields and updated_at, returning NotFound if missing
         todo!()
     }
 
     pub async fn delete(_path: Path<i32>, _app_state: State<AppState>) -> Result<Json<DeleteBlogResult>, BlogError> {
-        // TODO: Implement delete using sqlx::query_as! with DELETE FROM blogs
-        // TODO: Use RETURNING id to get the deleted blog id
-        // TODO: Use .map_err to handle RowNotFound error
+        // TODO: Delete a blog by id and return the deleted id, or NotFound if missing
         todo!()
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_by_id:
+//   - fetch_optional + .ok_or(BlogError::NotFound(id))
+//   - Look up: fetch_optional, map_err, RowNotFound
+//
+// get_all_by_author_id:
+//   - "SELECT * FROM blogs WHERE author_id = $1 ORDER BY created_at DESC"
+//   - fetch_all + Ok(Json(...))
+//
+// create:
+//   - "INSERT INTO blogs (title, content, author_id) VALUES ($1, $2, $3) RETURNING *"
+//   - fetch_one + return (StatusCode::CREATED, Json(blog))
+//   - Look up: RETURNING *, StatusCode::CREATED
+//
+// update:
+//   - "UPDATE blogs SET title = COALESCE($1, title), content = COALESCE($2, content), updated_at = NOW() WHERE id = $3 RETURNING *"
+//   - fetch_optional + ok_or(BlogError::NotFound(id))
+//   - Look up: COALESCE for partial updates, NOW()
+//
+// delete:
+//   - "DELETE FROM blogs WHERE id = $1 RETURNING id"
+//   - sqlx::query_as!(DeleteBlogResult, ...).fetch_optional(...).await?
+//   - Look up: DELETE ... RETURNING, fetch_optional

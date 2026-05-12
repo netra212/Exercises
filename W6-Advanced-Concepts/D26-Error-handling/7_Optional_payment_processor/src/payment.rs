@@ -20,14 +20,19 @@ impl Card {
         }
     }
 
-    // TODO 1: Implement is_expired() method
-    // Check if the card is expired based on current date
-    // For simplicity, use year 2025 and month 11 as "current date"
-    // Look up comparison operators in Rust documentation
+    // TODO: return true if the card is expired relative to year 2025, month 11
     pub fn is_expired(&self) -> bool {
-        false // TODO: Implement expiry check
+        false
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// is_expired:
+//   - Compare expiry_year and expiry_month against the hardcoded current date (2025, 11)
+//   - Think about which combination of year/month comparisons covers all expired cases
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Transaction {

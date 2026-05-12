@@ -1,17 +1,7 @@
 #[cfg(test)]
 mod setup;
 
-// TODO: Define a macro named alert using macro_rules!
-// Research: How to define a declarative macro with macro_rules!
-// Hint: Use the pattern macro_rules! macro_name { ... }
-
-// TODO: Add an empty pattern () => { ... } that prints "🔔 Alert: System notification"
-// Research: Pattern matching in macros - the () pattern matches no arguments
-// Hint: Use println!("🔔 Alert: System notification") in the expansion
-
-// TODO: Add a second pattern ($level:expr) => { ... } that accepts a severity level
-// Research: Fragment specifiers in macros - :expr captures an expression
-// Hint: Use println!("🔔 Alert: {}", $level) in the expansion
+// TODO: define an `alert!` macro with two arms: () prints a default message, ($level:expr) prints the level
 
 /* ========================================================== */
 /*                         🦀 MAIN 🦀                         */
@@ -28,3 +18,12 @@ fn main() {
     println!("// println!(\"🔔 Alert: System notification\");");
     println!("// println!(\"🔔 Alert: {{}}\", \"Critical\");");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// alert! macro:
+//   - macro_rules! supports multiple arms separated by semicolons
+//   - () matches a call with no arguments; ($x:expr) matches one expression
+//   - Look up: macro_rules!, fragment specifiers (:expr, :ident, :tt)

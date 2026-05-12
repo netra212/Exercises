@@ -11,23 +11,14 @@ fn test_create_movie_uses_struct_instantiation() {
 #[test]
 fn test_create_movie_functionality() {
     #[cfg(all(feature = "solution", solution_exists))]
-    {
-        use crate::setup::solution::create_movie;
-        let movie = create_movie("Inception", "Christopher Nolan", 2010);
-        assert_eq!(movie.title, "Inception");
-        assert_eq!(movie.director, "Christopher Nolan");
-        assert_eq!(movie.year, 2010);
-    }
+    let movie = crate::setup::solution::create_movie("Inception", "Christopher Nolan", 2010);
 
     #[cfg(not(all(feature = "solution", solution_exists)))]
-    {
-        use crate::create_movie;
-        let movie = create_movie("Inception", "Christopher Nolan", 2010);
-        // Check that struct fields exist and are accessible
-        let _ = &movie.title;
-        let _ = &movie.director;
-        let _ = &movie.year;
-    }
+    let movie = crate::create_movie("Inception", "Christopher Nolan", 2010);
+
+    assert_eq!(movie.title, "Inception");
+    assert_eq!(movie.director, "Christopher Nolan");
+    assert_eq!(movie.year, 2010);
 }
 
 #[test]
@@ -47,14 +38,21 @@ fn test_format_movie_display_uses_string_formatting() {
 #[test]
 fn test_format_movie_display_functionality() {
     #[cfg(all(feature = "solution", solution_exists))]
-    {
+    let formatted = {
         use crate::setup::solution::{create_movie, format_movie_display};
         let movie = create_movie("Pulp Fiction", "Quentin Tarantino", 1994);
-        let formatted = format_movie_display(&movie);
-        assert!(formatted.contains("Pulp Fiction"));
-        assert!(formatted.contains("1994"));
-        assert!(formatted.contains("Quentin Tarantino"));
-    }
+        format_movie_display(&movie)
+    };
+
+    #[cfg(not(all(feature = "solution", solution_exists)))]
+    let formatted = {
+        let movie = crate::create_movie("Pulp Fiction", "Quentin Tarantino", 1994);
+        crate::format_movie_display(&movie)
+    };
+
+    assert!(formatted.contains("Pulp Fiction"), "formatted string should contain the title");
+    assert!(formatted.contains("1994"), "formatted string should contain the year");
+    assert!(formatted.contains("Quentin Tarantino"), "formatted string should contain the director");
 }
 
 #[test]
@@ -69,15 +67,24 @@ fn test_compare_movies_uses_string_comparison() {
 #[test]
 fn test_compare_movies_functionality() {
     #[cfg(all(feature = "solution", solution_exists))]
-    {
+    let (same, different) = {
         use crate::setup::solution::{create_movie, compare_movies};
-        let movie1 = create_movie("The Matrix", "The Wachowskis", 1999);
-        let movie2 = create_movie("The Matrix", "The Wachowskis", 2000);
-        let movie3 = create_movie("Inception", "Christopher Nolan", 2010);
+        let m1 = create_movie("The Matrix", "The Wachowskis", 1999);
+        let m2 = create_movie("The Matrix", "The Wachowskis", 2000);
+        let m3 = create_movie("Inception", "Christopher Nolan", 2010);
+        (compare_movies(&m1, &m2), compare_movies(&m1, &m3))
+    };
 
-        assert!(compare_movies(&movie1, &movie2), "Movies with same title and director should be equal");
-        assert!(!compare_movies(&movie1, &movie3), "Movies with different title/director should not be equal");
-    }
+    #[cfg(not(all(feature = "solution", solution_exists)))]
+    let (same, different) = {
+        let m1 = crate::create_movie("The Matrix", "The Wachowskis", 1999);
+        let m2 = crate::create_movie("The Matrix", "The Wachowskis", 2000);
+        let m3 = crate::create_movie("Inception", "Christopher Nolan", 2010);
+        (crate::compare_movies(&m1, &m2), crate::compare_movies(&m1, &m3))
+    };
+
+    assert!(same, "Movies with same title and director should be equal");
+    assert!(!different, "Movies with different title/director should not be equal");
 }
 
 fn get_source_code() -> &'static str {

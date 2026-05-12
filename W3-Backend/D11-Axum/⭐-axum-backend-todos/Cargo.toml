@@ -1,0 +1,14 @@
+[package]
+name = "W3_D11_01_axum-backend-todos"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]  # ✅ This tells Cargo not to look for a parent workspace
+
+[dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+tower = "0.5"
+tower-http = "0.6"

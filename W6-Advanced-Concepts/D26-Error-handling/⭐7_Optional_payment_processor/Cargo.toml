@@ -1,0 +1,12 @@
+[package]
+name = "W6_D26_Optional_07_payment_processor"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+solution = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(solution_exists)'] }
+
+[workspace]

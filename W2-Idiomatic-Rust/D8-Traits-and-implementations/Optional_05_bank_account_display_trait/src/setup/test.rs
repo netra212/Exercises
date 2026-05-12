@@ -14,9 +14,10 @@ fn test_display_trait_implemented() {
 
 #[test]
 fn test_transaction_and_deposit_error() {
-    let source_code = get_source_code();
-    let has_transaction = source_code.contains("struct Transaction");
-    let has_deposit_error = source_code.contains("struct DepositError");
+    let transaction_code = include_str!("../bank/transaction.rs");
+    let deposit_error_code = include_str!("../bank/deposit_error.rs");
+    let has_transaction = transaction_code.contains("struct Transaction");
+    let has_deposit_error = deposit_error_code.contains("struct DepositError");
     assert!(has_transaction && has_deposit_error, "Transaction and DepositError structs should be defined");
 }
 

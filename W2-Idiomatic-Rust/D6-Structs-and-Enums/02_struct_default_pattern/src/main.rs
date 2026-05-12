@@ -11,7 +11,6 @@ struct Song {
 
 fn create_default_song() -> Song {
     // TODO: Create a Song using the Default trait
-    // Research: Look up Default trait usage in Rust documentation
     Song {
         title: String::new(),
         duration_seconds: 0,
@@ -22,7 +21,6 @@ fn create_default_song() -> Song {
 
 fn create_partial_song(_title: &str, _duration: u32) -> Song {
     // TODO: Create a Song with custom title and duration, but default other fields
-    // Research: How to use ..Default::default() syntax for struct update
     Song {
         title: String::new(),
         duration_seconds: 0,
@@ -33,12 +31,10 @@ fn create_partial_song(_title: &str, _duration: u32) -> Song {
 
 fn reset_song_stats(_song: &mut Song) {
     // TODO: Reset plays_count to default (0) while keeping other fields
-    // Research: How to selectively reset fields to their default values
 }
 
 fn validate_song_data(_song: &Song) -> bool {
     // TODO: Return true if song has non-default title and duration > 0
-    // Research: How to compare strings for emptiness and check numeric values
     false
 }
 
@@ -66,3 +62,23 @@ fn main() {
     println!("Default song valid? {}", validate_song_data(&default_song));
     println!("Partial song valid? {}", validate_song_data(&partial_song));
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_default_song:
+//   - The struct derives Default, so you can call Song::default()
+//   - Look up: Default trait, derive macro
+//
+// create_partial_song:
+//   - Use struct update syntax: Song { title: ..., duration_seconds: ..., ..Song::default() }
+//   - Look up: struct update syntax (..Default::default())
+//
+// reset_song_stats:
+//   - Simply set song.plays_count = 0
+//   - Look up: mutable references, field assignment
+//
+// validate_song_data:
+//   - Check that title is not empty (!song.title.is_empty()) and duration_seconds > 0
+//   - Look up: String::is_empty(), boolean operators

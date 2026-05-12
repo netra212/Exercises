@@ -12,26 +12,33 @@ pub struct TodosDb {}
 
 impl TodosDb {
     pub async fn get_all(_pool: &PgPool) -> Result<Vec<TodoDto>, sqlx::Error> {
-        // TODO: Implement get_all using query_as! macro
-        // TODO: SELECT unid, name, created_at, updated_at FROM todos
-        // TODO: Use .fetch_all(pool).await
+        // TODO: Query all todos ordered by created_at and return them
         todo!();
     }
 
     pub async fn add(_pool: &PgPool, _name: String) -> Result<TodoDto, sqlx::Error> {
-        // TODO: Implement add using query_as! macro
-        // TODO: INSERT INTO todos (name) VALUES ($1)
-        // TODO: RETURNING unid, name, created_at, updated_at
-        // TODO: Use .fetch_one(pool).await
+        // TODO: Insert a new todo with the given name and return it
         todo!();
     }
 
     pub async fn delete(_pool: &PgPool, _unid: Unid<TodosPk>) -> Result<Unid<TodosPk>, sqlx::Error> {
-        // TODO: Implement delete using sqlx::query! macro
-        // TODO: DELETE FROM todos WHERE unid = $1
-        // TODO: RETURNING unid
-        // TODO: Use .fetch_one(pool).await?
-        // TODO: Convert result.unid to Unid<TodosPk> using .into() and return Ok
+        // TODO: Delete the todo by unid and return the deleted unid
         todo!();
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_all:
+//   - Look up: query_as! macro, fetch_all
+//
+// add:
+//   - Think about how to get the inserted row back immediately
+//   - Look up: INSERT ... RETURNING, fetch_one
+//
+// delete:
+//   - Use query! (not query_as!) since you only need the unid back
+//   - You'll need to convert the raw result into Unid<TodosPk>
+//   - Look up: DELETE ... RETURNING, .into()

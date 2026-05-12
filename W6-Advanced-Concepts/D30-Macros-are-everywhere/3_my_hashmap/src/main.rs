@@ -4,15 +4,10 @@ mod setup;
 use std::collections::HashMap;
 
 macro_rules! env_vars {
-    // TODO: Define the macro pattern to accept key-value pairs with => separators
-    // Research: How to use $() for macro patterns and * for repetition
-    // Hint: The pattern should look like: $($key:expr => $value:expr),*
+    // TODO: insert each $key => $value pair into a HashMap using $(map.insert($key, $value);)*
     ($($key:expr => $value:expr),*) => {{
         let mut map = HashMap::new();
-        // TODO: Implement the macro body to insert key-value pairs into the HashMap
-        // Research: How to use repetition $(...)* to repeat code for each pair
-        // Hint: Use map.insert($key, $value) inside the repetition
-        $(let _ = ($key, $value);)*  // This line should be replaced with actual insert calls
+        $(let _ = ($key, $value);)*  // TODO: replace with actual map.insert calls
         map
     }};
 }
@@ -29,3 +24,12 @@ fn main() {
     };
     println!("{:?}", env);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// env_vars! macro:
+//   - The => inside a macro pattern is a literal token, not an operator
+//   - Replace the placeholder line with $(map.insert($key, $value);)*
+//   - Look up: macro_rules! repetition, HashMap::insert
