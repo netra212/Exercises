@@ -40,10 +40,14 @@ fn main() {
     println!("Status: {}", process_order_status(pending));
     println!("Category: {}", categorize_status_type(&processing));
 
-    println!("Can transition Pending->Processing? {}",
-             check_status_transition(&OrderStatus::Pending, &OrderStatus::Processing));
-    println!("Can transition Shipped->Pending? {}",
-             check_status_transition(&OrderStatus::Shipped, &OrderStatus::Pending));
+    println!(
+        "Can transition Pending->Processing? {}",
+        check_status_transition(&OrderStatus::Pending, &OrderStatus::Processing)
+    );
+    println!(
+        "Can transition Shipped->Pending? {}",
+        check_status_transition(&OrderStatus::Shipped, &OrderStatus::Pending)
+    );
 
     let orders = vec![
         OrderStatus::Pending,
