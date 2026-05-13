@@ -6,8 +6,7 @@ mod setup;
 /* ========================================================== */
 
 fn validate_price(_price: f64) -> Result<f64, String> {
-    // TODO: Implement the validate_price function that returns Result<f64, String>
-    // Research: Result type, error handling in Rust
+    // TODO: return Err for prices <= 0 or > 10000, and Ok(price) for valid ones
     Ok(0.0)
 }
 
@@ -20,24 +19,10 @@ fn main() {
     println!("\nRun `cargo test` to see the test results!");
 }
 
-/* ========================================================== */
-/*                    TODO: Your Implementation               */
-/* ========================================================== */
-
-// TODO 1: Implement the validate_price function signature
-// - Takes one f64 parameter (price)
-// - Returns Result<f64, String>
-
-// TODO 2: Add validation for invalid prices
-// - Check if price <= 0.0
-// - Return Err("Price must be greater than zero".to_string()) if invalid
-// Research: if statements, return early pattern, f64 comparison
-
-// TODO 3: Add validation for unrealistic prices
-// - Check if price > 10000.0
-// - Return Err("Price cannot exceed $10,000".to_string()) if too high
-// Research: multiple validation checks
-
-// TODO 4: Implement successful validation
-// - Return Ok(price) for valid prices (0.0 < price <= 10000.0)
-// Research: Ok() and Err() constructors
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// validate_price:
+//   - Use early returns with Err(...) for each invalid condition
+//   - Look up: Result, f64 comparison operators, early return pattern

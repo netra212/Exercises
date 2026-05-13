@@ -13,8 +13,8 @@ fn test_combine_planet_distances_functionality() {
 fn test_find_planets_within_range_functionality() {
     let source_code = get_source_code();
     let has_zip = source_code.contains(".zip(");
-    let has_filter = source_code.contains(".filter(");
-    assert!(has_zip && has_filter, "find_planets_within_range should use .zip() and .filter()");
+    let has_filter = source_code.contains(".filter(") || source_code.contains(".filter_map(");
+    assert!(has_zip && has_filter, "find_planets_within_range should use .zip() with .filter() or .filter_map()");
 }
 
 #[test]

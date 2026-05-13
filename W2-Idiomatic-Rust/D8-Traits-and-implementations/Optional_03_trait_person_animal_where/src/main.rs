@@ -30,11 +30,7 @@ pub fn main() {
 /*                        🧬 STRUCT 🧬                         */
 /* ========================================================== */
 
-// TODO: Create a Person struct with two generic type parameters:
-// - SafePet: must implement Animal + NotDangerous
-// - DangerousPet: must implement Animal + Dangerous
-// Fields: first_name: String, safe_pet: SafePet, dangerous_pet: DangerousPet
-// Research: Generic structs with trait bounds using where clause
+// TODO: Create a Person struct with generic SafePet (Animal + NotDangerous) and DangerousPet (Animal + Dangerous)
 struct Person<SafePet, DangerousPet>
 where
     SafePet: Animal + NotDangerous,
@@ -46,7 +42,6 @@ where
 }
 
 // TODO: Define empty structs for Dog, Cat, Bear, and Tiger
-// Research: Unit-like structs in Rust
 pub struct Dog {}
 pub struct Cat {}
 pub struct Bear {}
@@ -56,9 +51,7 @@ pub struct Tiger {}
 /*                       🏹 TRAITS 🏹                         */
 /* ========================================================== */
 
-// TODO: Define an Animal trait with a default make_sound method
-// that prints "The animal makes a sound"
-// Research: Traits with default method implementations
+// TODO: Define an Animal trait with a default make_sound() that prints "The animal makes a sound"
 pub trait Animal {
     fn make_sound(&self) {
         println!("The animal makes a sound");
@@ -66,7 +59,6 @@ pub trait Animal {
 }
 
 // TODO: Define marker traits NotDangerous and Dangerous (empty traits)
-// Research: Marker traits in Rust
 pub trait NotDangerous {}
 pub trait Dangerous {}
 
@@ -74,12 +66,7 @@ pub trait Dangerous {}
 /*                         🔬 IMPL 🔬                          */
 /* ========================================================== */
 
-// TODO: Implement Animal trait for Dog, Cat, Bear, and Tiger
-// - Dog: "🐶 The dog barks [SAFE]"
-// - Cat: "😺 The cat meows [SAFE]"
-// - Bear: "🐻 The bear growls [DANGEROUS]"
-// - Tiger: "🐅 The tiger roars [DANGEROUS]"
-// Research: Overriding default trait methods
+// TODO: Implement Animal for Dog("🐶 The dog barks [SAFE]"), Cat, Bear("🐻 growls [DANGEROUS]"), Tiger
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Animal for Dog {}
 
@@ -93,7 +80,6 @@ impl Animal for Bear {}
 impl Animal for Tiger {}
 
 // TODO: Implement NotDangerous marker trait for Dog and Cat
-// Research: Implementing empty marker traits
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl NotDangerous for Dog {}
 
@@ -106,3 +92,24 @@ impl Dangerous for Bear {}
 
 #[cfg(not(all(feature = "solution", solution_exists)))]
 impl Dangerous for Tiger {}
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// Person struct:
+//   - Already defined with where clause — just add the three fields
+//   - Look up: generic structs with where clauses
+//
+// Animal trait impls:
+//   - Override make_sound() inside each impl block to print the unique sound
+//   - Look up: overriding default trait methods, println!()
+//
+// NotDangerous / Dangerous marker traits:
+//   - Empty impl block is all you need (e.g. impl NotDangerous for Dog {})
+//   - Look up: marker traits, empty impl blocks
+//
+// Where clause:
+//   - SafePet must implement both Animal + NotDangerous
+//   - DangerousPet must implement both Animal + Dangerous
+//   - Look up: where clause, multiple trait bounds

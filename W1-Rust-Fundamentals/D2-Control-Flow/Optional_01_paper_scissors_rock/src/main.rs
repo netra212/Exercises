@@ -8,10 +8,8 @@ use std::io::{self, Write};
 /*                         🦀 MAIN 🦀                         */
 /* ========================================================== */
 
-
 fn main() {
     // TODO: Create array with valid choices: ["rock", "paper", "scissors"]
-    // Look up array syntax in Rust documentation
     let valid_choices = ["PLACEHOLDER1", "PLACEHOLDER2"];
 
     println!("Let's play Rock-Paper-Scissors!");
@@ -26,8 +24,7 @@ fn main() {
         io::stdin().read_line(&mut player_choice).unwrap();
         let player_choice = player_choice.trim().to_lowercase();
 
-        // TODO: Add input validation to check if choice is in valid_choices array
-        // Look up contains method for arrays in Rust documentation
+        // TODO: Validate that the player's choice is in valid_choices
         if false {
             println!("Invalid choice. Please choose again.");
             continue;
@@ -40,8 +37,7 @@ fn main() {
         let result = determine_winner(&player_choice, computer_choice);
         println!("{}", result);
 
-        // TODO: Add win condition - break loop when player wins
-        // Look up string comparison and break statements in Rust documentation
+        // TODO: Break the loop when the player wins
         if false {
             println!("Congratulations! You won the game!");
             break;
@@ -55,17 +51,28 @@ fn main() {
 /* ========================================================== */
 
 
-// TODO: Implement the determine_winner function
-// Look up match statements and if-else logic in Rust documentation
-// Parameters: player_choice: &str, computer_choice: &str
-// Return: &'static str with one of: "It's a tie!", "You win!", "Computer wins!"
+// TODO: Implement determine_winner — return "It's a tie!", "You win!", or "Computer wins!"
 fn determine_winner(player_choice: &str, computer_choice: &str) -> &'static str {
     "Computer wins!"
 }
 
-// TODO: Implement the capitalize function
-// Look up string methods and iterators in Rust documentation
-// Should capitalize the first letter of a string
+// TODO: Implement capitalize — return the string with its first letter uppercased
 fn capitalize(s: &str) -> String {
     s.to_string()
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// valid_choices / validation:
+//   - Arrays and slices have a method to check whether a value is present
+//   - Look up: contains method, slice methods
+//
+// determine_winner:
+//   - Use a match expression covering tie, all winning combos, and the default case
+//   - Look up: match expressions, tuple patterns
+//
+// capitalize:
+//   - Split the string into its first character and the rest, then recombine
+//   - Look up: chars, to_uppercase, string slicing

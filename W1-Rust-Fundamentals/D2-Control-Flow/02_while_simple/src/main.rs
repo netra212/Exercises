@@ -6,15 +6,21 @@ fn main() {
     let fruits = ["PLACEHOLDER1", "PLACEHOLDER2", "PLACEHOLDER3"];
     let mut index = 0;
 
-    // TODO: Fix the while condition to properly iterate through all fruits
-    // Look up how to get the length of an array in Rust documentation
+    // TODO: Fix the while condition to iterate through all fruits
     while index < 0 {
         println!("Fruit: {}", fruits[index]);
 
         // TODO: Increment the index to move to the next fruit
-        // Look up compound assignment operators in Rust documentation
         index += 0;
     }
 
     println!("Done!");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// while loop:
+//   - The condition should compare `index` against the number of elements in the array
+//   - Look up: while loop, len method, compound assignment operators

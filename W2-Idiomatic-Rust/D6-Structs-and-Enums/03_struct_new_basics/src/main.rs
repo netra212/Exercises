@@ -26,7 +26,6 @@ impl Podcast {
 
 fn build_podcast(_title: &str, _host: &str, _episode: i32) -> Podcast {
     // TODO: Use the Podcast::new() constructor to create a new podcast
-    // Research: How to call associated functions (constructors) in Rust
     Podcast {
         title: String::new(),
         host: String::new(),
@@ -36,20 +35,16 @@ fn build_podcast(_title: &str, _host: &str, _episode: i32) -> Podcast {
 
 fn create_episode_batch(_show_title: &str, _host: &str, _start_episode: i32, _count: i32) -> Vec<Podcast> {
     // TODO: Create multiple podcast episodes using the constructor
-    // Episodes should be numbered from start_episode to start_episode + count - 1
-    // Research: How to use loops and constructors together
     vec![]
 }
 
 fn validate_podcast_data(_podcast: &Podcast) -> bool {
     // TODO: Return true if podcast has non-empty title, host, and episode_number > 0
-    // Research: String methods for checking emptiness and numeric comparisons
     false
 }
 
 fn clone_podcast_series(_original: &Podcast, _new_episodes: &[i32]) -> Vec<Podcast> {
     // TODO: Create new podcasts with same title and host but different episode numbers
-    // Research: How to create multiple instances with shared data
     vec![]
 }
 
@@ -75,3 +70,23 @@ fn main() {
         episode.play();
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// build_podcast:
+//   - Call Podcast::new() with the parameters directly
+//   - Look up: associated functions, constructor pattern
+//
+// create_episode_batch:
+//   - Use a loop (or range + map) to create episodes numbered start_episode through start_episode + count - 1
+//   - Look up: for loops with ranges, Vec::push(), collect()
+//
+// validate_podcast_data:
+//   - Check each field: non-empty strings and positive episode number
+//   - Look up: String::is_empty(), && operator
+//
+// clone_podcast_series:
+//   - For each episode number in new_episodes, create a Podcast using the original's title and host
+//   - Look up: iter(), map(), collect(), cloning strings

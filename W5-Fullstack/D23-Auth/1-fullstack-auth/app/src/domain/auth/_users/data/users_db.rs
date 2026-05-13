@@ -113,26 +113,27 @@ mod db {
             _pool: &PgPool,
             _unid: Unid<UserPk>,
         ) -> Result<Option<User>, sqlx::Error> {
-            // TODO: Query user from database using query_as! with SqlUserBasic
-            // TODO: SELECT unid, firstname, lastname, email, password FROM app_schema.users WHERE unid = $1
-            // TODO: Use .fetch_optional(pool).await?
-
-            // TODO: If user exists:
-            // TODO: Query role accesses for the user from app_schema.roleaccesses
-            // TODO: WHERE grantedto_unid = $1
-            // TODO: Convert sql_role_accesses into HashSet<RoleAccess>
-
-            // TODO: Build and return User struct with:
-            // - unid, created, first_name, last_name, email, password, roles
-            // TODO: Return Ok(Some(user)) if found, Ok(None) if not found
+            // TODO: Fetch the user by unid, then fetch their role accesses, assemble and return User
             todo!();
         }
 
         pub async fn get_from_email(_email: String, _pool: &PgPool) -> Option<UserLoginDto> {
-            // TODO: Implement get_from_email using query_as! macro
-            // TODO: SELECT unid, email, password FROM app_schema.users WHERE email = $1
-            // TODO: Use .fetch_one(pool).await.ok() to return Option<UserLoginDto>
+            // TODO: Query a user by email and return their login data, or None if not found
             todo!();
         }
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// get_by_unid:
+//   - Two queries: one for the user row, one for their role accesses
+//   - Use fetch_optional for the user (may not exist), fetch_all for roles
+//   - Convert the role rows into a HashSet before building the User struct
+//   - Look up: query_as!, fetch_optional, HashSet::from_iter
+//
+// get_from_email:
+//   - A single query by email — use fetch_one and convert the error to Option with .ok()
+//   - Look up: fetch_one, .ok(), UserLoginDto

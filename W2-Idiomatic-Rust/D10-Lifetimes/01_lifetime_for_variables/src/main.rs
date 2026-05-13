@@ -3,19 +3,16 @@ mod setup;
 
 fn find_longest_word(words: Vec<&str>) -> &str {
     // TODO: Return a reference to the longest word in the vector
-    // Research: How do lifetimes work with function parameters and return values?
     ""
 }
 
 fn get_max_value(numbers: &[i32]) -> &i32 {
     // TODO: Return a reference to the maximum value in the slice
-    // Research: How to return references that live as long as the input?
     &0
 }
 
 fn safe_reference_access(data: Vec<String>) -> Option<String> {
-    // TODO: Safely get the first element without creating dangling references
-    // Research: How to avoid lifetime issues when working with owned data?
+    // TODO: Return the first element as an owned String, or None if empty
     None
 }
 
@@ -34,3 +31,19 @@ fn main() {
     let first = safe_reference_access(data);
     println!("First element: {:?}", first);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// find_longest_word:
+//   - Use words.iter().max_by_key(|w| w.len()).copied().unwrap_or("")
+//   - Look up: max_by_key(), iter(), lifetime of returned reference
+//
+// get_max_value:
+//   - Use numbers.iter().max().unwrap_or(&0)
+//   - Look up: max(), returning references from slices
+//
+// safe_reference_access:
+//   - Use data.into_iter().next() — consumes the Vec, returns owned String
+//   - Look up: into_iter(), Option, why we return String not &String

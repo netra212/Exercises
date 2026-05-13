@@ -6,7 +6,13 @@ use crate::domain::auth::_users::data::user::User;
 pub async fn get_user() -> Result<Option<User>, ServerFnError> {
     use crate::domain::auth::auth_context::auth;
 
-    // TODO: Get auth context using auth()?
-    // TODO: Return Ok(auth.current_user) to get the current authenticated user
+    // TODO: Get auth context and return the current user from it
     Ok(None)
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// - Call auth()? to get the auth context, then access current_user from it
+// - Look up: auth(), AuthContext, current_user field

@@ -13,7 +13,6 @@ struct Song {
 
 fn create_default_song() -> Song {
     // TODO: Create a Song using the Default trait
-    // Research: Look up Default trait usage in Rust documentation
     Song {
         title: String::default(),
         duration_seconds: 0,
@@ -24,7 +23,6 @@ fn create_default_song() -> Song {
 
 fn create_partial_song(_title: &str, _duration: u32) -> Song {
     // TODO: Create a Song with custom title and duration, but default other fields
-    // Research: How to use ..Default::default() syntax for struct update
     Song {
         title: _title.to_string(),
         duration_seconds: _duration,

@@ -3,17 +3,17 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
+use sqlx::PgPool;
 use tower::ServiceExt;
 use W3_D13_1_sqlx_blog::app_state::AppState;
 use W3_D13_1_sqlx_blog::domain::author::author::Author;
 use W3_D13_1_sqlx_blog::domain::author::routes::authors_routes;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let app_state = AppState::init()
-        .await
-        .expect("Failed to initialize database");
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+fn create_test_app(pool: PgPool) -> Router {
+    let app_state = AppState { pool };
 
     Router::new()
         .merge(authors_routes())
@@ -32,9 +32,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                    ✨ GET /authors ✨                     */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_all_authors() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_all_authors(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/authors")
@@ -45,7 +45,7 @@ async fn test_get_all_authors() {
 
     assert_eq!(status, StatusCode::OK);
     let authors: Vec<Author> = serde_json::from_str(&body).expect("Failed to parse authors");
-    // Should have at least the seed authors from migration
+    // Should have the seed authors from migration
     assert!(!authors.is_empty());
 }
 
@@ -53,9 +53,9 @@ async fn test_get_all_authors() {
 /*                  ✨ GET /authors/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_author_by_id_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_author_by_id_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let create_request = Request::builder()
@@ -87,9 +87,9 @@ async fn test_get_author_by_id_success() {
     assert_eq!(author.name, "Test Author");
 }
 
-#[tokio::test]
-async fn test_get_author_by_id_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_author_by_id_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/authors/999999")
@@ -107,9 +107,9 @@ async fn test_get_author_by_id_not_found() {
 /*                    ✨ POST /authors ✨                    */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_create_author_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_author_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -135,9 +135,9 @@ async fn test_create_author_success() {
 /*                 ✨ PATCH /authors/:id ✨                  */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_update_author_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_author_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let create_request = Request::builder()
@@ -177,9 +177,9 @@ async fn test_update_author_success() {
     assert!(updated_author.updated_at > created_author.updated_at);
 }
 
-#[tokio::test]
-async fn test_update_author_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_author_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("PATCH")
@@ -204,9 +204,9 @@ async fn test_update_author_not_found() {
 /*                ✨ DELETE /authors/:id ✨                  */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_delete_author_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_author_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let create_request = Request::builder()
@@ -247,9 +247,9 @@ async fn test_delete_author_success() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
-#[tokio::test]
-async fn test_delete_author_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_author_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("DELETE")
@@ -268,9 +268,9 @@ async fn test_delete_author_not_found() {
 /*            ✨ INTEGRATION FLOW TESTS ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_crud_flow_authors() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_crud_flow_authors(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 1. CREATE a new author
     let create_request = Request::builder()

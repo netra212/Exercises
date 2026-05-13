@@ -20,12 +20,7 @@ impl Auth {
         State(_app_state): State<AppState>,
         Json(_user_form): Json<AuthFormDto>,
     ) -> Result<Response, AppError> {
-        // TODO: Validate user_form using .validate()
-        // TODO: If validation fails, return BAD_REQUEST with field errors
-        // TODO: Call User::create() with pool, email, and password
-        // TODO: Handle success case - return CREATED with success response
-        // TODO: Handle DataError::FailedQuery case (e.g., duplicate email)
-        // TODO: Handle other errors by converting to AppError
+        // TODO: Validate the form, create the user, return 201 or error (duplicate email → 400)
         todo!()
     }
 
@@ -47,20 +42,36 @@ impl Auth {
         Extension(_session): Extension<Session>,
         Json(_user_form): Json<AuthFormDto>,
     ) -> Result<Response, AppError> {
-        // TODO: Validate user_form using .validate()
-        // TODO: If validation fails, return BAD_REQUEST with field errors
-        // TODO: Call User::authenticate() with pool, email, and password
-        // TODO: On success, store user_id in session with key "authenticated_user_id"
-        // TODO: Return OK with is_authenticated: true
-        // TODO: On failure, return UNAUTHORIZED with "Invalid credentials" error
+        // TODO: Validate the form, authenticate the user, store user_id in session, return 200 or 401
         todo!()
     }
 
     pub async fn logout(
         Extension(_session): Extension<Session>,
     ) -> Result<Response, AppError> {
-        // TODO: Delete the session
-        // TODO: Return OK with is_authenticated: false
+        // TODO: Delete the session and return 200 with is_authenticated: false
         todo!()
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// signup:
+//   - user_form.validate().map_err(|e| /* return BAD_REQUEST with AuthFieldErrors */)?
+//   - match User::create(&app_state.pool, &user_form.email, &user_form.password).await { ... }
+//   - Ok(()) → (StatusCode::CREATED, Json(AuthResponse { success: true, ... })).into_response()
+//   - DataError::FailedQuery → BAD_REQUEST with "Email already taken" message
+//   - Look up: validator::Validate, DataError variants, AuthResponse struct
+//
+// login:
+//   - Validate form the same way as signup
+//   - match User::authenticate(&app_state.pool, ...).await { Ok(user_id) => ... }
+//   - session.insert("authenticated_user_id", user_id).await?
+//   - On Err: UNAUTHORIZED with "Invalid credentials"
+//   - Look up: tower_sessions::Session::insert, Session::delete
+//
+// logout:
+//   - session.delete().await?
+//   - Return Ok((StatusCode::OK, Json(AuthResponse { is_authenticated: false, ... })).into_response())

@@ -12,20 +12,33 @@ fn main() {
     println!("Function returned: {:?}", result);
 }
 
-// TODO: Implement a function that calculates rectangle area using explicit return
-// Look up function syntax, parameters, return types, and the 'return' keyword in Rust documentation
+// TODO: Implement using explicit `return` keyword
 fn calculate_area_explicit(width: i32, height: i32) -> i32 {
     return 0; // TODO: Replace with correct calculation
 }
 
-// TODO: Implement a function that calculates rectangle perimeter using idiomatic Rust return
-// Look up idiomatic return values (last expression without semicolon) in Rust documentation
+// TODO: Implement using idiomatic implicit return (last expression, no semicolon)
 fn calculate_perimeter_idiomatic(length: i32, width: i32) -> i32 {
     0 // TODO: Replace with correct calculation
 }
 
-// TODO: Implement a function that displays a welcome message and returns unit type ()
-// Look up functions with no return value and the unit type in Rust documentation
+// TODO: Implement to print a welcome message; return type is unit ()
 fn display_welcome() {
     println!("PLACEHOLDER MESSAGE"); // TODO: Replace with correct message
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// calculate_area_explicit:
+//   - Use the `return` keyword with the product of the two parameters
+//   - Look up: return keyword, fn syntax
+//
+// calculate_perimeter_idiomatic:
+//   - The last expression without a semicolon is the implicit return value
+//   - Look up: implicit return, expression vs statement
+//
+// display_welcome:
+//   - Functions with no `->` annotation return the unit type `()`
+//   - Look up: unit type, println! macro

@@ -1,8 +1,6 @@
 #[cfg(test)]
 mod setup;
 
-
-
 fn main() {
     // TODO: Create a variable called 'temperature' and assign it the value 20
     let temperature = 0;
@@ -23,3 +21,11 @@ fn main() {
     println!("Back to room temperature: {}°C", temperature);
     // println!("Humidity: {}%", humidity); // This would cause an error! humidity doesn't exist here
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// main (scopes):
+//   - Variables only live within the block `{}` where they are declared
+//   - Look up: scope, block expressions, variable shadowing

@@ -5,20 +5,25 @@ fn main() {
     let weather = "sunny";
 
     match weather {
-        // TODO: Add correct match arm for "sunny" weather
-        // Look up match expressions and pattern matching in Rust documentation
+        // TODO: Match "sunny" and print an appropriate message
         "PLACEHOLDER1" => println!("Wrong message!"),
 
-        // TODO: Add correct match arm for "rainy" weather
-        // Look up match expressions and pattern matching in Rust documentation
+        // TODO: Match "rainy" and print an appropriate message
         "PLACEHOLDER2" => println!("Wrong message!"),
 
-        // TODO: Add correct match arm for "snowy" weather
-        // Look up match expressions and pattern matching in Rust documentation
+        // TODO: Match "snowy" and print an appropriate message
         "PLACEHOLDER3" => println!("Wrong message!"),
 
-        // TODO: Add wildcard pattern to catch all other cases
-        // Look up wildcard patterns in match expressions in Rust documentation
+        // TODO: Add a wildcard arm to catch all other cases
         _ => println!("Wrong wildcard message!"),
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// match arms:
+//   - Each arm is a pattern followed by `=>` and an expression
+//   - The `_` wildcard matches anything not covered by earlier arms
+//   - Look up: match expressions, wildcard pattern

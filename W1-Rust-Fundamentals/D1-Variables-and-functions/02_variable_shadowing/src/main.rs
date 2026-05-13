@@ -9,17 +9,22 @@ mod setup;
 
 fn main() {
     // TODO: Create a variable called 'number' and assign it the value 5
-    // Look up variable declaration syntax in Rust documentation
     let number = 0;
     println!("The original number is: {number}");
 
-    // TODO: Shadow the 'number' variable by adding 1 to it
-    // Look up variable shadowing in Rust documentation - how can you reuse the same variable name?
+    // TODO: Shadow 'number' by adding 1 to it
     let number = number + 0;
     println!("After shadowing, number is: {number}");
 
-    // TODO: Shadow the 'number' variable again by multiplying it by 2
-    // Look up arithmetic operators and variable shadowing patterns in Rust documentation
+    // TODO: Shadow 'number' again by multiplying it by 2
     let number = number * 1;
     println!("After second shadowing, number is: {number}");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// main (shadowing):
+//   - Shadowing means re-declaring the same name with `let` in the same scope
+//   - Look up: variable shadowing, let bindings

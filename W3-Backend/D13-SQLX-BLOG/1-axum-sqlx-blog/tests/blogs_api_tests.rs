@@ -3,18 +3,18 @@ use axum::body::Body;
 use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
+use sqlx::PgPool;
 use tower::ServiceExt;
 use W3_D13_1_sqlx_blog::app_state::AppState;
 use W3_D13_1_sqlx_blog::domain::author::routes::authors_routes;
 use W3_D13_1_sqlx_blog::domain::blog::blog::Blog;
 use W3_D13_1_sqlx_blog::domain::blog::routes::blogs_routes;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let app_state = AppState::init()
-        .await
-        .expect("Failed to initialize database");
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+fn create_test_app(pool: PgPool) -> Router {
+    let app_state = AppState { pool };
 
     Router::new()
         .merge(authors_routes())
@@ -34,9 +34,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                     ✨ GET /blogs ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_all_blogs() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_all_blogs(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/blogs")
@@ -47,7 +47,7 @@ async fn test_get_all_blogs() {
 
     assert_eq!(status, StatusCode::OK);
     let blogs: Vec<Blog> = serde_json::from_str(&body).expect("Failed to parse blogs");
-    // Should have at least the seed blogs from migration
+    // Should have the seed blogs from migration
     assert!(!blogs.is_empty());
 }
 
@@ -55,9 +55,9 @@ async fn test_get_all_blogs() {
 /*                   ✨ GET /blogs/:id ✨                    */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_blog_by_id_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_blog_by_id_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let author_request = Request::builder()
@@ -108,9 +108,9 @@ async fn test_get_blog_by_id_success() {
     assert_eq!(blog.title, "Test Blog");
 }
 
-#[tokio::test]
-async fn test_get_blog_by_id_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_blog_by_id_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/blogs/999999")
@@ -128,9 +128,9 @@ async fn test_get_blog_by_id_not_found() {
 /*              ✨ GET /authors/:id/blogs ✨                 */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_blogs_by_author_id() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_blogs_by_author_id(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let author_request = Request::builder()
@@ -199,9 +199,9 @@ async fn test_get_blogs_by_author_id() {
 /*                    ✨ POST /blogs ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_create_blog_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_blog_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let author_request = Request::builder()
@@ -248,9 +248,9 @@ async fn test_create_blog_success() {
 /*                  ✨ PATCH /blogs/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_update_blog_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_blog_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let author_request = Request::builder()
@@ -312,9 +312,9 @@ async fn test_update_blog_success() {
     assert!(updated_blog.updated_at > created_blog.updated_at);
 }
 
-#[tokio::test]
-async fn test_update_blog_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_blog_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("PATCH")
@@ -339,9 +339,9 @@ async fn test_update_blog_not_found() {
 /*                 ✨ DELETE /blogs/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_delete_blog_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_blog_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create an author
     let author_request = Request::builder()
@@ -401,9 +401,9 @@ async fn test_delete_blog_success() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
-#[tokio::test]
-async fn test_delete_blog_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_blog_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("DELETE")
@@ -422,9 +422,9 @@ async fn test_delete_blog_not_found() {
 /*            ✨ INTEGRATION FLOW TESTS ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_crud_flow_blogs() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_crud_flow_blogs(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 0. CREATE an author first
     let author_request = Request::builder()

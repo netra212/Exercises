@@ -6,28 +6,22 @@ use std::collections::HashMap;
 const PEOPLE: [(&str, u32); 3] = [("Alice", 25), ("Bob", 30), ("Carol", 28)];
 
 fn access_user_age(_ages: &HashMap<String, u32>, _name: &str) -> Option<u32> {
-    // TODO: Safely retrieve a user's age without panicking
-    // Research: HashMap methods for safe value access
+    // TODO: Retrieve the age for _name without panicking; wrap the result in Option
     None
 }
 
 fn get_age_with_default(_ages: &HashMap<String, u32>, _name: &str, default: u32) -> u32 {
-    // TODO: Get a user's age or return a default value if not found
-    // Research: Option methods for providing fallback values
+    // TODO: Return the age if found, or `default` if the key is missing
     default
 }
 
 fn check_multiple_users(_ages: &HashMap<String, u32>, _names: &[&str]) -> Vec<(String, Option<u32>)> {
-    // TODO: Check ages for multiple users and return results
-    // Format: (name, age_option) for each user
-    // Research: Iterating and mapping over collections
+    // TODO: For each name, pair it with its age Option and collect into a Vec
     vec![]
 }
 
 fn update_age_safely(_ages: HashMap<String, u32>, _name: &str, _new_age: u32) -> HashMap<String, u32> {
-    // TODO: Update a user's age only if they already exist in the map
-    // Don't add new users, only update existing ones
-    // Research: HashMap methods for conditional updates
+    // TODO: Update _name's age only if they already exist; never insert new users
     HashMap::new()
 }
 
@@ -61,3 +55,23 @@ fn main() {
     let updated_ages = update_age_safely(ages, "Alice", 26);
     println!("After update: {:?}", updated_ages);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// access_user_age:
+//   - HashMap::get returns an Option; copy the value out with map or deref
+//   - Look up: HashMap::get, Option::copied
+//
+// get_age_with_default:
+//   - Option has a method to unwrap or fall back to a default
+//   - Look up: Option::unwrap_or, Option::copied
+//
+// check_multiple_users:
+//   - Map over names, look each up, and collect the pairs
+//   - Look up: Iterator::map, Iterator::collect
+//
+// update_age_safely:
+//   - Check if the key exists before mutating; entry API can help
+//   - Look up: HashMap::contains_key, HashMap::get_mut

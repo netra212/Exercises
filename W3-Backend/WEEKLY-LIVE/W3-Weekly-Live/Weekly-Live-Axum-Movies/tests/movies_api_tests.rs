@@ -3,6 +3,7 @@ use axum::http::{Request, StatusCode};
 use axum::Router;
 use http_body_util::BodyExt;
 use serde_json::{json, Value};
+use sqlx::PgPool;
 use tower::ServiceExt;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::app_state::AppState;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::actor::actor::Actor;
@@ -10,12 +11,11 @@ use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::actor::routes::actors_routes;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::movie::movie::Movie;
 use W3_D12_axum_sqlx_todos_sqlx_postgres::domain::movie::routes::movies_routes;
 
-async fn create_test_app() -> Router {
-    dotenvy::dotenv().ok();
-
-    let app_state = AppState::init()
-        .await
-        .expect("Failed to initialize database");
+// #[sqlx::test] injects a fresh, isolated Postgres database for each test.
+// Migrations run automatically. The database is dropped when the test ends.
+// Your local dev database is never touched.
+fn create_test_app(pool: PgPool) -> Router {
+    let app_state = AppState { pool };
 
     Router::new()
         .merge(movies_routes())
@@ -40,9 +40,9 @@ async fn send_request(app: Router, request: Request<Body>) -> (StatusCode, Strin
 /*                     ✨ GET /movies ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_all_movies() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_all_movies(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/movies")
@@ -61,9 +61,9 @@ async fn test_get_all_movies() {
 /*                   ✨ GET /movies/:id ✨                    */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_movie_by_id_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_movie_by_id_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a movie to ensure we have a valid ID
     let create_request = Request::builder()
@@ -97,9 +97,9 @@ async fn test_get_movie_by_id_success() {
     assert_eq!(movie.title, "Get By ID Test Movie");
 }
 
-#[tokio::test]
-async fn test_get_movie_by_id_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_movie_by_id_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/movies/999999")
@@ -120,9 +120,9 @@ async fn test_get_movie_by_id_not_found() {
 /*                    ✨ POST /movies ✨                      */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_create_movie_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_movie_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -149,9 +149,9 @@ async fn test_create_movie_success() {
     assert_eq!(movie.genre_id, Some(1));
 }
 
-#[tokio::test]
-async fn test_create_movie_minimal() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_create_movie_minimal(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -179,9 +179,9 @@ async fn test_create_movie_minimal() {
 /*                  ✨ PATCH /movies/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_update_movie_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_movie_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a movie
     let create_request = Request::builder()
@@ -225,9 +225,9 @@ async fn test_update_movie_success() {
     assert_eq!(updated_movie.release_year, Some(2023));
 }
 
-#[tokio::test]
-async fn test_update_movie_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_update_movie_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("PATCH")
@@ -255,9 +255,9 @@ async fn test_update_movie_not_found() {
 /*                 ✨ DELETE /movies/:id ✨                   */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_delete_movie_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_movie_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // First create a movie
     let create_request = Request::builder()
@@ -303,9 +303,9 @@ async fn test_delete_movie_success() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
-#[tokio::test]
-async fn test_delete_movie_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_delete_movie_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("DELETE")
@@ -327,9 +327,9 @@ async fn test_delete_movie_not_found() {
 /*              ✨ GET /movies/:id/actors ✨                  */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_get_movie_actors() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_movie_actors(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // Create a movie
     let create_movie_request = Request::builder()
@@ -361,9 +361,9 @@ async fn test_get_movie_actors() {
     assert!(actors.is_empty());
 }
 
-#[tokio::test]
-async fn test_get_movie_actors_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_get_movie_actors_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .uri("/movies/999999/actors")
@@ -384,9 +384,9 @@ async fn test_get_movie_actors_not_found() {
 /*             ✨ POST /movies/:id/actors ✨                  */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_add_actor_to_movie_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_add_actor_to_movie_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // Create a movie
     let create_movie_request = Request::builder()
@@ -462,9 +462,9 @@ async fn test_add_actor_to_movie_success() {
     assert_eq!(actors[0].id, actor.id);
 }
 
-#[tokio::test]
-async fn test_add_actor_to_movie_movie_not_found() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_add_actor_to_movie_movie_not_found(pool: PgPool) {
+    let app = create_test_app(pool);
 
     let request = Request::builder()
         .method("POST")
@@ -492,9 +492,9 @@ async fn test_add_actor_to_movie_movie_not_found() {
 /*       ✨ DELETE /movies/:id/actors/:actor_id ✨            */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_remove_actor_from_movie_success() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_remove_actor_from_movie_success(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // Create a movie
     let create_movie_request = Request::builder()
@@ -578,9 +578,9 @@ async fn test_remove_actor_from_movie_success() {
     assert!(actors.is_empty());
 }
 
-#[tokio::test]
-async fn test_remove_actor_from_movie_not_in_movie() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_remove_actor_from_movie_not_in_movie(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // Create a movie
     let create_movie_request = Request::builder()
@@ -620,9 +620,9 @@ async fn test_remove_actor_from_movie_not_in_movie() {
 /*              ✨ INTEGRATION FLOW TESTS ✨                  */
 /* ========================================================== */
 
-#[tokio::test]
-async fn test_full_crud_flow() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_full_crud_flow(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 1. CREATE a new movie
     let create_request = Request::builder()
@@ -698,9 +698,9 @@ async fn test_full_crud_flow() {
     assert_eq!(verify_status, StatusCode::NOT_FOUND);
 }
 
-#[tokio::test]
-async fn test_movie_with_actors_flow() {
-    let app = create_test_app().await;
+#[sqlx::test(migrations = "./migrations")]
+async fn test_movie_with_actors_flow(pool: PgPool) {
+    let app = create_test_app(pool);
 
     // 1. CREATE a movie
     let create_movie_request = Request::builder()

@@ -15,7 +15,6 @@ struct Movie {
 
 fn create_movie(_title: &str, _director: &str, _year: i32) -> Movie {
     // TODO: Create a Movie struct instance with the given parameters
-    // Research: Look up struct instantiation syntax in Rust documentation
     Movie {
         title: _title.to_string(),
         director: _director.to_string(),

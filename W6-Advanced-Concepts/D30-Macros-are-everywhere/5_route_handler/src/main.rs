@@ -2,15 +2,13 @@
 mod setup;
 
 macro_rules! metric_route {
-    // TODO: Implement the GET route handler
-    // Research: How to match GET $path => $handler in a macro
+    // TODO: match GET $path => $handler and print a registration message
     (GET $path:expr => $handler:expr) => {
-        // TODO: Add println! statement here
+        // your println! here
     };
-    // TODO: Implement the POST route handler
-    // Research: How to match POST $path => $handler in a macro
+    // TODO: match POST $path => $handler and print a registration message
     (POST $path:expr => $handler:expr) => {
-        // TODO: Add println! statement here
+        // your println! here
     };
 }
 
@@ -23,3 +21,12 @@ fn main() {
     metric_route!(POST "/metrics/reset" => "reset_metrics");
     metric_route!(GET "/metrics/memory" => "get_memory");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// metric_route! macro:
+//   - Literal tokens like GET and POST can appear directly in macro patterns
+//   - Use $path and $handler in the println! body to interpolate them
+//   - Look up: macro_rules! literal tokens in patterns

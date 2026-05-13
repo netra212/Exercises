@@ -24,17 +24,22 @@ fn test_brew_with_struct_uses_named_fields() {
 #[test]
 fn test_potion_struct_field_order_independence() {
     #[cfg(all(feature = "solution", solution_exists))]
-    {
-        use crate::setup::solution::Potion;
-        let potion = Potion {
-            toxicity_level: 7,
-            color_code: String::from("blue"),
-            volume_ml: 300,
-        };
-        assert_eq!(potion.volume_ml, 300);
-        assert_eq!(potion.toxicity_level, 7);
-        assert_eq!(potion.color_code, "blue");
-    }
+    let potion = crate::setup::solution::Potion {
+        toxicity_level: 7,
+        color_code: String::from("blue"),
+        volume_ml: 300,
+    };
+
+    #[cfg(not(all(feature = "solution", solution_exists)))]
+    let potion = crate::Potion {
+        toxicity_level: 7,
+        color_code: String::from("blue"),
+        volume_ml: 300,
+    };
+
+    assert_eq!(potion.volume_ml, 300);
+    assert_eq!(potion.toxicity_level, 7);
+    assert_eq!(potion.color_code, "blue");
 }
 
 fn get_source_code() -> &'static str {

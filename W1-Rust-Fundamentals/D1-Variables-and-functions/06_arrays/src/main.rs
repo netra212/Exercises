@@ -3,7 +3,6 @@ mod setup;
 
 fn main() {
     // TODO: Create an array called 'cities' with these 3 cities: "Tokyo", "London", "Sydney"
-    // Look up array syntax and initialization in Rust documentation
     let cities = ["PLACEHOLDER1", "PLACEHOLDER2", "PLACEHOLDER3"];
 
     // Print each city using indexing
@@ -12,6 +11,17 @@ fn main() {
     println!("Third city: {}", cities[2]);
 
     // TODO: Print the total number of cities using the appropriate array method
-    // Look up array methods for getting length/size in Rust documentation
     println!("Total cities: {}", cities.len());
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// cities array:
+//   - Arrays have a fixed size and are declared with `[T; N]` syntax
+//   - Look up: array literals, array indexing
+//
+// total cities:
+//   - There is a method on arrays and slices to get the number of elements
+//   - Look up: len method, slice methods

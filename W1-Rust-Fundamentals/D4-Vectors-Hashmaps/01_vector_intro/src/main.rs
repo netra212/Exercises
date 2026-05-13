@@ -5,22 +5,17 @@ const _CONCEPTS: [&str; 3] = ["variables", "functions", "structs"];
 const _LANGUAGES: [&str; 3] = ["Rust", "Python", "JavaScript"];
 
 fn add_programming_concepts(_concepts_vec: Vec<String>) -> Vec<String> {
-    // TODO: Add three programming concepts to the vector
-    // Use the CONCEPTS constant and try different string conversion methods
-    // Research: String conversion methods (.into(), String::from(), .to_owned())
+    // TODO: Push the three items from CONCEPTS into the vector and return it
     vec![]
 }
 
 fn create_languages_vector() -> Vec<String> {
-    // TODO: Create a vector with initial values containing programming languages
-    // Use the LANGUAGES constant and convert each to String
-    // Research: Vector initialization with values (vec! macro)
+    // TODO: Return a Vec already populated with the LANGUAGES strings
     vec![]
 }
 
 fn combine_vectors(_concepts: Vec<String>, _languages: Vec<String>) -> Vec<String> {
-    // TODO: Combine two vectors into one collection
-    // Research: Vector methods for combining collections
+    // TODO: Merge both vectors into a single one and return it
     vec![]
 }
 
@@ -37,3 +32,19 @@ fn main() {
     let combined = combine_vectors(concepts_vec, languages_vec);
     println!("Combined vector: {:?}", combined);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// add_programming_concepts:
+//   - Use push to add elements, or extend/append to add many at once
+//   - Look up: Vec::push, Vec::extend, String conversion methods
+//
+// create_languages_vector:
+//   - The vec! macro can initialize a vector with values in one step
+//   - Look up: vec! macro, String::from, to_owned
+//
+// combine_vectors:
+//   - One vector can absorb another's elements without allocating new space
+//   - Look up: Vec::extend, Vec::append

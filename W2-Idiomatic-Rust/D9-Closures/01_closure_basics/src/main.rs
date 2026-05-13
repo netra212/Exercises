@@ -3,19 +3,16 @@ mod setup;
 
 fn apply_to_numbers(numbers: Vec<i32>, operation: impl Fn(i32) -> i32) -> Vec<i32> {
     // TODO: Apply the closure to each number and return new vector
-    // Research: Look up iterator methods and closure parameters in Rust
     vec![]
 }
 
 fn count_matching(items: &[String], predicate: impl Fn(&String) -> bool) -> usize {
     // TODO: Count how many items match the predicate closure
-    // Research: Look up iterator filter methods and closure predicates
     0
 }
 
 fn create_greeting_closure(greeting: String) -> impl Fn(&str) -> String {
     // TODO: Return a closure that captures the greeting and formats it with a name
-    // Research: Look up closure environment capture and move keyword
     |name| format!("Hello, {}!", name)
 }
 
@@ -34,3 +31,19 @@ fn main() {
     let greet = create_greeting_closure("Welcome".to_string());
     println!("{}", greet("Rustacean"));
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// apply_to_numbers:
+//   - Use numbers.into_iter().map(operation).collect()
+//   - Look up: iter() vs into_iter(), map(), collect()
+//
+// count_matching:
+//   - Use items.iter().filter(|item| predicate(item)).count()
+//   - Look up: filter(), count(), closure predicates
+//
+// create_greeting_closure:
+//   - Use move |name| format!("{}, {}!", greeting, name) to capture greeting by value
+//   - Look up: move closures, capturing by value

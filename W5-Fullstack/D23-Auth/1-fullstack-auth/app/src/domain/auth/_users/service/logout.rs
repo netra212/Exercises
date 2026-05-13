@@ -4,9 +4,13 @@ use leptos::prelude::*;
 pub async fn logout() -> Result<(), ServerFnError> {
     use crate::domain::auth::auth_context::auth;
 
-    // TODO: Get auth context using auth()?
-    // TODO: Call auth.logout_user() to logout the user
-    // TODO: Redirect to "/" using leptos_axum::redirect
-    // TODO: Return Ok(())
+    // TODO: Get auth context, log out the user, redirect to "/"
     todo!();
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// - Mirror the login flow: get auth context, call the logout method, then redirect
+// - Look up: auth(), logout_user, leptos_axum::redirect

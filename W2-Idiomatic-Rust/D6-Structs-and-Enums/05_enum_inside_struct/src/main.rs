@@ -15,7 +15,6 @@ struct Order {
 
 fn create_order_with_status(_id: u32, _status: OrderStatus) -> Order {
     // TODO: Create an Order struct containing the given status enum
-    // Research: How to construct structs with enum fields
     Order {
         order_id: 0,
         status: OrderStatus::Pending,
@@ -24,18 +23,15 @@ fn create_order_with_status(_id: u32, _status: OrderStatus) -> Order {
 
 fn update_order_status(_order: &mut Order, _new_status: OrderStatus) {
     // TODO: Update the status field of the order
-    // Research: How to modify enum fields in structs
 }
 
 fn filter_orders_by_status(_orders: &[Order], _target_status: OrderStatus) -> Vec<u32> {
     // TODO: Return order IDs that match the target status
-    // Research: How to filter collections and match enum variants in structs
     vec![]
 }
 
 fn batch_process_orders(_orders: &mut [Order]) -> u32 {
     // TODO: Move all Pending orders to Processing, return count of updated orders
-    // Research: How to modify enum fields in struct collections
     0
 }
 
@@ -70,3 +66,24 @@ fn main() {
     let updated_count = batch_process_orders(&mut mutable_orders);
     println!("Updated {} orders to processing", updated_count);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_order_with_status:
+//   - Initialize Order with the provided id and status
+//   - Look up: struct initialization with enum fields
+//
+// update_order_status:
+//   - Assign the new_status to order.status
+//   - Look up: mutable references, field assignment
+//
+// filter_orders_by_status:
+//   - Iterate over orders and collect order_id for each order whose status matches
+//   - Use match or == on enum variants
+//   - Look up: iter(), filter(), map(), collect()
+//
+// batch_process_orders:
+//   - Iterate mutably, find Pending orders, change them to Processing, and count the updates
+//   - Look up: iter_mut(), match on mutable references, counting

@@ -59,16 +59,14 @@ fn multi_thread_example() {
 
     let start = Instant::now();
 
-    // TODO: Use thread::spawn() to create three threads that run tasks in parallel
-    // Research: How to spawn threads in Rust
+    // TODO: spawn three threads (one per task) and join them all before measuring elapsed
     let _handle1 = todo!();
 
     let _handle2 = todo!();
 
     let _handle3 = todo!();
 
-    // TODO: Use .join() to wait for all threads to complete before calculating elapsed time
-    // Research: How to wait for threads to finish in Rust
+    // TODO: join all three handles
     todo!();
 
     let elapsed = start.elapsed();
@@ -76,3 +74,12 @@ fn multi_thread_example() {
     println!("(Only 5 seconds - the longest task!)\n");
     println!("🎉 2x faster with warehouse team!");
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// thread::spawn / join:
+//   - Pass a closure to thread::spawn; the closure captures what it needs by move
+//   - Call .join().unwrap() on each JoinHandle to wait for that thread to finish
+//   - Look up: std::thread::spawn, JoinHandle::join

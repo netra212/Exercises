@@ -6,28 +6,22 @@ use std::collections::HashMap;
 const _FRUITS: [(&str, u32); 3] = [("apples", 50), ("bananas", 30), ("oranges", 25)];
 
 fn create_inventory() -> HashMap<String, u32> {
-    // TODO: Create and populate a HashMap with fruit inventory
-    // Use the FRUITS constant to initialize the inventory
-    // Research: HashMap creation and insertion methods
+    // TODO: Build and return a HashMap populated from the FRUITS constant
     HashMap::new()
 }
 
 fn update_stock(_inventory: HashMap<String, u32>, _item: &str, _new_quantity: u32) -> HashMap<String, u32> {
-    // TODO: Update the quantity of an existing item in the inventory
-    // Research: HashMap methods for updating values
+    // TODO: Update the quantity of _item and return the modified map
     HashMap::new()
 }
 
 fn check_availability(_inventory: &HashMap<String, u32>, _item: &str) -> bool {
-    // TODO: Check if an item exists in the inventory and has quantity > 0
-    // Research: HashMap methods for checking key existence and accessing values
+    // TODO: Return true if _item exists and its quantity is greater than zero
     false
 }
 
 fn add_new_item_safely(_inventory: HashMap<String, u32>, _item: &str, _quantity: u32) -> HashMap<String, u32> {
-    // TODO: Add a new item only if it doesn't already exist
-    // Don't overwrite existing items accidentally
-    // Research: HashMap entry API and conditional insertion
+    // TODO: Insert _item only if it is not already in the map, then return it
     HashMap::new()
 }
 
@@ -55,3 +49,22 @@ fn main() {
     inventory = add_new_item_safely(inventory, "apples", 999);
     println!("After trying to add apples again: {:#?}", inventory);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// create_inventory:
+//   - Loop over the constant and insert each pair; convert &str keys to String
+//   - Look up: HashMap::insert, for loops
+//
+// update_stock:
+//   - Indexing a HashMap by key gives a mutable reference to the value
+//   - Look up: HashMap::get_mut, direct index assignment
+//
+// check_availability:
+//   - Look up: HashMap::get, Option pattern matching
+//
+// add_new_item_safely:
+//   - The entry API lets you insert only when the key is absent
+//   - Look up: HashMap::entry, Entry::or_insert

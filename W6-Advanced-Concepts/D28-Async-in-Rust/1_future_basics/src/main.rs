@@ -7,32 +7,31 @@ use std::future::Future;
 /*                         🦀 MAIN 🦀                         */
 /* ========================================================== */
 
-// TODO: Implement a regular synchronous function that returns i32
-// - Should print "Regular function executing NOW"
-// - Should return 42
-// Research: Regular function syntax, println! macro
+// TODO: print a message and return 42 synchronously
 fn regular_function() -> i32 {
-    0  // Replace with your implementation
+    0
 }
 
-// TODO: Implement an async function that returns a Future<Output = i32>
-// - Should use the async keyword
-// - Should print "Async function executing NOW"
-// - Should return 42
-// Research: async fn syntax, Future trait
+// TODO: print a message and return 42 — note the async keyword
 async fn async_function() -> i32 {
-    0  // Replace with your implementation
+    0
 }
 
-// TODO: Create an async main function that demonstrates Future laziness
-// - Use #[tokio::main] attribute
-// - Call regular_function() and print its result
-// - Create a Future by calling async_function() (without .await)
-// - Print a message showing the Future was created but hasn't executed
-// - Use .await to execute the Future and print its result
-// Research: tokio runtime, .await keyword, Future execution
+// TODO: demonstrate Future laziness — create the future, then .await it separately
 #[tokio::main]
 async fn main() {
     println!("=== Future Basics Demo ===");
     // Add your implementation here
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// async_function / Future laziness:
+//   - Calling an async fn without .await only creates a Future — it doesn't execute yet
+//   - Look up: async fn, Future trait, .await keyword
+//
+// main:
+//   - Store the future in a variable first, print that it was created, then .await it
+//   - Look up: #[tokio::main], async main

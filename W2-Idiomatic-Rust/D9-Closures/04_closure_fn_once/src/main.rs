@@ -2,14 +2,12 @@
 mod setup;
 
 fn consume_and_process(data: Vec<String>) -> impl FnOnce() -> String {
-    // TODO: Create a closure that consumes the data and processes it into a single string
-    // Research: Look up FnOnce trait and ownership transfer in closures
+    // TODO: Return a closure that joins the data into a single string
     || String::new()
 }
 
 fn move_and_transform(value: String) -> impl FnOnce() -> (String, usize) {
-    // TODO: Return a closure that moves the value and returns it with its length
-    // Research: Look up move semantics and FnOnce trait
+    // TODO: Return a closure that moves the value and returns (value, length)
     || (String::new(), 0)
 }
 
@@ -27,8 +25,7 @@ struct ProcessedResult {
 }
 
 fn capture_environment(config: Config) -> impl FnOnce() -> ProcessedResult {
-    // TODO: Create a closure that captures and consumes the config to produce a result
-    // Research: Look up consuming closures and struct ownership transfer
+    // TODO: Return a closure that consumes config and returns a ProcessedResult
     || ProcessedResult {
         summary: String::new(),
         is_valid: false,
@@ -36,8 +33,7 @@ fn capture_environment(config: Config) -> impl FnOnce() -> ProcessedResult {
 }
 
 fn execute_once(operation: impl FnOnce() -> i32) -> i32 {
-    // TODO: Execute a FnOnce closure and return its result
-    // Research: Look up how to call FnOnce closures
+    // TODO: Call the FnOnce closure and return its result
     0
 }
 
@@ -65,3 +61,23 @@ fn main() {
     let value = execute_once(|| 42);
     println!("Executed once: {}", value);
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// consume_and_process:
+//   - Use move || data.join(", ") — the closure consumes `data` when called
+//   - Look up: FnOnce, move closures, join()
+//
+// move_and_transform:
+//   - Use move || { let len = value.len(); (value, len) }
+//   - Look up: move semantics, FnOnce — can only be called once because value is moved
+//
+// capture_environment:
+//   - Use move || ProcessedResult { summary: format!("{} v{}", config.name, config.version), is_valid: config.enabled }
+//   - Look up: consuming closures, struct field access inside closure
+//
+// execute_once:
+//   - Just call operation() and return its value
+//   - Look up: calling FnOnce, why you can only call it once

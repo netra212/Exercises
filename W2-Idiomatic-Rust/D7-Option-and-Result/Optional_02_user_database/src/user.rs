@@ -3,7 +3,6 @@
 /* ========================================================== */
 
 // TODO 1: Define Status enum with variants: Active, Inactive, Suspended
-// Look up enum definition in Rust documentation
 #[derive(Debug, Clone, PartialEq)]
 pub enum Status {
     Active,
@@ -11,12 +10,7 @@ pub enum Status {
     Suspended,
 }
 
-// TODO 2: Define User struct with the following fields:
-// - id: u32
-// - name: String
-// - email: String
-// - status: Status
-// Look up struct definition in Rust documentation
+// TODO 2: Define User struct with fields: id, name, email, status
 #[derive(Debug, Clone, PartialEq)]
 pub struct User {
     pub id: u32,
@@ -26,10 +20,7 @@ pub struct User {
 }
 
 impl User {
-    // TODO 3: Implement new() function to create a new User
-    // Create a new user with the given id, name, and email
-    // All new users should start with Active status
-    // Look up struct initialization in Rust documentation
+    // TODO 3: Implement new() — id, name, email; new users start with Active status
     pub fn new(_id: u32, _name: &str, _email: &str) -> Self {
         Self {
             id: 0,
@@ -49,17 +40,34 @@ impl User {
         &Status::Active
     }
 
-    // TODO 4: Implement is_active() method
-    // Return true only if the user's status is Active
-    // Look up comparing enum variants in Rust documentation
+    // TODO 4: Implement is_active() — true only if status is Active
     pub fn is_active(&self) -> bool {
         false
     }
 
-    // TODO 5: Implement suspend() method
-    // Update the user's status to Suspended
-    // Look up mutable methods and modifying fields in Rust documentation
+    // TODO 5: Implement suspend() — set status to Suspended
     pub fn suspend(&mut self) {
         // TODO: Change status to Suspended
     }
 }
+
+// ============================================================
+// 💡 HINTS (read only if stuck)
+// ============================================================
+//
+// new():
+//   - Initialize all fields with the given parameters; convert &str with .to_string()
+//   - Status should be Status::Active by default
+//   - Look up: struct initialization, to_string()
+//
+// get_name / get_status:
+//   - Return &self.name and &self.status respectively
+//   - Look up: returning references from &self methods
+//
+// is_active:
+//   - Compare self.status == Status::Active
+//   - Look up: PartialEq, == on enum variants
+//
+// suspend:
+//   - Assign Status::Suspended to self.status
+//   - Look up: &mut self, field assignment
