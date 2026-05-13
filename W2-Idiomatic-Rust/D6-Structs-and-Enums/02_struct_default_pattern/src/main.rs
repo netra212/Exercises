@@ -1,3 +1,5 @@
+use std::default;
+
 #[cfg(test)]
 mod setup;
 
@@ -13,7 +15,7 @@ fn create_default_song() -> Song {
     // TODO: Create a Song using the Default trait
     // Research: Look up Default trait usage in Rust documentation
     Song {
-        title: String::new(),
+        title: String::default(),
         duration_seconds: 0,
         track_number: 0,
         plays_count: 0,
@@ -24,22 +26,22 @@ fn create_partial_song(_title: &str, _duration: u32) -> Song {
     // TODO: Create a Song with custom title and duration, but default other fields
     // Research: How to use ..Default::default() syntax for struct update
     Song {
-        title: String::new(),
-        duration_seconds: 0,
-        track_number: 0,
-        plays_count: 0,
+        title: _title.to_string(),
+        duration_seconds: _duration,
+        ..Song::default()
     }
 }
 
 fn reset_song_stats(_song: &mut Song) {
     // TODO: Reset plays_count to default (0) while keeping other fields
     // Research: How to selectively reset fields to their default values
+    _song.plays_count = Default::default()
 }
 
 fn validate_song_data(_song: &Song) -> bool {
     // TODO: Return true if song has non-default title and duration > 0
     // Research: How to compare strings for emptiness and check numeric values
-    false
+    _song.title.is_empty() && _song.duration_seconds > 0
 }
 
 fn main() {
