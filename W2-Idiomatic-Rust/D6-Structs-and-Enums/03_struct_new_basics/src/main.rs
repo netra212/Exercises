@@ -8,6 +8,7 @@ pub struct Podcast {
 }
 
 impl Podcast {
+    // Constructor Pattern in Rust.
     pub fn new(title: &str, host: &str, episode_number: i32) -> Self {
         Podcast {
             title: title.to_string(),
@@ -26,26 +27,40 @@ impl Podcast {
 
 fn build_podcast(_title: &str, _host: &str, _episode: i32) -> Podcast {
     // TODO: Use the Podcast::new() constructor to create a new podcast
-    Podcast {
-        title: String::new(),
-        host: String::new(),
-        episode_number: 0,
-    }
+    Podcast::new(_title, _host, _episode)
 }
 
-fn create_episode_batch(_show_title: &str, _host: &str, _start_episode: i32, _count: i32) -> Vec<Podcast> {
+fn create_episode_batch(
+    _show_title: &str,
+    _host: &str,
+    _start_episode: i32,
+    _count: i32,
+) -> Vec<Podcast> {
     // TODO: Create multiple podcast episodes using the constructor
-    vec![]
+
+    let mut episodes = vec![];
+    for episode_num in _start_episode.._start_episode + _count {
+        episodes.push(Podcast::new(_show_title, _host, episode_num));
+    }
+    episodes
 }
 
 fn validate_podcast_data(_podcast: &Podcast) -> bool {
     // TODO: Return true if podcast has non-empty title, host, and episode_number > 0
-    false
+    !_podcast.title.is_empty() && !_podcast.host.is_empty() && _podcast.episode_number > 0
 }
 
 fn clone_podcast_series(_original: &Podcast, _new_episodes: &[i32]) -> Vec<Podcast> {
     // TODO: Create new podcasts with same title and host but different episode numbers
-    vec![]
+    let mut cloned_podcast = vec![];
+    for &episode_num in _new_episodes {
+        cloned_podcast.push(Podcast::new(&_original.title, &_original.host, episode_num));
+    }
+    cloned_podcast
+    // new_episodes
+    //     .iter()
+    //     .map(|&ep_num| Podcast::new(&original.title, &original.host, ep_num))
+    //     .collect()
 }
 
 fn main() {
